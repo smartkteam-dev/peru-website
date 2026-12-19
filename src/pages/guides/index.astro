@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/site';
+const posts = await getPosts();
+---
+<Base title="Guides" description="Long reads and local know-how for visiting or living in Peru.">
+  <header class="page-head">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/">Home</a> / Chapter IV</p>
+      <span class="label"><span class="chapter-num">IV</span>Guides</span>
+      <h1 class="h2">Local <em>know-how</em></h1>
+      <p class="lede">Long reads on where to go, what to eat and how to get things done in Peru.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    {posts.length === 0
+      ? <p class="empty">The first guides are being written. Check back soon.</p>
+      : <div class="post-list">
+          {posts.map((p) => (
+            <a class="post-row" href={`/guides/${p.id}/`}>
+              <span class="post-date">{p.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+              <div>
+                <h2 class="post-title">{p.data.title}</h2>
+                <p class="post-desc">{p.data.description}{p.data.sponsored ? ' · Sponsored' : ''}</p>
+              </div>
+            </a>
+          ))}
+        </div>}
+  </div>
+</Base>

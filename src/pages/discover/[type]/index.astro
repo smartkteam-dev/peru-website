@@ -1,0 +1,387 @@
+---
+// Each Discover type keeps the section design from the original page.
+import Base from '../../../layouts/Base.astro';
+import HistoryTimeline from '../../../components/HistoryTimeline.astro';
+import DestinationCard from '../../../components/DestinationCard.astro';
+import DestinationsMap from '../../../components/DestinationsMap.astro';
+import ChapterHero from '../../../components/ChapterHero.astro';
+import FestivalsCalendar from '../../../components/FestivalsCalendar.astro';
+import { getCollection } from 'astro:content';
+import { DISCOVER_TYPES, DISCOVER_MENU_TYPES, DESTINATION_AREAS, UNESCO_SITES, STARTER_ROUTE, ROUTE_QUERY, STYLES, EFFORT_LABEL, FOOD_GROUPS, TRADITION_GROUPS, getDestinations, getRich, unescoOrder, type DiscoverType, type Style } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return (Object.keys(DISCOVER_TYPES) as DiscoverType[]).map((type) => ({ params: { type } }));
+}
+const { type } = Astro.params as { type: DiscoverType };
+const items = (type === 'destinations' ? await getDestinations() : type === 'history' ? await getCollection(type) : await getRich(type)) as any[];
+const pick = (ids: string[]) => ids.map((id) => items.find((e) => e.id === id)?.data).filter(Boolean);
+const sectionPills = DISCOVER_MENU_TYPES.map((t) => ({ label: DISCOVER_TYPES[t].name, href: `/discover/${t}/`, active: t === type }));
+// Openings for the other Discover sections (destinations has its own, below).
+const HEROES: Record<string, any> = {
+  festivals: {
+    shots: pick(['virgen-de-la-candelaria', 'inti-raymi', 'senor-de-los-milagros', 'virgen-del-carmen-paucartambo', 'santurantikuy']),
+    kicker: 'Chapter I · Discover', title: 'A year of festivals',
+    tag: 'Devils dancing in Puno, saints carried through Cusco, Lima dressed in purple: the festivals where Peru shows itself most fully, and how to share them as a welcome guest.',
+    facts: [{ dt: 'Festivals', dd: String(items.length) }, { dt: 'UNESCO-listed', dd: String(items.filter((e) => e.data.heritage).length) }, { dt: 'Across the year', dd: 'Feb–Dec' }],
+    jumps: [{ label: 'The calendar', href: '#calendar' }, { label: 'Month by month', href: '#' + (items[0]?.id ?? '') }],
+  },
+  food: {
+    shots: pick(['ceviche', 'rocoto-relleno', 'causa-limena', 'pachamanca', 'pisco-sour']),
+    kicker: 'Chapter I · Discover', title: 'A country at the table',
+    tag: 'Fish from the Pacific, potatoes and chillies from the Andes, fruit from the Amazon, and the cooks of four continents: the dishes that explain why Peru eats so well.',
+    facts: [{ dt: 'Dishes and drinks', dd: String(items.length) }, { dt: 'On UNESCO\u2019s list', dd: 'Ceviche' }, { dt: 'Native potatoes', dd: '3,000+' }],
+    jumps: [{ label: 'From the coast', href: '#g-0' }, { label: 'From the Andes', href: '#g-1' }, { label: 'From the Amazon', href: '#g-2' }, { label: 'To drink', href: '#g-3' }],
+  },
+  traditions: {
+    shots: pick(['scissors-dance', 'andean-weaving', 'wititi', 'marinera', 'retablos']),
+    kicker: 'Chapter I · Discover', title: 'Living traditions',
+    tag: 'Cloth woven on the backstrap loom, iron blades ringing in a dancer\u2019s hand, offerings to Mother Earth: the craft, music and belief that are still part of daily life in Peru.',
+    facts: [{ dt: 'Traditions', dd: String(items.length) }, { dt: 'UNESCO-listed', dd: String(items.filter((e) => e.data.heritage).length) }],
+    jumps: [{ label: 'Weaving & craft', href: '#g-0' }, { label: 'Music & dance', href: '#g-1' }, { label: 'Belief & community', href: '#g-2' }],
+  },
+};
+const hero = HEROES[type];
+const GROUP_INTROS: Record<string, string> = {
+  'From the coast': 'Lima and the Pacific shore, where the cooking of Spain, Africa, China and Japan met the fish of a cold, rich sea.',
+  'From the Andes': 'The potato, the chilli and the earth oven: the highland cooking that fed the Incas, and still feeds the mountains.',
+  'From the Amazon': 'Plantain, river fish and rice wrapped in leaves: the food of the forest and its rivers.',
+  'To drink': 'Grape brandy from the coastal valleys, and purple corn from the Andes.',
+  'Weaving & craft': 'Made by hand, in workshops and homes, by families who have kept the same skills for generations.',
+  'Music & dance': 'From the harp and violin of the Quechua Andes to the caj\u00f3n of the Afro-Peruvian coast.',
+  'Belief & community': 'The old principles that still shape life in the Andes.',
+};
+const groups = (type === 'food' ? FOOD_GROUPS : type === 'traditions' ? TRADITION_GROUPS : []).map((g) => ({ name: g, entries: items.filter((e) => e.data.tag === g) })).filter((g) => g.entries.length);
+// Destinations: World Heritage first (by year of listing), then the rest grouped by area.
+const heritage = type === 'destinations' ? items.filter((e) => e.data.unesco).sort(unescoOrder) : [];
+const others = type === 'destinations' ? items.filter((e) => !e.data.unesco) : [];
+const areas = [...new Set([...DESTINATION_AREAS, ...others.map((e) => e.data.area ?? 'More of Peru')])]
+  .map((a) => ({ name: a, entries: others.filter((e) => (e.data.area ?? 'More of Peru') === a) }))
+  .filter((a) => a.entries.length);
+const published = new Set(items.map((e) => e.id));
+const years = [...new Set(UNESCO_SITES.map((u) => u.year))];
+// The opening crossfade: five places that show Peru's range, from glacier to rainforest.
+const HERO_IDS = ['machu-picchu', 'huascaran', 'lake-titicaca', 'paracas-ica', 'iquitos-pacaya-samiria'];
+const heroShots = type === 'destinations' ? HERO_IDS.map((id) => items.find((e) => e.id === id)).filter(Boolean) : [];
+const heroCredits = heroShots.map((e) => e.data.imageCredit).filter((c, i, a) => c && a.findIndex((x) => x?.author === c.author) === i);
+const starter = STARTER_ROUTE.map((r) => ({ ...r, entry: items.find((e) => e.id === r.id) })).filter((r) => r.entry);
+if (type === 'history') items.sort((a, b) => a.data.order - b.data.order);
+const meta = DISCOVER_TYPES[type];
+const arrow = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+const href = (id: string) => `/discover/${type}/${id}/`;
+---
+<Base title={meta.name} description={`${meta.name} across Peru: ${meta.label}.`} heroNav={type === 'destinations' || Boolean(HEROES[type])}>
+  {type === 'destinations' ? (
+    <header class="city-hero dx-hero" aria-labelledby="dx-title">
+      <div class="dx-hero-imgs" aria-hidden="true">
+        {heroShots.map((e, i) => <img class="dx-hero-img" src={e.data.image} alt="" style={`--d:${i * 7}s${e.data.imagePosition ? `;object-position:${e.data.imagePosition}` : ''}`} fetchpriority={i === 0 ? 'high' : 'low'} />)}
+      </div>
+      <div class="city-hero-veil dx-hero-veil"></div>
+      <div class="city-hero-body dx-hero-body">
+        <p class="dx-hero-crumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/discover/">Discover</a> <span aria-hidden="true">/</span> Destinations</p>
+        <p class="city-hero-kicker">Chapter I · Discover</p>
+        <h1 id="dx-title" class="city-hero-title dx-hero-title">Where to go</h1>
+        <p class="city-hero-tag dx-hero-tag">Peru is far larger than its famous few. These are the places we would send a friend: each researched, each with its story, the right season and the way to enjoy it slowly.</p>
+        <dl class="dx-hero-facts">
+          <div><dt>Destinations</dt><dd>{items.length}</dd></div>
+          <div><dt>World Heritage Sites</dt><dd>{UNESCO_SITES.length}</dd></div>
+          <div><dt>From the sea to the summits</dt><dd>0–5,200 m</dd></div>
+        </dl>
+        <p class="dx-hero-jumps">
+          <a href="#start">A first trip</a>
+          <a href="#map">The map</a>
+          <a href="#wh-h">World Heritage</a>
+          <a href="#regions">By region</a>
+        </p>
+      </div>
+      <p class="city-hero-credit dx-hero-credit">Photos: {heroCredits.map((c, i) => <>{i > 0 && ', '}<a href={c.url} target="_blank" rel="noopener">{c.author}</a></>)}, via Wikimedia Commons</p>
+    </header>
+  ) : hero ? (
+    <ChapterHero shots={hero.shots} crumbs={[{ label: 'Home', href: '/' }, { label: 'Discover', href: '/discover/' }, { label: meta.name }]} kicker={hero.kicker} title={hero.title} tag={hero.tag} facts={hero.facts} jumps={hero.jumps} pills={sectionPills} />
+  ) : (
+  <header class="page-head">
+    <div class="page-head-inner">
+      {type === 'history'
+        ? <p class="crumbs"><a href="/">Home</a> / History</p>
+        : <p class="crumbs"><a href="/">Home</a> / <a href="/discover/">Discover</a> / {meta.name}</p>}
+      <span class="label"><span class="chapter-num">{type === 'history' ? 'III' : 'I'}</span>{meta.label}</span>
+      <h1 class="h2">{meta.name}</h1>
+      {type === 'destinations' && <p class="lede">Peru is far larger than its famous few. These are the places we would send a friend: each researched, each with its story, the right season and the way to enjoy it slowly.</p>}
+      {type === 'history' && <p class="lede">Five thousand years in {items.length} moments: from Caral, raised in the age of Egypt's pyramids, through the Incas and the conquest, to the Peru you will travel through today. Most end with where you can still see it today.</p>}
+      {type !== 'history' && <div class="pills">{DISCOVER_MENU_TYPES.map((t) => <a class={`pill ${t === type ? 'active' : ''}`} href={`/discover/${t}/`}>{DISCOVER_TYPES[t].name}</a>)}</div>}
+    </div>
+  </header>
+  )}
+
+  {type === 'destinations' && (
+    <>
+      {starter.length > 0 && (
+        <section class="wrap dx-start" id="start" aria-labelledby="start-h">
+          <p class="label">Start here</p>
+          <h2 id="start-h" class="h2">A first trip, <em>gently</em> upward</h2>
+          <p class="dx-start-lede">If this is your first time in Peru, this is the route we would choose: five places in an order that climbs slowly, so the altitude never spoils a day.</p>
+          <ol class="dx-route">
+            {starter.map((r, i) => (
+              <li class="dx-stop up">
+                <a href={href(r.id) + ROUTE_QUERY}>
+                  <span class="dx-stop-img">{r.entry.data.image && <img src={r.entry.data.image} alt="" loading="lazy" style={r.entry.data.imagePosition ? `object-position:${r.entry.data.imagePosition}` : undefined} />}<span class="dx-stop-n" aria-hidden="true">{i + 1}</span></span>
+                  <span class="dx-stop-step">{r.step}</span>
+                  <span class="dx-stop-name">{r.entry.data.title}</span>
+                  <span class="dx-stop-note">{r.note}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <div class="dx-filters" id="dx-filters" hidden>
+        <div class="dx-filters-inner">
+          <div class="dx-fgroup" role="group" aria-label="Travel style">
+            <span class="dx-flabel">Travel style</span>
+            <button type="button" class="pill active" data-f="style" data-v="" aria-pressed="true">All</button>
+            {(Object.keys(STYLES) as Style[]).map((k) => <button type="button" class="pill" data-f="style" data-v={k} aria-pressed="false">{STYLES[k].short}</button>)}
+          </div>
+          <div class="dx-fgroup" role="group" aria-label="Effort">
+            <span class="dx-flabel">Effort</span>
+            <button type="button" class="pill active" data-f="effort" data-v="" aria-pressed="true">Any</button>
+            {(Object.keys(EFFORT_LABEL) as (keyof typeof EFFORT_LABEL)[]).map((k) => <button type="button" class="pill" data-f="effort" data-v={k} aria-pressed="false">{EFFORT_LABEL[k]}</button>)}
+          </div>
+          <div class="dx-fgroup">
+            <label class="dx-toggle"><input type="checkbox" id="dx-low" /> <span>Avoid high altitude</span></label>
+          </div>
+          <p class="dx-count" id="dx-count" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <DestinationsMap items={items} />
+
+      <section class="wh dx-section" aria-labelledby="wh-h">
+        <div class="wh-inner">
+          <p class="label wh-label">UNESCO World Heritage</p>
+          <h2 id="wh-h" class="h2">Thirteen places the <em>world</em> agreed to keep</h2>
+          <p class="wh-lede">From the Inca capital, listed in 1983, to an ancient solar observatory in the desert, listed in 2021, Peru holds {UNESCO_SITES.length} World Heritage Sites: cities and citadels, lines drawn across the desert, high mountains and deep rainforest. Each name below that is underlined opens its portrait.</p>
+          <ol class="wh-line">
+            {years.map((y) => (
+              <li class="wh-year up">
+                <span class="wh-dot" aria-hidden="true"></span>
+                <span class="wh-y">{y}</span>
+                {UNESCO_SITES.filter((u) => u.year === y).map((u) => published.has(u.dest)
+                  ? <a class="wh-site is-live" href={`/discover/destinations/${u.dest}/`}>{u.short}</a>
+                  : <span class="wh-site">{u.short}</span>)}
+              </li>
+            ))}
+          </ol>
+          {heritage.length > 0 && <div class="dx-grid">{heritage.map((e) => <DestinationCard entry={e} />)}</div>}
+          <p class="dx-none" hidden>None of the World Heritage Sites match these choices.</p>
+        </div>
+      </section>
+      <div id="regions" class="dx-anchor" aria-hidden="true"></div>
+      {areas.map((a) => (
+        <section class="wrap dx-area dx-section" aria-labelledby={`area-${a.name}`}>
+          <h2 id={`area-${a.name}`} class="h2 dx-area-h">{a.name}</h2>
+          <div class="dx-grid">{a.entries.map((e) => <DestinationCard entry={e} />)}</div>
+        </section>
+      ))}
+      <p class="wrap dx-empty" id="dx-empty" hidden>Nothing matches all of these choices. <button type="button" class="dx-reset">Show every destination</button></p>
+      <div class="dx-end" aria-hidden="true"></div>
+    </>
+  )}
+
+  {type === 'history' && (
+    <div class="wrap"><div class="hist-inner hist-page">
+      <HistoryTimeline items={items} variant="full" />
+    </div></div>
+  )}
+
+  {type === 'festivals' && <FestivalsCalendar items={items} />}
+
+  {(type === 'food' || type === 'traditions') && (
+    <>
+      {groups.map((g, gi) => (
+        <section class={`wrap gx-group${gi % 2 ? ' is-alt' : ''}`} id={`g-${gi}`} aria-labelledby={`g-${gi}-h`}>
+          <div class="gx-head">
+            <p class="label">{type === 'food' ? 'Gastronomy' : 'Traditions'}</p>
+            <h2 id={`g-${gi}-h`} class="h2">{g.name}</h2>
+            <p class="gx-intro">{GROUP_INTROS[g.name]}</p>
+          </div>
+          <div class="dx-grid">{g.entries.map((e) => <DestinationCard entry={e} base={`/discover/${type}/`} eyebrow={e.data.place ?? e.data.region} />)}</div>
+        </section>
+      ))}
+      {type === 'food' && (
+        <section class="gx-cta">
+          <div class="gx-cta-inner">
+            <p class="label">Chapter II · Eat &amp; Drink</p>
+            <h2 class="h2">Where to <em>eat</em> them</h2>
+            <p>Our hand-picked restaurants, cafés and bars in Lima, Cusco and Arequipa, from cevicherías to tasting menus, with how much English to expect.</p>
+            <p class="gx-cta-links"><a href="/lima/restaurants/">Lima</a><a href="/cusco/restaurants/">Cusco</a><a href="/arequipa/restaurants/">Arequipa</a></p>
+          </div>
+        </section>
+      )}
+      <div class="dx-end" aria-hidden="true"></div>
+    </>
+  )}
+
+</Base>
+
+<style>
+  .wh { background: #1F2A44; color: #efe9dc; padding: 5.5rem 3rem 6rem; position: relative; overflow: hidden; --gold: #b08d3c; --gold-soft: #d9c08a; }
+  .wh-inner { max-width: 1160px; margin: 0 auto; }
+  .wh-label { color: var(--gold-soft); }
+  .wh .h2 { color: #fff; max-width: 18ch; }
+  .wh .h2 em { color: var(--sand); }
+  .wh-lede { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.75; max-width: 680px; margin-top: 1.2rem; color: #ece6d8; }
+  /* The thirteen, as a line through time. */
+  .wh-line { list-style: none; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 0; margin: 3.2rem 0 3.6rem; padding: 0; position: relative; }
+  .wh-line::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: linear-gradient(90deg, var(--gold-soft), var(--gold) 60%, rgba(217,192,138,.3)); }
+  .wh-year { position: relative; padding: 1.6rem .4rem 0 0; display: flex; flex-direction: column; gap: .3rem; }
+  .wh-dot { position: absolute; top: 1px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: #1F2A44; border: 1px solid var(--gold-soft); }
+  .wh-y { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; line-height: 1; color: var(--gold-soft); margin-bottom: .25rem; }
+  .wh-site { font-size: .9rem; line-height: 1.35; color: rgba(239,233,220,.72); }
+  a.wh-site { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(217,192,138,.55); align-self: flex-start; }
+  a.wh-site:hover, a.wh-site:focus-visible { color: var(--gold-soft); border-color: var(--gold-soft); }
+  .wh-year:has(a.wh-site) .wh-dot { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 5px rgba(176,141,60,.18); }
+
+  .dx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.1rem; }
+  .dx-area { padding-top: 5rem; padding-bottom: 0; }
+  .dx-area-h { margin-bottom: 1.8rem; }
+  .dx-end { height: 5.5rem; }
+  .gx-group { padding-top: 5rem; padding-bottom: 0; scroll-margin-top: 4rem; }
+  .gx-head { max-width: 680px; margin-bottom: 2rem; }
+  .gx-intro { font-family: 'Newsreader', serif; font-size: 1.12rem; line-height: 1.7; color: #3d3a33; margin-top: .8rem; }
+  .gx-cta { background: #1F2A44; color: #efe9dc; padding: 4.5rem 3rem; margin-top: 5.5rem; }
+  .gx-cta-inner { max-width: 1160px; margin: 0 auto; }
+  .gx-cta .label { color: #d9c08a; }
+  .gx-cta .h2 { color: #fff; }
+  .gx-cta .h2 em { color: var(--sand); }
+  .gx-cta p { font-family: 'Newsreader', serif; font-size: 1.12rem; line-height: 1.7; max-width: 620px; margin-top: .9rem; }
+  .gx-cta-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .gx-cta-links a { font-family: 'Jost', sans-serif; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; text-decoration: none; padding: .6rem 1.2rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); }
+  .gx-cta-links a:hover { background: #e7cf8f; color: #161E33; border-color: #e7cf8f; }
+
+  /* Opening: a slow crossfade through five places, with the chapter's figures. */
+  .dx-hero { min-height: min(92vh, 860px); min-height: min(92svh, 860px); }
+  .dx-hero-imgs { position: absolute; inset: 0; }
+  .dx-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: dx-fade 35s linear infinite; animation-delay: var(--d); }
+  .dx-hero-img:first-child { opacity: 1; }
+  @keyframes dx-fade { 0% { opacity: 0; transform: scale(1.08); } 4% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; transform: scale(1); } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .dx-hero-img { animation: none; } .dx-hero-img:not(:first-child) { display: none; } }
+  .dx-hero-veil { background: linear-gradient(90deg, rgba(24,32,54,.55) 0%, rgba(24,32,54,.2) 45%, rgba(24,32,54,0) 70%), linear-gradient(to bottom, rgba(31,42,68,.45) 0%, rgba(31,42,68,0) 22%, rgba(31,42,68,0) 45%, rgba(31,42,68,.78) 100%); }
+  .dx-hero-body { padding-bottom: 3.2rem; }
+  .dx-hero-crumbs { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-bottom: 1.4rem; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .dx-hero-crumbs a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); }
+  .dx-hero-title { font-size: clamp(3.4rem, 8vw, 7rem); }
+  .dx-hero-tag { max-width: 600px; font-size: 1.12rem; }
+  .dx-hero-facts { display: flex; flex-wrap: wrap; gap: 0 3rem; margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(217,192,138,.55); max-width: 640px; }
+  .dx-hero-facts div { display: flex; flex-direction: column-reverse; }
+  .dx-hero-facts dt { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.88); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .dx-hero-facts dd { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 3.6vw, 3rem); line-height: 1; color: #f4e6c4; text-shadow: 0 1px 14px rgba(0,0,0,.5); margin-bottom: .3rem; }
+  .dx-hero-jumps { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.8rem; }
+  .dx-hero-jumps a { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; text-decoration: none; padding: .55rem 1.05rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.1); backdrop-filter: blur(6px); transition: background .3s ease, color .3s ease, border-color .3s ease; }
+  .dx-hero-jumps a:hover, .dx-hero-jumps a:focus-visible { background: #e7cf8f; border-color: #e7cf8f; color: #161E33; }
+  .dx-hero-credit { max-width: 46%; text-align: right; }
+  .dx-anchor { scroll-margin-top: 8rem; }
+  #wh-h { scroll-margin-top: 8rem; }
+
+  /* Start here: a five-stop route, numbered, climbing gently. */
+  .dx-start { padding-top: 4.5rem; padding-bottom: 4.5rem; scroll-margin-top: 4rem; }
+  .dx-start-lede { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.7; color: #3d3a33; max-width: 640px; margin-top: 1rem; }
+  .dx-route { list-style: none; padding: 0; margin: 2.4rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; counter-reset: stop; position: relative; }
+  .dx-stop a { display: flex; flex-direction: column; text-decoration: none; color: inherit; position: relative; z-index: 1; }
+  .dx-stop-img { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--sage-pale); box-shadow: 0 14px 30px -22px rgba(31,42,68,.5); }
+  .dx-stop-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.16,1,.3,1); }
+  .dx-stop a:hover .dx-stop-img img, .dx-stop a:focus-visible .dx-stop-img img { transform: scale(1.06); }
+  .dx-stop-n { position: absolute; left: .7rem; bottom: .7rem; width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: #2a2412; background: linear-gradient(135deg, #f6e3a9, #cfa94f); box-shadow: 0 0 0 3px var(--cream); }
+  .dx-stop-step { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sage-dark); margin-top: 1rem; }
+  .dx-stop-name { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; line-height: 1.1; color: var(--dark); margin: .25rem 0 .35rem; }
+  .dx-stop a:hover .dx-stop-name { color: var(--sage-dark); }
+  .dx-stop-note { font-size: .98rem; line-height: 1.55; color: #4a463e; }
+
+  /* Filters: a calm bar that stays in reach while you scroll. */
+  .dx-filters { position: sticky; top: 72px; z-index: 30; background: rgba(250,248,244,.94); backdrop-filter: blur(10px); border-top: 1px solid rgba(163,74,39,.15); border-bottom: 1px solid rgba(163,74,39,.15); }
+  .dx-filters-inner { max-width: calc(1160px + 6rem); margin: 0 auto; padding: .9rem 3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.8rem; }
+  .dx-fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+  .dx-flabel { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sage-dark); margin-right: .3rem; }
+  .dx-filters .pill { cursor: pointer; font: inherit; font-size: .8rem; }
+  .dx-toggle { display: inline-flex; align-items: center; gap: .5rem; font-size: .95rem; cursor: pointer; color: var(--dark); }
+  .dx-toggle input { width: 1.15rem; height: 1.15rem; accent-color: var(--sage); }
+  .dx-count { margin-left: auto; font-size: .9rem; color: #4a463e; }
+  .dx-none { color: #efe9dc; font-family: 'Newsreader', serif; font-size: 1.1rem; }
+  .dx-empty { padding-top: 4rem; font-family: 'Newsreader', serif; font-size: 1.2rem; }
+  .dx-reset, .dx-empty button { font: inherit; color: var(--sage-dark); background: none; border: 0; border-bottom: 1px solid currentColor; cursor: pointer; padding: 0; }
+  .dx-section[hidden] { display: none; }
+
+  @media (max-width: 900px) {
+    .dx-hero-facts { gap: 0 1.8rem; }
+    .dx-hero-credit { max-width: none; left: 1.5rem; right: 1.5rem; text-align: left; }
+    .dx-route { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .8rem; }
+    .dx-stop { scroll-snap-align: start; }
+    .dx-filters { position: static; }
+    .dx-filters-inner { padding: 1rem 1.5rem; }
+    .dx-count { margin-left: 0; width: 100%; }
+    .wh { padding: 4rem 1.5rem 4.5rem; }
+    .wh-line { grid-template-columns: 1fr; gap: 1.1rem; margin: 2.4rem 0 3rem; padding-left: 1.6rem; }
+    .wh-line::before { left: 6px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: linear-gradient(180deg, var(--gold-soft), var(--gold) 60%, rgba(217,192,138,.3)); }
+    .wh-year { padding: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
+    .wh-dot { left: -1.6rem; top: .45rem; }
+    .wh-y { width: 3.4rem; margin: 0; }
+  }
+</style>
+
+<script>
+  // Destination filters: travel style, effort and altitude. Without JavaScript the bar stays hidden
+  // and every destination shows.
+  const bar = document.getElementById('dx-filters');
+  if (bar) {
+    bar.hidden = false;
+    const cards = [...document.querySelectorAll<HTMLElement>('.dx-section .dx-card')];
+    const sections = [...document.querySelectorAll<HTMLElement>('.dx-section')];
+    const count = document.getElementById('dx-count')!;
+    const empty = document.getElementById('dx-empty')!;
+    const low = document.getElementById('dx-low') as HTMLInputElement;
+    const state = { style: '', effort: '' };
+    const apply = () => {
+      let shown = 0;
+      for (const c of cards) {
+        const ok = (!state.style || (c.dataset.styles ?? '').split(' ').includes(state.style))
+          && (!state.effort || c.dataset.effort === state.effort)
+          && (!low.checked || c.dataset.high !== '1');
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const s of sections) {
+        const any = [...s.querySelectorAll<HTMLElement>('.dx-card')].some((c) => !c.hidden);
+        if (s.classList.contains('wh')) (s.querySelector('.dx-none') as HTMLElement).hidden = any;
+        else s.hidden = !any;
+      }
+      // The map dims what does not match, rather than hiding it, so the country stays whole.
+      document.querySelectorAll<HTMLElement>('.pmap-pin, .pmap-group a').forEach((el) => {
+        const ok = (!state.style || (el.dataset.styles ?? '').split(' ').includes(state.style))
+          && (!state.effort || el.dataset.effort === state.effort)
+          && (!low.checked || el.dataset.high !== '1');
+        el.classList.toggle('is-dim', !ok);
+      });
+      const filtered = state.style || state.effort || low.checked;
+      count.textContent = filtered ? `Showing ${shown} of ${cards.length} destinations` : `${cards.length} destinations`;
+      empty.hidden = shown > 0;
+    };
+    bar.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-f]');
+      if (!b) return;
+      const f = b.dataset.f as 'style' | 'effort';
+      state[f] = b.dataset.v ?? '';
+      bar.querySelectorAll<HTMLButtonElement>(`button[data-f="${f}"]`).forEach((x) => {
+        const on = x === b;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-pressed', String(on));
+      });
+      apply();
+    });
+    low.addEventListener('change', apply);
+    document.querySelectorAll('.dx-reset').forEach((r) => r.addEventListener('click', () => {
+      state.style = ''; state.effort = ''; low.checked = false;
+      bar.querySelectorAll<HTMLButtonElement>('button[data-f]').forEach((x) => { const on = !x.dataset.v; x.classList.toggle('active', on); x.setAttribute('aria-pressed', String(on)); });
+      apply();
+    }));
+    apply();
+  }
+</script>

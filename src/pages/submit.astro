@@ -1,0 +1,22 @@
+---
+import InfoPage from '../layouts/InfoPage.astro';
+// Point this at a form service (Formspree / Web3Forms) that emails the owner. No database.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+<InfoPage title="Suggest a place" lede="Know somewhere English-speakers in Lima, Cusco or Arequipa should know about? Tell us. We verify everything before it is listed.">
+  {endpoint ? (
+    <form method="POST" action={endpoint} style="display:grid;gap:1rem;max-width:520px">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
+      <label>Your name<input class="field" name="name" required /></label>
+      <label>Email<input class="field" type="email" name="email" required /></label>
+      <label>Topic
+        <select class="field" name="topic"><option>Suggest a place</option><option>advertise</option><option>Correction</option></select>
+      </label>
+      <label>Message<textarea class="field" name="message" rows="5" required></textarea></label>
+      <button class="btn-sand" type="submit" style="border:0">Send</button>
+    </form>
+  ) : (
+    <p class="disclosure">The contact form is not connected yet. Set <code>PUBLIC_FORM_ENDPOINT</code> to a form service URL before launch.</p>
+  )}
+  <style>.field{display:block;width:100%;margin-top:.4rem;font:inherit;padding:.7rem 1rem;border:1px solid rgba(0,0,0,.18);background:#fff;border-radius:3px}</style>
+</InfoPage>

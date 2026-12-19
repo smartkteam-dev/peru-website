@@ -1,0 +1,98 @@
+---
+import Base from '../../../layouts/Base.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import ListingCard from '../../../components/ListingCard.astro';
+import { getCollection } from 'astro:content';
+import DestinationPage from '../../../components/DestinationPage.astro';
+import { DISCOVER_TYPES, CITY_META, STARTER_ROUTE, getListings, discoverPhoto, getDestinations, destinationSequence, getRich, type DiscoverType } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const type of Object.keys(DISCOVER_TYPES) as DiscoverType[]) {
+    if (type === 'destinations') {
+      // Two separate reading orders, so "Previous" and "Next" never jump between lists:
+      // the World Heritage Sites by year of listing, and the rest of Peru by region.
+      const seq = destinationSequence(await getDestinations());
+      const route = STARTER_ROUTE.map((r) => ({ ...r, entry: seq.find((e) => e.id === r.id) })).filter((r) => r.entry);
+      for (const [kind, chain] of [['heritage', seq.filter((e) => e.data.unesco)], ['more', seq.filter((e) => !e.data.unesco)]] as const) {
+        chain.forEach((entry, i) => out.push({
+          params: { type, slug: entry.id },
+          props: { entry, prev: chain[i - 1], next: chain[i + 1], nav: { kind, index: i + 1, total: chain.length }, route },
+        }));
+      }
+      continue;
+    }
+    if (type === 'festivals' || type === 'food' || type === 'traditions') {
+      const chain = await getRich(type);
+      const word = { festivals: ['Festivals', 'through the year', 'festival'], food: ['Gastronomy', 'coast, Andes, Amazon', 'dish'], traditions: ['Traditions', 'craft, music and belief', 'tradition'] }[type];
+      chain.forEach((entry, i) => out.push({
+        params: { type, slug: entry.id },
+        props: { entry, prev: chain[i - 1], next: chain[i + 1], nav: { kind: 'custom', labels: { title: word[0], detail: `${i + 1} of ${chain.length}, ${word[1]}`, prev: `Previous ${word[2]}`, next: `Next ${word[2]}` } } },
+      }));
+      continue;
+    }
+    for (const entry of await getCollection(type)) out.push({ params: { type, slug: entry.id }, props: { entry } });
+  }
+  return out;
+}
+const { type } = Astro.params as { type: DiscoverType };
+const { entry, prev, next, nav, route } = Astro.props as { entry: any; prev?: any; next?: any; nav?: any; route?: any };
+const isRich = (type === 'destinations' || type === 'festivals' || type === 'food' || type === 'traditions') && entry.data.curated;
+const isDest = isRich;
+const section = {
+  destinations: { key: 'destinations', name: 'Destinations' },
+  festivals: { key: 'festivals', name: 'Festivals', kicker: entry.data.when, all: 'festivals' },
+  food: { key: 'food', name: 'Gastronomy', kicker: entry.data.tag, all: 'dishes' },
+  traditions: { key: 'traditions', name: 'Traditions', kicker: entry.data.tag, all: 'traditions' },
+}[type as 'destinations'];
+const d = entry.data;
+const photo = discoverPhoto(d);
+const nearby = d.nearbyCity ? (await getListings()).filter((l) => l.data.city === d.nearbyCity).slice(0, 3) : [];
+---
+<Base title={d.title} description={d.summary} image={photo ? new URL(photo, Astro.site).href : undefined} heroNav={isDest}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.summary,
+    url: new URL(`/discover/${type}/${entry.id}/`, Astro.site).href,
+    image: photo ? new URL(photo, Astro.site).href : undefined,
+    isPartOf: { '@type': 'WebSite', name: 'Discover Peru', url: new URL('/', Astro.site).href },
+    about: { '@type': type === 'destinations' ? 'TouristDestination' : 'Place', name: d.place ?? d.title, address: { '@type': 'PostalAddress', addressRegion: d.region, addressCountry: 'PE' } },
+    ...(d.sources?.length ? { citation: d.sources } : {}),
+  }}>
+  {isDest ? (
+    <>
+      <DestinationPage entry={entry} prev={prev} next={next} nav={nav} route={route} section={section}>
+        <div class="wrap narrow" style="padding-top:3rem;padding-bottom:0"><AdSlot /></div>
+      </DestinationPage>
+    </>
+  ) : (<>
+  <header class="page-head dark">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/" style="color:rgba(255,255,255,.85)">Home</a> / {type !== 'history' && <><a href="/discover/" style="color:rgba(255,255,255,.85)">Discover</a> / </>}<a href={`/discover/${type}/`} style="color:rgba(255,255,255,.85)">{DISCOVER_TYPES[type].name}</a></p>
+      <span class="label">{d.when ?? d.tag ?? d.era ?? DISCOVER_TYPES[type].label} · {d.region}</span>
+      <h1 class="h2">{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+    </div>
+  </header>
+  <div class="wrap narrow">
+    {photo && <figure class="detail-photo"><div class="detail-hero"><img src={photo} alt={d.imageAlt ?? d.title} /></div>{(d.imageCaption || d.imageCredit) && <figcaption>{[d.imageCaption, d.imageCredit].filter(Boolean).join(' ')}</figcaption>}</figure>}
+    <div class="d-meta">
+      {[...new Set([d.region, d.place, d.altitude, d.when].filter(Boolean))].map((m) => <span>{m}</span>)}
+    </div>
+    <div class="prose prose-book" style="margin-top:2rem">
+      {d.body
+        ? <><p>{d.body}</p>{d.visit && <p><strong>See it today.</strong> {d.visit}</p>}</>
+        : <p>A fuller guide to this is in preparation. In the meantime, <a href="/submit/">tell us what you would like to know</a>.</p>}
+    </div>
+    <AdSlot />
+  </div>
+  {nearby.length > 0 && d.nearbyCity && (
+    <div class="wrap" style="padding-top:0">
+      <h2 class="h2" style="font-size:2rem;margin-bottom:1.5rem">Nearby in {CITY_META[d.nearbyCity as keyof typeof CITY_META].name}</h2>
+      <div class="l-grid">{nearby.map((l) => <ListingCard listing={l} />)}</div>
+    </div>
+  )}
+  </>)}
+</Base>

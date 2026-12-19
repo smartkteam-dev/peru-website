@@ -1,0 +1,34 @@
+---
+// Chapter index pages: II (eat-drink) and the hidden Daily Life page (daily-life), kept unlinked for later.
+import Base from '../layouts/Base.astro';
+import ListingBrowser from '../components/ListingBrowser.astro';
+import { CITY_META, CATEGORY_META, CHAPTERS, getListings, type Category } from '../lib/site';
+
+import { CHAPTER_PAGES as MAP } from '../lib/site';
+
+export function getStaticPaths() {
+  return Object.keys(MAP).map((chapter) => ({ params: { chapter } }));
+}
+const { chapter } = Astro.params as { chapter: keyof typeof MAP };
+const m = MAP[chapter];
+const cats = (Object.keys(CATEGORY_META) as Category[]).filter((c) => CATEGORY_META[c].chapter === m.key);
+const listings = (await getListings()).filter((l) => cats.includes(l.data.category));
+const num = CHAPTERS[m.key].numeral;
+---
+<Base title={m.title} description={m.lede}>
+  <header class="page-head">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/">Home</a> / Chapter {num}</p>
+      <span class="label"><span class="chapter-num">{num}</span>{m.title}</span>
+      <h1 class="h2">{m.title}</h1>
+      <p class="lede">{m.lede}</p>
+      <div class="pills">
+        {Object.entries(CITY_META).map(([slug, c]) => <a class="pill" href={`/${slug}/`}>{c.name}</a>)}
+      </div>
+      <div class="pills" style="margin-top:.8rem">
+        {cats.map((c) => <span class="pill" style="cursor:default">{CATEGORY_META[c].name}</span>)}
+      </div>
+    </div>
+  </header>
+  <div class="wrap"><ListingBrowser listings={listings} /></div>
+</Base>

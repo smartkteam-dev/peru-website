@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover Peru — All Things Ancient</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage:       #6B7A47;
+  --sage-light: #8C9B61;
+  --sage-dark:  #4A5630;
+  --sage-pale:  #EEF0E8;
+  --sand:       #C5B49A;
+  --sand-dark:  #A89578;
+  --cream:      #FAF8F4;
+  --off-white:  #F2F0EB;
+  --dark:       #1A1918;
+  --mid:        #6E6C66;
+  --muted:      #B0AEA8;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+/* ── NAV ─────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 72px;
+  transition: background .4s, box-shadow .4s;
+}
+nav.solid {
+  background: rgba(250,248,244,.96);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(0,0,0,.06);
+}
+.nav-side { display: flex; align-items: center; gap: 2.5rem; }
+.nav-link {
+  font-size: .68rem; font-weight: 300; letter-spacing: .22em;
+  text-transform: uppercase; color: rgba(255,255,255,.82);
+  text-decoration: none; cursor: pointer; transition: color .2s;
+}
+nav.solid .nav-link { color: var(--dark); }
+.nav-link:hover { color: var(--sage-light); }
+nav.solid .nav-link:hover { color: var(--sage); }
+.nav-center {
+  position: absolute; left: 50%; transform: translateX(-50%);
+}
+.logo-ring {
+  width: 42px; height: 42px;
+  border: 1.5px solid rgba(255,255,255,.55); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: border-color .25s;
+}
+nav.solid .logo-ring { border-color: var(--sage); }
+.logo-ring span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 400;
+  color: rgba(255,255,255,.85); line-height: 1;
+}
+nav.solid .logo-ring span { color: var(--sage); }
+.btn-enquire {
+  background: var(--sand); color: var(--dark);
+  padding: .48rem 1.4rem; border-radius: 50px;
+  font-size: .68rem; font-weight: 400; letter-spacing: .18em;
+  text-transform: uppercase; text-decoration: none;
+  cursor: pointer; transition: background .25s, transform .2s;
+  border: none; display: inline-block;
+}
+.btn-enquire:hover { background: var(--sand-dark); transform: translateY(-1px); }
+.menu-btn { display: none; background: none; border: none; cursor: pointer; }
+.menu-btn svg { stroke: #fff; }
+nav.solid .menu-btn svg { stroke: var(--dark); }
+
+/* ── HERO ─────────────────────────────── */
+#hero {
+  position: relative; height: 100vh; min-height: 680px;
+  overflow: hidden; background: #2a2e1e;
+}
+.hero-photo {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1920&q=88') center/cover no-repeat;
+  will-change: transform;
+}
+.hero-veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(26,25,24,.1) 0%, rgba(26,25,24,.25) 55%, rgba(26,25,24,.72) 100%);
+}
+.hero-body {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding-top: 72px;
+}
+.hero-kicker {
+  font-size: .65rem; font-weight: 300; letter-spacing: .5em;
+  text-transform: uppercase; color: rgba(255,255,255,.88);
+  text-shadow: 0 1px 12px rgba(0,0,0,.35);
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(5rem, 18vw, 15rem);
+  font-weight: 300; letter-spacing: .3em;
+  color: var(--cream); line-height: 1;
+  text-shadow: 0 2px 24px rgba(0,0,0,.18);
+}
+.hero-sub {
+  font-size: .72rem; font-weight: 300; letter-spacing: .45em;
+  text-transform: uppercase; color: rgba(255,255,255,.9);
+  text-shadow: 0 1px 10px rgba(0,0,0,.3);
+  margin-top: .85rem;
+}
+.hero-foot {
+  position: absolute; bottom: 2.5rem; left: 3rem; right: 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.hero-stat {
+  font-size: .72rem; font-weight: 400; letter-spacing: .2em;
+  text-transform: uppercase; color: #fff;
+  text-shadow: 0 1px 10px rgba(0,0,0,.4);
+  border-left: 1.5px solid rgba(255,255,255,.45);
+  padding-left: 1rem;
+}
+.hero-stat strong { font-weight: 500; }
+.hero-explore {
+  display: flex; align-items: center; gap: .55rem;
+  font-size: .7rem; font-weight: 400; letter-spacing: .2em;
+  text-transform: uppercase; color: rgba(255,255,255,.9);
+  text-decoration: none; cursor: pointer;
+  text-shadow: 0 1px 10px rgba(0,0,0,.4);
+  transition: gap .2s, color .2s;
+  border-bottom: 1px solid rgba(255,255,255,.4);
+  padding-bottom: 2px;
+}
+.hero-explore:hover { gap: .9rem; color: #fff; border-bottom-color: rgba(255,255,255,.9); }
+.hero-meta { display: none; }
+.hero-down {
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  font-size: .62rem; font-weight: 200; letter-spacing: .2em;
+  text-transform: uppercase; color: rgba(255,255,255,.38);
+  animation: bob 2.5s ease infinite;
+}
+.hero-down-line { width: 1px; height: 44px; background: linear-gradient(to bottom, rgba(255,255,255,.35), transparent); }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+/* ── SHARED SECTION ATOMS ─────────────── */
+.label {
+  display: block; font-size: .65rem; font-weight: 300;
+  letter-spacing: .32em; text-transform: uppercase;
+  color: var(--sage); margin-bottom: .9rem;
+}
+.h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.6rem);
+  font-weight: 400; line-height: 1.12; color: var(--dark);
+}
+.h2 em { font-style: italic; color: var(--sage); }
+.body-text {
+  font-size: .9rem; font-weight: 300; color: var(--mid); line-height: 1.9;
+}
+.link-arrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .68rem; font-weight: 300; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--sage);
+  text-decoration: none; cursor: pointer;
+  transition: gap .2s;
+}
+.link-arrow:hover { gap: .9rem; }
+.divider { width: 40px; height: 1px; background: var(--sage); opacity: .4; margin: 1.75rem 0; }
+
+/* ── INTRO ─────────────────────────────── */
+#intro { padding: 7rem 3rem; background: var(--cream); }
+.intro-grid {
+  max-width: 1160px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+}
+.intro-stats { display: flex; gap: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,.07); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 300; color: var(--sage); line-height: 1;
+}
+.stat-lbl {
+  font-size: .63rem; font-weight: 300; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--muted); margin-top: .3rem;
+}
+
+/* ── DESTINATIONS ─────────────────────── */
+#destinations { padding: 6rem 3rem; background: var(--off-white); }
+.dest-header {
+  max-width: 1160px; margin: 0 auto 3.5rem;
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.dest-grid {
+  max-width: 1160px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  grid-template-rows: 290px 290px;
+  gap: .9rem;
+}
+.d-main { grid-row: span 2; }
+.d-card {
+  position: relative; border-radius: 3px; overflow: hidden;
+  background: var(--dark); cursor: pointer;
+}
+.d-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .7s ease, filter .4s;
+  filter: brightness(.82);
+}
+.d-card:hover img { transform: scale(1.06); filter: brightness(.65); }
+.d-mask {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,25,24,.72) 0%, transparent 52%);
+}
+.d-body { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.75rem 1.5rem; }
+.d-region {
+  font-size: .6rem; font-weight: 300; letter-spacing: .22em;
+  text-transform: uppercase; color: rgba(255,255,255,.48); margin-bottom: .35rem;
+}
+.d-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.3rem,2.2vw,1.85rem); font-weight: 400;
+  color: #fff; line-height: 1.1; margin-bottom: .4rem;
+}
+.d-arrow {
+  display: flex; align-items: center; gap: .45rem;
+  font-size: .62rem; font-weight: 300; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--sand);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .3s, transform .3s;
+}
+.d-card:hover .d-arrow { opacity: 1; transform: translateY(0); }
+
+/* ── FESTIVALS ─────────────────────────── */
+#festivals { padding: 7rem 3rem; background: var(--sage-dark); position: relative; overflow: hidden; }
+#festivals::before {
+  content: ''; position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?auto=format&fit=crop&w=1920&q=50') center/cover;
+  opacity: .07;
+}
+.fest-inner { max-width: 1160px; margin: 0 auto; position: relative; }
+.fest-header { margin-bottom: 3.5rem; }
+.fest-header .label { color: rgba(255,255,255,.4); }
+.fest-header .h2 { color: #fff; }
+.fest-header .h2 em { color: var(--sand); }
+.fest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+.f-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 3px; overflow: hidden; cursor: pointer;
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.f-card:hover {
+  background: rgba(255,255,255,.09);
+  border-color: rgba(197,180,154,.35);
+  transform: translateY(-5px);
+}
+.f-img { aspect-ratio: 16/9; overflow: hidden; }
+.f-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.f-card:hover .f-img img { transform: scale(1.06); }
+.f-body { padding: 1.5rem; }
+.f-badge {
+  display: inline-block;
+  border: 1px solid rgba(197,180,154,.45); color: var(--sand);
+  font-size: .6rem; font-weight: 300; letter-spacing: .2em;
+  text-transform: uppercase; padding: .22rem .7rem;
+  border-radius: 50px; margin-bottom: .85rem;
+}
+.f-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 400; color: #fff;
+  line-height: 1.15; margin-bottom: .55rem;
+}
+.f-desc { font-size: .82rem; font-weight: 300; color: rgba(255,255,255,.46); line-height: 1.8; }
+
+/* ── FOOD ───────────────────────────────── */
+#food { padding: 7rem 3rem; background: var(--cream); }
+.food-inner { max-width: 1160px; margin: 0 auto; }
+.food-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: end; margin-bottom: 3.5rem;
+}
+.food-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: .9rem; }
+.food-card { cursor: pointer; }
+.food-img {
+  aspect-ratio: 3/4; overflow: hidden; border-radius: 2px;
+  background: var(--off-white); margin-bottom: .85rem;
+}
+.food-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .6s; filter: brightness(.94);
+}
+.food-card:hover .food-img img { transform: scale(1.06); }
+.food-tag {
+  font-size: .6rem; font-weight: 300; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: .3rem;
+}
+.food-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 400; color: var(--dark); margin-bottom: .2rem;
+}
+.food-note { font-size: .78rem; font-weight: 300; color: var(--mid); line-height: 1.65; }
+
+/* ── HISTORY ────────────────────────────── */
+#history { padding: 7rem 3rem; background: var(--off-white); }
+.hist-inner { max-width: 1100px; margin: 0 auto; }
+.hist-header { text-align: center; margin-bottom: 5rem; }
+.hist-item {
+  display: grid; grid-template-columns: 160px 1px 1fr;
+  gap: 3rem; padding: 3rem 0;
+  border-bottom: 1px solid rgba(0,0,0,.06); align-items: start;
+}
+.h-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 300; color: var(--sage); line-height: 1;
+}
+.h-stem {
+  width: 1px; height: 100%; background: rgba(107,122,71,.2);
+  position: relative;
+}
+.h-stem::before {
+  content: ''; position: absolute; top: 0; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px; height: 7px; border-radius: 50%; background: var(--sage);
+}
+.h-body { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.h-era {
+  font-size: .62rem; font-weight: 300; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: .45rem;
+}
+.h-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 400; color: var(--dark);
+  line-height: 1.15; margin-bottom: .65rem;
+}
+.h-text { font-size: .86rem; font-weight: 300; color: var(--mid); line-height: 1.85; }
+.h-photo { aspect-ratio: 16/9; border-radius: 2px; overflow: hidden; }
+.h-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── TRADITIONS ─────────────────────────── */
+#traditions { padding: 7rem 3rem; background: var(--cream); }
+.trad-inner { max-width: 1160px; margin: 0 auto; }
+.trad-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: end; margin-bottom: 4rem;
+}
+.trad-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: rgba(0,0,0,.07);
+}
+.t-card {
+  background: var(--cream); padding: 2.25rem 2rem;
+  cursor: pointer; transition: background .25s;
+}
+.t-card:hover { background: var(--off-white); }
+.t-icon { margin-bottom: 1.25rem; }
+.t-icon svg { width: 28px; height: 28px; stroke: var(--sage); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.t-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem; font-weight: 400; color: var(--dark); margin-bottom: .5rem;
+}
+.t-desc { font-size: .82rem; font-weight: 300; color: var(--mid); line-height: 1.82; }
+
+/* ── PULL QUOTE ─────────────────────────── */
+.pull {
+  padding: 6rem 3rem; background: var(--sage);
+  text-align: center;
+}
+.pull blockquote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 3vw, 2.6rem); font-style: italic;
+  font-weight: 300; color: rgba(255,255,255,.9);
+  max-width: 720px; margin: 0 auto 1.5rem; line-height: 1.5;
+}
+.pull cite {
+  font-size: .65rem; font-weight: 300; letter-spacing: .28em;
+  text-transform: uppercase; color: rgba(255,255,255,.4); font-style: normal;
+}
+
+/* ── ENQUIRE CTA ────────────────────────── */
+#enquire {
+  position: relative; padding: 9rem 3rem;
+  overflow: hidden; text-align: center;
+}
+.enq-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1565793979577-7e30a93aee08?auto=format&fit=crop&w=1920&q=80') center/cover;
+  filter: brightness(.38) saturate(.7);
+}
+.enq-body { position: relative; z-index: 2; }
+.enq-kicker {
+  font-size: .65rem; font-weight: 300; letter-spacing: .35em;
+  text-transform: uppercase; color: rgba(255,255,255,.42);
+  display: block; margin-bottom: 1.25rem;
+}
+.enq-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem,5.5vw,5.5rem); font-weight: 300;
+  color: #fff; line-height: 1.1; margin-bottom: 2.75rem;
+}
+.enq-title em { font-style: italic; }
+.enq-btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.btn-sand {
+  display: inline-block; background: var(--sand); color: var(--dark);
+  padding: .9rem 2.25rem; border-radius: 50px;
+  font-size: .7rem; font-weight: 400; letter-spacing: .2em;
+  text-transform: uppercase; text-decoration: none; cursor: pointer;
+  border: none; transition: background .25s, transform .2s;
+}
+.btn-sand:hover { background: var(--sand-dark); transform: translateY(-2px); }
+.btn-ghost-light {
+  display: inline-block; background: transparent; color: rgba(255,255,255,.75);
+  padding: .9rem 2.25rem; border-radius: 50px;
+  font-size: .7rem; font-weight: 400; letter-spacing: .2em;
+  text-transform: uppercase; text-decoration: none; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.3);
+  transition: border-color .25s, color .25s, transform .2s;
+}
+.btn-ghost-light:hover { border-color: rgba(255,255,255,.7); color: #fff; transform: translateY(-2px); }
+
+/* ── FOOTER ─────────────────────────────── */
+footer { background: var(--dark); padding: 4rem 3rem 2.5rem; }
+.foot-grid {
+  max-width: 1160px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem; padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,.05); margin-bottom: 2rem;
+}
+.foot-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; color: #fff;
+  letter-spacing: .06em; display: block; margin-bottom: 1rem;
+}
+.foot-brand span { color: var(--sand); }
+.foot-brand-p { font-size: .83rem; font-weight: 300; color: rgba(255,255,255,.32); line-height: 1.8; }
+.foot-col h4 {
+  font-size: .62rem; font-weight: 300; letter-spacing: .26em;
+  text-transform: uppercase; color: rgba(255,255,255,.28); margin-bottom: 1.2rem;
+}
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+.foot-col a {
+  font-size: .84rem; font-weight: 300; color: rgba(255,255,255,.45);
+  text-decoration: none; cursor: pointer; transition: color .2s;
+}
+.foot-col a:hover { color: var(--sand); }
+.foot-bottom {
+  max-width: 1160px; margin: 0 auto;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem;
+}
+.foot-bottom p { font-size: .74rem; font-weight: 300; color: rgba(255,255,255,.18); }
+
+/* ── SCROLL REVEAL ───────────────────────── */
+.up { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+.up.in { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; } .d4 { transition-delay: .4s; }
+@media (prefers-reduced-motion: reduce) {
+  *, .up { animation: none !important; transition: none !important; }
+  .up { opacity: 1; transform: none; }
+}
+
+/* ── RESPONSIVE ──────────────────────────── */
+@media (max-width: 1024px) {
+  .dest-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .d-main { grid-row: auto; }
+  .d-card { height: 280px; }
+  .fest-grid, .food-grid { grid-template-columns: 1fr 1fr; }
+  .food-top, .trad-top, .intro-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .h-body { grid-template-columns: 1fr; gap: 1.5rem; }
+  .trad-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 1.5rem; }
+  .nav-side { display: none; }
+  .menu-btn { display: block; }
+  #intro, #destinations, #festivals, #food, #history, #traditions, #enquire { padding: 4rem 1.5rem; }
+  .dest-grid { grid-template-columns: 1fr; }
+  .dest-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .fest-grid { grid-template-columns: 1fr; }
+  .food-grid { grid-template-columns: 1fr 1fr; }
+  .trad-grid { grid-template-columns: 1fr; }
+  .hist-item { grid-template-columns: 1fr; }
+  .h-stem { display: none; }
+  .foot-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .foot-bottom { flex-direction: column; }
+  .hero-title { font-size: clamp(4rem,22vw,9rem); }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-side">
+    <a href="#destinations" class="nav-link">Destinations</a>
+    <a href="#festivals" class="nav-link">Travel Styles</a>
+  </div>
+  <div class="nav-center">
+    <div class="logo-ring" title="Discover Peru">
+      <span>P</span>
+    </div>
+  </div>
+  <div class="nav-side">
+    <a href="#history" class="nav-link">What We Do</a>
+    <a href="#enquire" class="btn-enquire">Enquire</a>
+  </div>
+  <button class="menu-btn" aria-label="Menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-photo" id="heroBg"></div>
+  <div class="hero-veil"></div>
+  <div class="hero-body">
+    <p class="hero-kicker">South America &middot; Land of the Incas</p>
+    <h1 class="hero-title">PERU</h1>
+    <p class="hero-sub">All Things Ancient</p>
+  </div>
+  <div class="hero-foot">
+    <span class="hero-stat"><strong>12</strong> UNESCO Sites &nbsp;&middot;&nbsp; <strong>3,000+</strong> Years of History</span>
+    <a href="#destinations" class="hero-explore">
+      Explore
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-down" aria-hidden="true">
+    <span>Scroll</span>
+    <div class="hero-down-line"></div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-grid">
+    <div class="up">
+      <span class="label">About Peru</span>
+      <h2 class="h2">Where <em>ancient</em><br>civilisations<br>still breathe</h2>
+      <div class="divider"></div>
+      <div class="intro-stats">
+        <div><div class="stat-num">3,000+</div><div class="stat-lbl">Years of History</div></div>
+        <div><div class="stat-num">12</div><div class="stat-lbl">UNESCO Sites</div></div>
+        <div><div class="stat-num">84</div><div class="stat-lbl">Micro-climates</div></div>
+      </div>
+    </div>
+    <div class="up d1">
+      <p class="body-text" style="margin-bottom:1.25rem">Peru is not merely a destination — it is a living testament to human ingenuity, spiritual depth, and the enduring power of culture. From the cloud-piercing citadels of the Incas to the vast breathing lungs of the Amazon, every corner of this extraordinary land carries the weight and wonder of millennia.</p>
+      <p class="body-text" style="margin-bottom:2rem">A land of 84 micro-climates, unbroken civilisation stretching back three thousand years, and a cuisine that has captivated the world. Peru rewards the curious traveller with experiences that cannot be replicated anywhere else on earth.</p>
+      <a href="#destinations" class="link-arrow">
+        Begin Exploring
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="dest-header">
+    <div class="up">
+      <span class="label">Where to Go</span>
+      <h2 class="h2">Defining <em>Destinations</em></h2>
+    </div>
+    <a href="#enquire" class="link-arrow up d2">
+      View All
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="dest-grid">
+    <div class="d-card d-main up">
+      <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=88" alt="Machu Picchu" loading="lazy">
+      <div class="d-mask"></div>
+      <div class="d-body">
+        <p class="d-region">Cusco Region &middot; 2,430 m</p>
+        <h3 class="d-name">Machu Picchu</h3>
+        <div class="d-arrow">Discover <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="d-card up d1">
+      <img src="https://images.unsplash.com/photo-1565793979577-7e30a93aee08?auto=format&fit=crop&w=600&q=80" alt="Rainbow Mountain" loading="lazy">
+      <div class="d-mask"></div>
+      <div class="d-body">
+        <p class="d-region">Cusco &middot; 5,200 m</p>
+        <h3 class="d-name">Rainbow Mountain</h3>
+        <div class="d-arrow">Discover <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="d-card up d2">
+      <img src="https://images.unsplash.com/photo-1542736705-40c2c0426000?auto=format&fit=crop&w=600&q=80" alt="Lake Titicaca" loading="lazy">
+      <div class="d-mask"></div>
+      <div class="d-body">
+        <p class="d-region">Puno &middot; 3,812 m</p>
+        <h3 class="d-name">Lake Titicaca</h3>
+        <div class="d-arrow">Discover <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="d-card up d1">
+      <img src="https://images.unsplash.com/photo-1619552574550-577f7d82e0e3?auto=format&fit=crop&w=600&q=80" alt="Cusco" loading="lazy">
+      <div class="d-mask"></div>
+      <div class="d-body">
+        <p class="d-region">Cusco &middot; 3,399 m</p>
+        <h3 class="d-name">Cusco</h3>
+        <div class="d-arrow">Discover <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+    <div class="d-card up d2">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" alt="Amazon Rainforest" loading="lazy">
+      <div class="d-mask"></div>
+      <div class="d-body">
+        <p class="d-region">Loreto</p>
+        <h3 class="d-name">The Amazon</h3>
+        <div class="d-arrow">Discover <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FESTIVALS -->
+<section id="festivals">
+  <div class="fest-inner">
+    <div class="fest-header up">
+      <span class="label" style="color:rgba(255,255,255,.38)">Travel Styles</span>
+      <h2 class="h2" style="color:#fff">Sacred <em style="color:var(--sand)">Festivals</em></h2>
+    </div>
+    <div class="fest-grid">
+      <div class="f-card up d1">
+        <div class="f-img"><img src="https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?auto=format&fit=crop&w=700&q=80" alt="Inti Raymi" loading="lazy"></div>
+        <div class="f-body">
+          <span class="f-badge">June 24</span>
+          <h3 class="f-name">Inti Raymi</h3>
+          <p class="f-desc">The Festival of the Sun — a breathtaking Inca ceremony of drums, dance, and ancient ritual performed each year at Sacsayhuamán fortress in Cusco.</p>
+        </div>
+      </div>
+      <div class="f-card up d2">
+        <div class="f-img"><img src="https://images.unsplash.com/photo-1547100228-4e5e80acacc9?auto=format&fit=crop&w=700&q=80" alt="Virgen de la Candelaria" loading="lazy"></div>
+        <div class="f-body">
+          <span class="f-badge">February</span>
+          <h3 class="f-name">Virgen de la Candelaria</h3>
+          <p class="f-desc">A UNESCO-recognised celebration on the shores of Lake Titicaca. Over 40,000 dancers and 10,000 musicians across 18 extraordinary days of devotion.</p>
+        </div>
+      </div>
+      <div class="f-card up d3">
+        <div class="f-img"><img src="https://images.unsplash.com/photo-1609942072359-c60b6290f74c?auto=format&fit=crop&w=700&q=80" alt="Carnaval de Cajamarca" loading="lazy"></div>
+        <div class="f-body">
+          <span class="f-badge">Feb – Mar</span>
+          <h3 class="f-name">Carnaval de Cajamarca</h3>
+          <p class="f-desc">Peru's most vibrant carnival — a week of water battles, music, and colour that erupts through the streets of Cajamarca each pre-Lenten season.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <div class="food-inner">
+    <div class="food-top">
+      <div class="up">
+        <span class="label">Gastronomy</span>
+        <h2 class="h2">Peru:<br><em>The World's Kitchen</em></h2>
+      </div>
+      <p class="body-text up d1">Peru's cuisine is a UNESCO-recognised cultural heritage — a remarkable fusion of Inca tradition, Spanish influence, Japanese precision (Nikkei), and Amazonian exoticism. Lima consistently ranks among the world's finest dining cities, home to restaurants that define global gastronomy.</p>
+    </div>
+    <div class="food-grid">
+      <div class="food-card up d1">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1604926702932-88a6f6e47143?auto=format&fit=crop&w=500&q=80" alt="Ceviche" loading="lazy"></div>
+        <p class="food-tag">National Dish</p>
+        <h4 class="food-name">Ceviche</h4>
+        <p class="food-note">Fresh fish cured in lime with ají amarillo, onion &amp; cilantro.</p>
+      </div>
+      <div class="food-card up d2">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=500&q=80" alt="Lomo Saltado" loading="lazy"></div>
+        <p class="food-tag">Chifa Fusion</p>
+        <h4 class="food-name">Lomo Saltado</h4>
+        <p class="food-note">Wok-tossed beef, tomatoes &amp; fries — Chinese-Peruvian magic.</p>
+      </div>
+      <div class="food-card up d3">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=500&q=80" alt="Pisco Sour" loading="lazy"></div>
+        <p class="food-tag">Signature Cocktail</p>
+        <h4 class="food-name">Pisco Sour</h4>
+        <p class="food-note">Pisco, lime, egg white &amp; bitters — Peru in a glass.</p>
+      </div>
+      <div class="food-card up d4">
+        <div class="food-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=80" alt="Causa Limeña" loading="lazy"></div>
+        <p class="food-tag">Andean Classic</p>
+        <h4 class="food-name">Causa Limeña</h4>
+        <p class="food-note">Chilled yellow potato with tuna, avocado &amp; ají cream.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="hist-inner">
+    <div class="hist-header up">
+      <span class="label">Historia Milenaria</span>
+      <h2 class="h2">A Civilisation <em>Born</em><br>from Mountains</h2>
+    </div>
+    <div>
+      <div class="hist-item up">
+        <div class="h-year">3000<br>BC</div>
+        <div class="h-stem"></div>
+        <div class="h-body">
+          <div>
+            <p class="h-era">Pre-Inca Civilisations</p>
+            <h3 class="h-name">Caral &amp; the First Cities</h3>
+            <p class="h-text">The Norte Chico civilisation built Caral — the oldest city in the Americas — while the Moche, Nazca, Wari, and Tiwanaku empires each left monumental legacies in stone, ceramic, and textile across Peru's diverse regions.</p>
+          </div>
+          <div class="h-photo"><img src="https://images.unsplash.com/photo-1590736969596-b8a8a5d1ebf1?auto=format&fit=crop&w=600&q=80" alt="Nazca Lines" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="hist-item up d1">
+        <div class="h-year">1438<br>AD</div>
+        <div class="h-stem"></div>
+        <div class="h-body">
+          <div>
+            <p class="h-era">Peak of the Inca Empire</p>
+            <h3 class="h-name">Tawantinsuyu</h3>
+            <p class="h-text">Under Pachacutec, the Inca Empire became the largest in pre-Columbian America. 40,000 km of roads, terrace farming at impossible altitudes, and Machu Picchu — built without iron tools or the wheel.</p>
+          </div>
+          <div class="h-photo"><img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=600&q=80" alt="Machu Picchu" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="hist-item up d2">
+        <div class="h-year">1532<br>AD</div>
+        <div class="h-stem"></div>
+        <div class="h-body">
+          <div>
+            <p class="h-era">The Colonial Era</p>
+            <h3 class="h-name">The Fall &amp; the Fusion</h3>
+            <p class="h-text">Spanish conquest brought turmoil but also a profound cultural fusion. Baroque churches rose on Inca stonework. Languages, foods, and traditions blended into Peru's richly layered modern identity.</p>
+          </div>
+          <div class="h-photo"><img src="https://images.unsplash.com/photo-1619552574550-577f7d82e0e3?auto=format&fit=crop&w=600&q=80" alt="Cusco colonial" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRADITIONS -->
+<section id="traditions">
+  <div class="trad-inner">
+    <div class="trad-top">
+      <div class="up">
+        <span class="label">Cultura Viva</span>
+        <h2 class="h2">Living <em>Traditions</em></h2>
+      </div>
+      <p class="body-text up d1">Peru's indigenous cultures have survived millennia. Their languages, rituals, textiles, and wisdom pulse through the heart of Andean life — alive and evolving with each generation.</p>
+    </div>
+    <div class="trad-grid">
+      <div class="t-card up d1">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 5h5l-4 4 2 5-6-3-6 3 2-5L4 7h5z"/></svg></div>
+        <h3 class="t-name">Andean Textiles</h3>
+        <p class="t-desc">Quechua and Aymara weavers craft intricate patterns using techniques passed down for generations — each a visual language of mountains and cosmology woven in natural dyes.</p>
+      </div>
+      <div class="t-card up d2">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3 class="t-name">Quechua Language</h3>
+        <p class="t-desc">Spoken by over 4 million Peruvians, Quechua is the living tongue of the Inca. "Pachamama," "ayni," "sumaq" — words that carry entire cosmologies within them.</p>
+      </div>
+      <div class="t-card up d3">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3 class="t-name">Música Andina</h3>
+        <p class="t-desc">The haunting quena, resonant charango, driving cajón — Andean music is the sound of mountains and sky, from the traditional Huayno to the elegant Marinera.</p>
+      </div>
+      <div class="t-card up d1">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3 class="t-name">Pachamama Rituals</h3>
+        <p class="t-desc">The August offering to Mother Earth is among Peru's most sacred traditions. Shamans perform elaborate ceremonies of gratitude, burying sacred items in the earth.</p>
+      </div>
+      <div class="t-card up d2">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <h3 class="t-name">Andean Ceramics</h3>
+        <p class="t-desc">From Moche portraiture to Quinua black pottery, Peru's ceramic tradition spans 5,000 years — still alive in the workshops of Chulucanas and Pisac today.</p>
+      </div>
+      <div class="t-card up d3">
+        <div class="t-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3 class="t-name">Ayni &amp; Community</h3>
+        <p class="t-desc">Ayni — reciprocity — is the social glue of Andean communities. Neighbours build, harvest, and celebrate together. The ancient foundation of Andean social life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pull">
+  <blockquote>
+    <p>"Peru is not a country you visit — it is a civilisation you experience, an emotion you carry for the rest of your life."</p>
+    <cite>— A Traveller's Whisper from Cusco</cite>
+  </blockquote>
+</div>
+
+<!-- ENQUIRE -->
+<section id="enquire">
+  <div class="enq-bg"></div>
+  <div class="enq-body up">
+    <span class="enq-kicker">Begin Your Journey</span>
+    <h2 class="enq-title">Plan Your<br><em>Peruvian Adventure</em></h2>
+    <div class="enq-btns">
+      <a href="#" class="btn-sand">Enquire Now</a>
+      <a href="#destinations" class="btn-ghost-light">Explore Destinations</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <span class="foot-brand">Discover <span>Peru</span></span>
+      <p class="foot-brand-p">A curated luxury travel experience celebrating Peru's extraordinary culture, landscapes, history, and people — one of humanity's greatest civilisations.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#destinations">Machu Picchu</a></li>
+        <li><a href="#destinations">Lake Titicaca</a></li>
+        <li><a href="#destinations">Colca Canyon</a></li>
+        <li><a href="#destinations">The Amazon</a></li>
+        <li><a href="#destinations">Rainbow Mountain</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Culture</h4>
+      <ul>
+        <li><a href="#festivals">Inti Raymi</a></li>
+        <li><a href="#food">Gastronomy</a></li>
+        <li><a href="#traditions">Textiles</a></li>
+        <li><a href="#history">Inca Empire</a></li>
+        <li><a href="#traditions">Quechua</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Plan</h4>
+      <ul>
+        <li><a href="#enquire">Enquire</a></li>
+        <li><a href="#festivals">Travel Styles</a></li>
+        <li><a href="#history">Heritage</a></li>
+        <li><a href="#food">Cuisine</a></li>
+        <li><a href="#traditions">Traditions</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>&copy; 2026 Discover Peru — All Rights Reserved</p>
+    <p>Crafted with care for one of the world's greatest civilisations</p>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+const heroBg = document.getElementById('heroBg');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 60);
+  if (!reduced) heroBg.style.transform = `translateY(${window.scrollY * 0.32}px)`;
+}, { passive: true });
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+document.querySelectorAll('.up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

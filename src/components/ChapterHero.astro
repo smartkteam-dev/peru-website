@@ -1,0 +1,71 @@
+---
+// The cinematic opening shared by Chapter I's pages: a slow crossfade through a few photographs,
+// crumbs, a title, an introduction, a strip of figures and quick links. Uses the city-hero motion hooks.
+type Shot = { image?: string; imagePosition?: string; imageCredit?: { author: string; url: string } };
+interface Props {
+  shots: Shot[];
+  crumbs: { label: string; href?: string }[];
+  kicker: string;
+  title: string;
+  tag: string;
+  facts?: { dt: string; dd: string }[];
+  jumps?: { label: string; href: string }[];
+  /** Extra links below the jumps, e.g. the Discover sections */
+  pills?: { label: string; href: string; active?: boolean }[];
+}
+const { shots, crumbs, kicker, title, tag, facts = [], jumps = [], pills = [] } = Astro.props;
+const withImage = shots.filter((s) => s.image);
+const credits = withImage.map((s) => s.imageCredit).filter((c, i, a): c is NonNullable<typeof c> => Boolean(c) && a.findIndex((x) => x?.author === c!.author) === i);
+const period = Math.max(withImage.length, 1) * 7;
+---
+<header class="city-hero ch-hero" aria-labelledby="ch-title" style={`--period:${period}s`}>
+  <div class="ch-imgs" aria-hidden="true">
+    {withImage.map((s, i) => <img class={`ch-img${withImage.length > 1 ? ' is-fading' : ''}`} src={s.image} alt="" style={`--d:${i * 7}s${s.imagePosition ? `;object-position:${s.imagePosition}` : ''}`} fetchpriority={i === 0 ? 'high' : 'low'} />)}
+  </div>
+  <div class="city-hero-veil ch-veil"></div>
+  <div class="city-hero-body ch-body">
+    <p class="ch-crumbs">{crumbs.map((c, i) => <>{i > 0 && <span aria-hidden="true"> / </span>}{c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}</>)}</p>
+    <p class="city-hero-kicker">{kicker}</p>
+    <h1 id="ch-title" class="city-hero-title ch-title">{title}</h1>
+    <p class="city-hero-tag ch-tag">{tag}</p>
+    {facts.length > 0 && (
+      <dl class="ch-facts">{facts.map((f) => <div><dt>{f.dt}</dt><dd>{f.dd}</dd></div>)}</dl>
+    )}
+    {jumps.length > 0 && <p class="ch-jumps">{jumps.map((j) => <a href={j.href}>{j.label}</a>)}</p>}
+    {pills.length > 0 && <p class="ch-pills">{pills.map((p) => <a href={p.href} class={p.active ? 'is-active' : ''} aria-current={p.active ? 'page' : undefined}>{p.label}</a>)}</p>}
+  </div>
+  {credits.length > 0 && (
+    <p class="city-hero-credit ch-credit">Photos: {credits.map((c, i) => <>{i > 0 && ', '}<a href={c.url} target="_blank" rel="noopener">{c.author}</a></>)}, via Wikimedia Commons</p>
+  )}
+</header>
+
+<style>
+  .ch-hero { min-height: min(92vh, 860px); min-height: min(92svh, 860px); }
+  .ch-imgs { position: absolute; inset: 0; }
+  .ch-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ch-img.is-fading { opacity: 0; animation: ch-fade var(--period) linear infinite; animation-delay: var(--d); }
+  .ch-img:first-child { opacity: 1; }
+  @keyframes ch-fade { 0% { opacity: 0; transform: scale(1.08); } 4% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; transform: scale(1); } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .ch-img { animation: none !important; } .ch-img:not(:first-child) { display: none; } }
+  .ch-veil { background: linear-gradient(90deg, rgba(24,32,54,.58) 0%, rgba(24,32,54,.22) 45%, rgba(24,32,54,0) 70%), linear-gradient(to bottom, rgba(31,42,68,.45) 0%, rgba(31,42,68,0) 22%, rgba(31,42,68,0) 45%, rgba(31,42,68,.8) 100%); }
+  .ch-body { padding-bottom: 3.2rem; }
+  .ch-crumbs { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-bottom: 1.4rem; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .ch-crumbs a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); }
+  .ch-title { font-size: clamp(3.2rem, 7.6vw, 6.8rem); max-width: 14ch; text-wrap: balance; }
+  .ch-tag { max-width: 620px; font-size: 1.12rem; }
+  .ch-facts { display: flex; flex-wrap: wrap; gap: .6rem 3rem; margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px solid rgba(217,192,138,.55); max-width: 680px; }
+  .ch-facts div { display: flex; flex-direction: column-reverse; }
+  .ch-facts dt { font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.88); text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+  .ch-facts dd { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.1rem, 3.4vw, 2.9rem); line-height: 1; color: #f4e6c4; text-shadow: 0 1px 14px rgba(0,0,0,.5); margin-bottom: .3rem; }
+  .ch-jumps, .ch-pills { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.6rem; }
+  .ch-pills { margin-top: .8rem; }
+  .ch-jumps a, .ch-pills a { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; text-decoration: none; padding: .55rem 1.05rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.1); backdrop-filter: blur(6px); transition: background .3s ease, color .3s ease, border-color .3s ease; }
+  .ch-pills a { font-size: .72rem; padding: .45rem .9rem; border-color: rgba(255,255,255,.32); }
+  .ch-pills a.is-active { background: rgba(255,255,255,.88); color: #161E33; border-color: #fff; }
+  .ch-jumps a:hover, .ch-jumps a:focus-visible, .ch-pills a:hover, .ch-pills a:focus-visible { background: #e7cf8f; border-color: #e7cf8f; color: #161E33; }
+  .ch-credit { max-width: 46%; text-align: right; }
+  @media (max-width: 900px) {
+    .ch-facts { gap: .4rem 1.8rem; }
+    .ch-credit { max-width: none; left: 1.5rem; right: 1.5rem; text-align: left; }
+  }
+</style>

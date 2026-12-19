@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import ListingCard from '../../components/ListingCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getCollection } from 'astro:content';
+import { CITY_META, CATEGORY_META, STYLES, SHOW_DRAFTS, cityHero, getListings, isVisibleCategory, type City, type Category, type Style } from '../../lib/site';
+
+export function getStaticPaths() {
+  return (Object.keys(CITY_META) as City[]).map((city) => ({ params: { city } }));
+}
+const { city } = Astro.params as { city: City };
+const meta = CITY_META[city];
+const listings = (await getListings()).filter((l) => l.data.city === city);
+const cats = (Object.keys(CATEGORY_META) as Category[]).filter(isVisibleCategory);
+const counts = Object.fromEntries(cats.map((c) => [c, listings.filter((l) => l.data.category === c).length]));
+const hoods = [...new Set(listings.map((l) => l.data.neighborhood))].sort();
+const allHoods = [...new Set([...meta.neighborhoods, ...hoods])];
+const hero = cityHero(city);
+const nearbyFestivals = (await getCollection('festivals')).filter((f) => f.data.nearbyCity === city);
+---
+<Base title={`${meta.name} guide`} description={`${meta.name}, ${meta.slogan.en}: the finest tables, the right hour and an unhurried pace, chosen by hand for English-speaking travellers. ${meta.tagline}`} image={new URL(hero.image, Astro.site).href} heroNav>
+  <header class={`city-hero${hero.deep ? ' city-hero--deep' : ''}`} aria-labelledby="city-title">
+    <img class="city-hero-img" src={hero.image} alt={hero.imageAlt} style={`object-position:${hero.imagePosition}`} fetchpriority="high" />
+    <div class="city-hero-veil"></div>
+    <div class="city-hero-body">
+      <p class="city-hero-kicker">City guide</p>
+      <h1 id="city-title" class="city-hero-title">{meta.name}</h1>
+      <p class="city-hero-slogan" lang="es">{meta.slogan.es}</p>
+      <p class="city-hero-slogan-en">{meta.slogan.en}</p>
+      <p class="city-hero-tag">{meta.tagline}</p>
+      <div class="city-hero-pills">
+        {(Object.keys(CITY_META) as City[]).map((c) => <a class={`pill ${c === city ? 'active' : ''}`} href={`/${c}/`} aria-current={c === city ? 'page' : undefined}>{CITY_META[c].name}</a>)}
+      </div>
+    </div>
+    <dl class="city-facts">
+      {meta.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+    </dl>
+    {hero.credit
+      ? <p class="city-hero-credit">Photo: <a href={hero.credit.url} target="_blank" rel="noopener">{hero.credit.author}</a>, {hero.credit.license}, via Wikimedia Commons</p>
+      : SHOW_DRAFTS && hero.ownerPhoto && <p class="city-hero-credit">Draft preview: photo credit to be confirmed</p>}
+  </header>
+  <section class="wrap city-intro">
+    <p class="city-intro-note">{meta.sloganNote}</p>
+  </section>
+  <div class="wrap">
+    <h2 class="h2" style="font-size:2rem;margin-bottom:.5rem">Browse {meta.name}</h2>
+    <div class="pills" style="margin-top:.6rem">
+      {cats.map((c) => counts[c] > 0
+        ? <a class="pill" href={`/${city}/${c}/`}>{CATEGORY_META[c].name} <span style="opacity:.75;margin-left:.4rem">{counts[c]}</span></a>
+        : <span class="pill is-soon">{CATEGORY_META[c].name} · soon</span>)}
+    </div>
+    {allHoods.length > 0 && <p class="body-text" style="margin-top:1.5rem">Neighborhoods covered: {allHoods.join(' · ')}</p>}
+
+    <h2 class="h2" style="font-size:2rem;margin:3.5rem 0 1.5rem">How do you travel?</h2>
+    <div class="pills" style="margin-top:0">
+      {(Object.keys(STYLES) as Style[]).map((k) => <a class="pill" href={`/${city}/for/${k}/`}>{STYLES[k].name}</a>)}
+    </div>
+
+    <h2 class="h2" style="font-size:2rem;margin:3.5rem 0 1.5rem">Latest places</h2>
+    {listings.length === 0
+      ? <p class="empty">We are curating {meta.name} now. Know a place that belongs here? <a href="/submit/">Suggest it</a>.</p>
+      : <div class="l-grid">{listings.slice(0, 6).map((l) => <ListingCard listing={l} />)}</div>}
+
+    <AdSlot />
+
+    {nearbyFestivals.length > 0 && (
+      <>
+        <h2 class="h2" style="font-size:2rem;margin:2rem 0 1.5rem">Festivals in {meta.name}</h2>
+        <div class="d-grid">
+          {nearbyFestivals.map((f) => (
+            <a class="d-card" href={`/discover/festivals/${f.id}/`}>
+              <img src={f.data.image} alt={f.data.title} loading="lazy" /><div class="d-mask"></div>
+              <div class="d-body"><p class="d-region">{f.data.when}</p><h3 class="d-name">{f.data.title}</h3></div>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</Base>

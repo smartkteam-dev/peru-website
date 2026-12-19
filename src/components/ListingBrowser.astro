@@ -1,0 +1,172 @@
+---
+// Server-rendered grid + a tiny client-side filter (search, neighborhood, English).
+// No framework, no network calls: filtering is just toggling `hidden` on prebuilt cards.
+// When listings carry an editorial `group`, the page gets a sticky jump bar so every section
+// (including a one-card "rookie") can be found without scrolling the whole list.
+import ListingCard from './ListingCard.astro';
+import AdSlot from './AdSlot.astro';
+import { CATEGORY_META, CITY_META, GROUP_KEYS, groupMeta, type Category, type City, type Listing } from '../lib/site';
+interface Props { listings: Listing[] }
+const { listings } = Astro.props;
+const hoods = [...new Set(listings.map((l) => l.data.neighborhood))].sort();
+
+// Group order is fixed, and within "top10" the editors' order wins over any paid tier.
+// A page that mixes cities or categories (the chapter pages) gets one set of groups per
+// city and category, so a café top 10 never merges into the restaurant top 10.
+const grouped = listings.some((l) => l.data.group);
+const sets = [...new Set(listings.filter((l) => l.data.group).map((l) => `${l.data.city}|${l.data.category}`))]
+  .map((k) => k.split('|') as [City, Category])
+  .sort((a, b) => Object.keys(CITY_META).indexOf(a[0]) - Object.keys(CITY_META).indexOf(b[0]) || Object.keys(CATEGORY_META).indexOf(a[1]) - Object.keys(CATEGORY_META).indexOf(b[1]));
+const mixed = sets.length > 1;
+
+type Bucket = { key: string; title: string; short: string; blurb: string; eyebrow: string; items: Listing[]; teaser: string; isNew: boolean };
+const teaserFor = (items: Listing[]) =>
+  items.length <= 2 ? items.map((l) => l.data.name).join(' · ') : `${items.length} places`;
+
+const buckets: Bucket[] = grouped
+  ? [
+      ...sets.flatMap(([city, cat]) =>
+        GROUP_KEYS.map((k) => {
+          const meta = groupMeta(cat, k, city);
+          const items = listings
+            .filter((l) => l.data.group === k && l.data.city === city && l.data.category === cat)
+            .sort((a, b) => (k === 'top10' ? (a.data.topPick ?? 99) - (b.data.topPick ?? 99) : 0));
+          const title = meta.fallbackTitle && items.length !== 10 ? meta.fallbackTitle : meta.title;
+          const label = mixed ? `${CATEGORY_META[cat].name}${new Set(sets.map((s) => s[0])).size > 1 ? `, ${CITY_META[city].name}` : ''}` : '';
+          return {
+            key: mixed ? `${city}-${cat}-${k}` : k,
+            title, short: meta.short, blurb: meta.blurb, eyebrow: label, items,
+            teaser: mixed ? `${label} · ${teaserFor(items)}` : teaserFor(items),
+            isNew: k === 'rookie',
+          };
+        }),
+      ),
+      (() => {
+        const items = listings.filter((l) => !l.data.group);
+        return { key: 'more', title: 'More places', short: 'More', blurb: '', eyebrow: '', items, teaser: teaserFor(items), isNew: false };
+      })(),
+    ].filter((b) => b.items.length > 0)
+  : [{ key: 'all', title: '', short: '', blurb: '', eyebrow: '', items: listings, teaser: '', isNew: false }];
+---
+{grouped && buckets.length > 1 && (
+  <div class="l-jump" id="l-jump" role="navigation" aria-label="Jump to a section of this list">
+    <ul>
+      {buckets.map((b) => (
+        <li>
+          <a href={`#g-${b.key}`} data-g={b.key}>
+            <span class="l-jump-title"><span class="l-jump-full">{b.title}</span><span class="l-jump-short">{b.short}</span>{b.isNew && <b class="l-jump-new">New</b>}</span>
+            <span class="l-jump-meta">{b.teaser}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<div class="filters" id="filters">
+  <label>Search <input type="search" id="f-q" placeholder="Name or tag" /></label>
+  {hoods.length > 1 && (
+    <label>Area
+      <select id="f-hood"><option value="">All</option>{hoods.map((h) => <option value={h}>{h}</option>)}</select>
+    </label>
+  )}
+  <label>English
+    <select id="f-eng"><option value="">Any</option><option value="some">English spoken</option><option value="fluent">Fluent English</option></select>
+  </label>
+  <button type="button" class="btn-clear" id="f-clear" hidden>Clear filters</button>
+  <span class="count" id="f-count" aria-live="polite">{listings.length} {listings.length === 1 ? 'place' : 'places'}</span>
+</div>
+
+{listings.length === 0
+  ? <p class="empty">We are still curating this section. Know a place that belongs here? <a href="/submit/">Suggest it</a>.</p>
+  : <div id="l-grid">
+      {!grouped && <h2 class="sr-only">Places</h2>}
+      {buckets.map((b) => (
+        <section
+          class={`l-group${grouped && b.items.length === 1 ? ' l-group--spot' : ''}`}
+          id={grouped ? `g-${b.key}` : undefined}
+          aria-labelledby={grouped ? `grp-${b.key}` : undefined}
+        >
+          {grouped && (
+            <header class="l-group-head">
+              {b.eyebrow && <p class="l-group-eyebrow">{b.eyebrow}</p>}
+              <h2 id={`grp-${b.key}`}>{b.title}</h2>
+              {b.blurb && <p>{b.blurb}</p>}
+            </header>
+          )}
+          <div class="l-grid">
+            {b.items.map((l) => (
+              <div data-name={`${l.data.name} ${l.data.tags.join(' ')}`.toLowerCase()} data-hood={l.data.neighborhood} data-eng={l.data.english} class="l-wrap">
+                <ListingCard listing={l} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>}
+<p class="empty" id="f-empty" hidden>No matches. Try clearing a filter.</p>
+{listings.length > 6 && <AdSlot />}
+
+<script>
+  const q = document.getElementById('f-q') as HTMLInputElement | null;
+  const hood = document.getElementById('f-hood') as HTMLSelectElement | null;
+  const eng = document.getElementById('f-eng') as HTMLSelectElement | null;
+  const count = document.getElementById('f-count');
+  const empty = document.getElementById('f-empty');
+  const clear = document.getElementById('f-clear') as HTMLButtonElement | null;
+  const cards = [...document.querySelectorAll<HTMLElement>('.l-wrap')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.l-group[id]')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#l-jump a')];
+  const rank: Record<string, number> = { none: 0, some: 1, fluent: 2 };
+
+  // Jump bar: highlight the section being read. The last section whose top has passed the
+  // sticky bars wins; at the very top of the list nothing is highlighted.
+  const stickyOffset = 150;
+  let ticking = false;
+  function spy() {
+    ticking = false;
+    let current: string | null = null;
+    for (const g of groups) {
+      if (g.hidden) continue;
+      if (g.getBoundingClientRect().top - stickyOffset <= 0) current = g.id;
+    }
+    for (const a of links) {
+      if (a.getAttribute('href') === `#${current}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  if (links.length) {
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    spy();
+  }
+
+  function apply() {
+    const term = (q?.value || '').trim().toLowerCase();
+    let n = 0;
+    for (const c of cards) {
+      const ok =
+        (!term || c.dataset.name!.includes(term)) &&
+        (!hood?.value || c.dataset.hood === hood.value) &&
+        (!eng?.value || rank[c.dataset.eng!] >= rank[eng.value]);
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    for (const g of groups) {
+      g.hidden = ![...g.querySelectorAll<HTMLElement>('.l-wrap')].some((w) => !w.hidden);
+    }
+    // A jump link to a section that is filtered away would go nowhere, so hide it too.
+    for (const a of links) {
+      const target = document.getElementById((a.getAttribute('href') || '').slice(1));
+      (a.parentElement as HTMLElement).hidden = !!target?.hidden;
+    }
+    if (count) count.textContent = `${n} place${n === 1 ? '' : 's'}`;
+    if (empty) empty.hidden = n !== 0 || cards.length === 0;
+    if (clear) clear.hidden = !(term || hood?.value || eng?.value);
+    spy();
+  }
+  clear?.addEventListener('click', () => {
+    if (q) q.value = ''; if (hood) hood.value = ''; if (eng) eng.value = '';
+    apply(); q?.focus();
+  });
+  [q, hood, eng].forEach((el) => el?.addEventListener('input', apply));
+</script>

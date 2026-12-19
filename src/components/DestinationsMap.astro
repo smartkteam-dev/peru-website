@@ -1,0 +1,488 @@
+---
+// The atlas: Peru drawn as a dark, finely lined chart with every destination pinned.
+// Outline: Natural Earth (public domain), traced into src/data/peru-map.json.
+//
+// - Choose a region (the list headings on desktop, the chips on phones) and the map glides in
+//   to it, with the places named; "All of Peru" glides back out.
+// - Point to a pin or a name (desktop) or tap a pin (phones) and the preview card fills with
+//   the photo, a line about it and the link. On phones the first tap previews, the second opens.
+// - Pins, names and lines keep their size at any zoom (they are scaled by --k, the number of map
+//   units per screen pixel, kept current by the script).
+// - No JavaScript: the full map, every pin a working link, and the full list of names.
+import map from '../data/peru-map.json';
+import { DESTINATION_AREAS, STARTER_ROUTE, ROUTE_QUERY, type Destination } from '../lib/site';
+
+interface Props {
+  items: Destination[];
+}
+const { items } = Astro.props;
+const W = map.width, H = map.height;
+const { lng0, lat0, k, scale } = map.proj;
+const px = (lng: number, lat: number) => [(lng - lng0) * k * scale, (lat0 - lat) * scale] as const;
+const f = (n: number) => n.toFixed(1);
+const pinned = items.filter((e) => e.data.lat !== undefined && e.data.lng !== undefined);
+const routeIds = new Set(STARTER_ROUTE.map((r) => r.id as string));
+const href = (id: string) => `/discover/destinations/${id}/`;
+
+// Places that sit almost on top of each other are eased apart by a few pixels; some names
+// are set to one side so they do not collide when a region is open.
+const NUDGE: Record<string, [number, number]> = { 'chan-chan': [-7, 4], 'trujillo-huanchaco': [7, -4], cusco: [3, 3], 'sacred-valley': [-3, -3] };
+const SIDE: Record<string, 'l' | 'r' | 't' | 'b'> = { 'machu-picchu': 'l', 'sacred-valley': 'r', cusco: 'r', 'rainbow-mountain': 'r', 'chan-chan': 'b', 'trujillo-huanchaco': 'r', huascaran: 'l', chavin: 'r', 'colca-canyon': 'l', 'arequipa-historic-centre': 'b', 'lake-titicaca': 'r', caral: 'r', 'lima-historic-centre': 'r', chankillo: 'l', cajamarca: 'r', 'chiclayo-sipan': 'l', 'kuelap-gocta': 'r', 'rio-abiseo': 't', 'northern-beaches': 'r', tambopata: 'l' };
+
+// Shorter names for the map itself; the card below it gives the full title.
+const SHORT: Record<string, string> = { 'chiclayo-sipan': 'Chiclayo & Sipán', 'rio-abiseo': 'Río Abiseo', huascaran: 'Huascarán', manu: 'Manú', 'arequipa-historic-centre': 'Arequipa', 'lima-historic-centre': 'Lima', 'qhapaq-nan': 'Qhapaq Ñan', 'iquitos-pacaya-samiria': 'Iquitos & Pacaya-Samiria', 'nazca-lines': 'Nazca Lines', 'northern-beaches': 'Northern beaches', 'chavin': 'Chavín de Huántar' };
+const pins = pinned.map((e) => {
+  const [x, y] = px(e.data.lng!, e.data.lat!);
+  return { e, x, y, n: NUDGE[e.id] ?? [0, 0], side: SIDE[e.id] ?? '' };
+});
+
+// Regions, in the order the page uses, each with every place in it (World Heritage included).
+const areas = [...new Set([...DESTINATION_AREAS, ...pinned.map((e) => e.data.area ?? '')])]
+  .filter(Boolean)
+  .map((a, i) => ({
+    key: `r${i}`,
+    name: a,
+    entries: pinned.filter((e) => e.data.area === a).sort((x, y) => Number(Boolean(y.data.unesco)) - Number(Boolean(x.data.unesco)) || x.data.order - y.data.order),
+  }))
+  .filter((a) => a.entries.length);
+const areaKey = new Map(areas.flatMap((a) => a.entries.map((e) => [e.id, a.key] as const)));
+
+// The first trip, drawn stop to stop with gentle curves.
+const routePts = STARTER_ROUTE.map((r) => pins.find((p) => p.e.id === r.id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+const routePath = routePts.map((p, i) => {
+  if (i === 0) return `M${f(p.x)},${f(p.y)}`;
+  const a = routePts[i - 1];
+  const cx = (a.x + p.x) / 2 + (p.y - a.y) * 0.18;
+  const cy = (a.y + p.y) / 2 - (p.x - a.x) * 0.18;
+  return `Q${f(cx)},${f(cy)} ${f(p.x)},${f(p.y)}`;
+}).join(' ');
+
+// The main Andean trunk of the Inca road through Peru, simplified (approximate).
+const roadPts: [number, number][] = [[-79.6, -4.6], [-78.51, -7.16], [-78.05, -7.81], [-76.8, -9.89], [-75.5, -11.78], [-73.95, -13.65], [-71.98, -13.52], [-70.55, -14.83], [-70.02, -15.84], [-69.04, -16.56]];
+const roadPath = roadPts.map(([lng, lat], i) => { const [x, y] = px(lng, lat); return `${i ? 'L' : 'M'}${f(x)},${f(y)}`; }).join('');
+
+// A chart's graticule: every two degrees, labelled at the edges.
+const lats = [-2, -4, -6, -8, -10, -12, -14, -16, -18];
+const lngs = [-80, -78, -76, -74, -72, -70];
+const graticule = [
+  ...lats.map((lat) => { const y = px(lng0, lat)[1]; return `M0,${f(y)}H${W}`; }),
+  ...lngs.map((lng) => { const x = px(lng, lat0)[0]; return `M${f(x)},0V${H}`; }),
+].join('');
+
+const labels: { t: string; lng: number; lat: number; cls?: string; rot?: number }[] = [
+  { t: 'Ecuador', lng: -79.2, lat: -2.3 },
+  { t: 'Colombia', lng: -71.8, lat: -1.4 },
+  { t: 'Brazil', lng: -69.4, lat: -8.4 },
+  { t: 'Bolivia', lng: -68.0, lat: -15.4 },
+  { t: 'Chile', lng: -69.6, lat: -18.7 },
+  { t: 'Pacific Ocean', lng: -80.8, lat: -12.4, cls: 'is-sea', rot: -62 },
+  { t: 'Amazon', lng: -74.2, lat: -5.6, cls: 'is-zone' },
+  { t: 'Andes', lng: -76.1, lat: -10.9, cls: 'is-zone', rot: -58 },
+];
+const heritageCount = pinned.filter((e) => e.data.unesco).length;
+---
+<section class="pmap" id="map" aria-labelledby="pmap-h">
+  <div class="pmap-inner">
+    <div class="pmap-head">
+      <p class="label">The map</p>
+      <h2 id="pmap-h" class="h2">Peru, <em>at a glance</em></h2>
+      <p class="pmap-lede">A desert coast, the highest mountains in the tropics and a third of the Amazon, in a single country. Every place we recommend is here. Choose a region to look closer, and point to any place to see it.</p>
+    </div>
+
+    <div class="pmap-list" aria-label="Destinations by region">
+      {areas.map((a) => (
+        <div class="pmap-group">
+          <button type="button" class="pmap-group-h" data-area={a.key} aria-pressed="false" aria-controls="pmap-svg">
+            <span>{a.name}</span><span class="pmap-zoom" aria-hidden="true">Look closer</span>
+          </button>
+          <ul>{a.entries.map((e) => (
+            <li><a href={href(e.id)} data-pin={e.id} data-styles={e.data.styles.join(' ')} data-effort={e.data.effort ?? ''} data-high={e.data.highAltitude ? '1' : '0'} class={e.data.unesco ? 'is-heritage' : undefined}>{e.data.title}{e.data.unesco && <span class="sr-only"> (UNESCO World Heritage Site)</span>}</a></li>
+          ))}</ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="pmap-stage">
+      <div class="pmap-panel">
+        <div class="pmap-canvas">
+          <svg id="pmap-svg" class="pmap-svg" viewBox={`0 0 ${W} ${H}`} role="group" aria-labelledby="pmap-svg-t">
+            <title id="pmap-svg-t">Map of Peru with {pins.length} destinations</title>
+            <defs>
+              <radialGradient id="pmap-sea" cx="30%" cy="62%" r="85%">
+                <stop offset="0" stop-color="#1f2a29" />
+                <stop offset="1" stop-color="#0F1524" />
+              </radialGradient>
+              <linearGradient id="pmap-land" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2E3A5A" />
+                <stop offset=".55" stop-color="#26324F" />
+                <stop offset="1" stop-color="#222C48" />
+              </linearGradient>
+              <filter id="pmap-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" /></filter>
+            </defs>
+            <rect width={W} height={H} fill="url(#pmap-sea)" />
+            <g class="pmap-shelf" aria-hidden="true">
+              <path d={map.peru} style="stroke-width:46px" />
+              <path d={map.peru} style="stroke-width:26px" />
+              <path d={map.peru} style="stroke-width:12px" />
+            </g>
+            <path d={graticule} class="pmap-grat" aria-hidden="true" />
+            {Object.values(map.neighbours).map((d) => <path d={d} class="pmap-land-n" aria-hidden="true" />)}
+            <path d={map.peru} class="pmap-peru-glow" filter="url(#pmap-glow)" aria-hidden="true" />
+            <path d={map.peru} class="pmap-peru" aria-hidden="true" />
+            {map.titicaca && <path d={map.titicaca} class="pmap-lake" aria-hidden="true" />}
+            <g class="pmap-ticks" aria-hidden="true">
+              {lats.filter((lat) => lat > -18).map((lat) => { const y = px(lng0, lat)[1]; return <text x="6" y={f(y - 4)} class="pmap-tick">{Math.abs(lat)}°S</text>; })}
+              {lngs.map((lng) => { const x = px(lng, lat0)[0]; return <text x={f(x + 4)} y="14" class="pmap-tick">{Math.abs(lng)}°W</text>; })}
+            </g>
+            {labels.map((l) => { const [x, y] = px(l.lng, l.lat); return <text x={f(x)} y={f(y)} class={`pmap-label ${l.cls ?? ''}`} style={l.rot ? `--r:${l.rot}deg` : undefined} aria-hidden="true">{l.t}</text>; })}
+            <path d={roadPath} class="pmap-road" aria-hidden="true" />
+            <path d={routePath} class="pmap-route" pathLength="1" aria-hidden="true" />
+            {pins.map(({ e, x, y, n, side }) => (
+              <a
+                class={`pmap-pin${e.data.unesco ? ' is-heritage' : ''}${routeIds.has(e.id) ? ' is-route' : ''}`}
+                href={routeIds.has(e.id) ? href(e.id) + ROUTE_QUERY : href(e.id)}
+                transform={`translate(${f(x)} ${f(y)})`}
+                data-pin={e.id}
+                data-area={areaKey.get(e.id)}
+                data-x={f(x)}
+                data-y={f(y)}
+                data-side={side || undefined}
+                data-title={e.data.title}
+                data-region={`${e.data.region}${e.data.unesco ? ` · UNESCO ${e.data.unesco.year}` : ''}`}
+                data-sum={e.data.pull ?? e.data.summary}
+                data-img={e.data.image ?? ''}
+                data-pos={e.data.imagePosition ?? ''}
+                data-styles={e.data.styles.join(' ')}
+                data-effort={e.data.effort ?? ''}
+                data-high={e.data.highAltitude ? '1' : '0'}
+                aria-label={`${e.data.title}${e.data.unesco ? ', UNESCO World Heritage Site' : ''}`}
+              >
+                <g class="pmap-pin-s" style={`--nx:${n[0]}px;--ny:${n[1]}px`}>
+                  <circle class="pmap-hit" r="17" />
+                  <circle class="pmap-halo" r="12" />
+                  <circle class="pmap-dot" r={e.data.unesco ? 6.5 : 5} />
+                  <text class="pmap-name" aria-hidden="true">{SHORT[e.id] ?? e.data.title}</text>
+                </g>
+              </a>
+            ))}
+          </svg>
+          <button type="button" class="pmap-reset" hidden>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+            All of Peru
+          </button>
+          <div class="pmap-compass" aria-hidden="true"><span>N</span></div>
+          <div class="pmap-scale" aria-hidden="true"><span class="pmap-scale-bar"></span><span class="pmap-scale-t">200 km</span></div>
+        </div>
+
+        <div class="pmap-foot">
+          <div class="pmap-card" aria-live="polite">
+            <div class="pmap-card-img"><img alt="" hidden /></div>
+            <div class="pmap-card-body">
+              <p class="pmap-card-region">{pins.length} places · {heritageCount} World Heritage</p>
+              <p class="pmap-card-title">Point to a place</p>
+              <p class="pmap-card-sum">Its photograph and a line about it will appear here.</p>
+              <a class="pmap-card-link" hidden>Open the portrait <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <ul class="pmap-legend" aria-label="Map key">
+            <li><span class="pmap-key is-heritage"></span>World Heritage</li>
+            <li><span class="pmap-key"></span>More of Peru</li>
+            <li><span class="pmap-key-line is-route"></span>A first trip</li>
+            <li><span class="pmap-key-line is-road"></span>The Inca road</li>
+          </ul>
+        </div>
+
+        <div class="pmap-chips" role="group" aria-label="Look closer at a region">
+          <button type="button" data-area="" aria-pressed="true">All of Peru</button>
+          {areas.map((a) => <button type="button" data-area={a.key} aria-pressed="false">{a.name}</button>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pmap { background: #f3efe6; padding: 6rem 3rem; scroll-margin-top: 4rem; --gold: #b08d3c; --gold-soft: #d9c08a; --ink: #111829; }
+  .pmap-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head stage' 'list stage'; gap: 0 4.5rem; align-items: start; }
+  .pmap-head { grid-area: head; }
+  .pmap-list { grid-area: list; }
+  .pmap-stage { grid-area: stage; }
+  .pmap-lede { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.7; color: #3d3a33; margin: 1rem 0 2.2rem; max-width: 520px; }
+
+  /* The list: regions you can open on the map, the places in each. */
+  .pmap-list { columns: 2; column-gap: 2.4rem; }
+  .pmap-group { break-inside: avoid; margin-bottom: 1.5rem; }
+  .pmap-group-h { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; width: 100%; padding: 0 0 .45rem; margin-bottom: .35rem; border-bottom: 1px solid rgba(163,74,39,.22); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--sage-dark); transition: color .25s ease, border-color .25s ease; }
+  .pmap-zoom { flex: none; font-size: .62rem; letter-spacing: .14em; color: var(--gold); opacity: 0; transform: translateX(-4px); transition: opacity .25s ease, transform .25s ease; }
+  .pmap-group-h:hover .pmap-zoom, .pmap-group-h:focus-visible .pmap-zoom, .pmap-group-h[aria-pressed='true'] .pmap-zoom { opacity: 1; transform: none; }
+  .pmap-group-h[aria-pressed='true'] .pmap-zoom::before { content: '● '; }
+  .pmap-group-h:hover, .pmap-group-h[aria-pressed='true'] { color: var(--dark); border-color: var(--gold); }
+  .pmap-group-h:focus-visible { outline: 2px solid var(--sage-dark); outline-offset: 3px; }
+  .pmap-group ul { list-style: none; padding: 0; margin: 0; }
+  .pmap-group a { position: relative; display: inline-block; padding: .2rem 0 .2rem 1.05rem; font-size: 1rem; color: var(--dark); text-decoration: none; border-bottom: 1px solid transparent; transition: color .2s ease, border-color .2s ease, opacity .3s ease; }
+  .pmap-group a::before { content: ''; position: absolute; left: 0; top: .78em; width: 6px; height: 6px; border-radius: 50%; background: rgba(163,74,39,.45); }
+  .pmap-group a.is-heritage::before { background: var(--gold); box-shadow: 0 0 0 2px rgba(176,141,60,.22); }
+  .pmap-group a:hover, .pmap-group a:focus-visible, .pmap-group a.is-lit { color: var(--sage-dark); border-color: var(--gold); }
+  .pmap-group a.is-dim { opacity: .3; }
+
+  /* The panel: a dark chart in a frame. */
+  .pmap-stage { position: sticky; top: calc(72px + 7.5rem); width: min(500px, calc((100vh - 72px - 7.5rem - 9.5rem) * .7432)); min-width: 380px; }
+  .pmap-panel { background: var(--ink); border-radius: 26px; overflow: hidden; box-shadow: 0 40px 70px -40px rgba(20,22,16,.7), 0 0 0 1px rgba(217,192,138,.18); }
+  .pmap-canvas { position: relative; aspect-ratio: 743.2 / 1000; }
+  .pmap-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; --k: 1.49; }
+  .pmap-svg path, .pmap-svg circle { vector-effect: non-scaling-stroke; }
+  .pmap-shelf path { fill: none; stroke: #d9c08a; stroke-opacity: .045; stroke-linejoin: round; }
+  .pmap-grat { fill: none; stroke: rgba(217,192,138,.09); stroke-width: 1; }
+  .pmap-land-n { fill: #18203A; stroke: rgba(217,192,138,.2); stroke-width: .8; }
+  .pmap-peru-glow { fill: none; stroke: #d9c08a; stroke-width: 4; opacity: .28; }
+  .pmap-peru { fill: url(#pmap-land); stroke: #d9c08a; stroke-width: 1.2; stroke-linejoin: round; }
+  .pmap-lake { fill: #4e6f73; stroke: rgba(160,200,205,.5); stroke-width: .8; }
+  .pmap-tick { font-family: 'Jost', sans-serif; font-size: 9px; letter-spacing: 1px; fill: rgba(217,192,138,.45); transform-box: fill-box; transform-origin: 0 0; transform: scale(var(--k)); transition: opacity .5s ease; }
+  .pmap-label { font-family: 'Jost', sans-serif; font-size: 9.5px; letter-spacing: 3.5px; text-transform: uppercase; fill: rgba(239,233,220,.38); text-anchor: middle; transform-box: fill-box; transform-origin: center; transform: rotate(var(--r, 0deg)) scale(var(--k)); transition: opacity .5s ease; }
+  .pmap-label.is-sea { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; letter-spacing: 5px; text-transform: none; fill: rgba(150,185,185,.5); }
+  .pmap-label.is-zone { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 21px; letter-spacing: 4px; text-transform: none; fill: rgba(217,192,138,.42); }
+  .pmap-road { fill: none; stroke: rgba(217,192,138,.55); stroke-width: 2; stroke-dasharray: 0 6; stroke-linecap: round; }
+  .pmap-route { fill: none; stroke: #ecd394; stroke-width: 2.2; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(236,211,148,.55)); }
+  .pmap.js-draw .pmap-route { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .pmap.js-draw.is-drawn .pmap-route { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(.45,0,.2,1) .3s; }
+
+  /* Pins: drawn in screen pixels at any zoom. */
+  .pmap-pin { cursor: pointer; outline: none; transition: opacity .35s ease; }
+  .pmap-pin-s { transform: scale(var(--k)) translate(var(--nx, 0px), var(--ny, 0px)); }
+  .pmap-hit { fill: transparent; }
+  .pmap-halo { fill: rgba(217,192,138,.0); stroke: rgba(217,192,138,0); stroke-width: 1; transition: fill .3s ease, stroke .3s ease; }
+  .pmap-dot { fill: #efe9dc; stroke: var(--ink); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.16,1,.3,1); }
+  .pmap-pin.is-heritage .pmap-dot { fill: #d9b462; }
+  .pmap-pin.is-heritage .pmap-halo { stroke: rgba(217,180,98,.45); }
+  .pmap-pin:hover .pmap-dot, .pmap-pin:focus-visible .pmap-dot, .pmap-pin.is-lit .pmap-dot { transform: scale(1.45); }
+  .pmap-pin:hover .pmap-halo, .pmap-pin:focus-visible .pmap-halo, .pmap-pin.is-lit .pmap-halo { fill: rgba(217,192,138,.18); stroke: rgba(217,192,138,.8); }
+  .pmap-pin:focus-visible .pmap-halo { stroke: #fff; stroke-width: 2; }
+  .pmap-pin.is-dim { opacity: .16; pointer-events: none; }
+  .pmap-name { font-family: 'Jost', sans-serif; font-size: 12.5px; letter-spacing: .4px; fill: #f4ecd8; paint-order: stroke; stroke: var(--ink); stroke-width: 3.5px; stroke-linejoin: round; opacity: 0; pointer-events: none; transition: opacity .4s ease; }
+  .pmap-pin .pmap-name { transform: translate(12px, 4.5px); }
+  .pmap-pin[data-side='l'] .pmap-name { text-anchor: end; transform: translate(-12px, 4.5px); }
+  .pmap-pin[data-side='t'] .pmap-name { text-anchor: middle; transform: translate(0, -13px); }
+  .pmap-pin[data-side='b'] .pmap-name { text-anchor: middle; transform: translate(0, 22px); }
+  .pmap.is-zoomed .pmap-pin.in-region .pmap-name, .pmap-pin.is-lit .pmap-name { opacity: 1; }
+  .pmap.is-zoomed .pmap-label.is-zone, .pmap.is-zoomed .pmap-ticks .pmap-tick { opacity: 0; }
+
+  .pmap-reset { position: absolute; top: 1rem; left: 1rem; z-index: 3; display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #f4ecd8; background: rgba(22,26,18,.72); border: 1px solid rgba(217,192,138,.5); border-radius: 999px; padding: .55rem .95rem; cursor: pointer; backdrop-filter: blur(8px); transition: background .25s ease, color .25s ease; }
+  .pmap-reset:hover, .pmap-reset:focus-visible { background: #e7cf8f; color: #161E33; }
+  .pmap-reset[hidden] { display: none; }
+  .pmap-compass { position: absolute; top: 1.1rem; right: 1.2rem; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(217,192,138,.45); display: grid; place-items: center; pointer-events: none; }
+  .pmap-compass::before { content: ''; position: absolute; top: -7px; left: 50%; width: 1px; height: 12px; background: #d9c08a; }
+  .pmap-compass span { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #e7d6ae; }
+  .pmap-scale { position: absolute; left: 1.2rem; bottom: 1.1rem; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; pointer-events: none; }
+  .pmap-scale-bar { display: block; width: 90px; height: 5px; border: 1px solid rgba(217,192,138,.6); border-top: 0; transition: width .4s ease; }
+  .pmap-scale-t { font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(217,192,138,.75); }
+
+  /* The preview card and key, below the chart. */
+  .pmap-foot { display: grid; gap: 1rem; padding: 1.2rem 1.3rem 1.15rem; border-top: 1px solid rgba(217,192,138,.2); background: linear-gradient(to bottom, #161E34, var(--ink)); color: #efe9dc; }
+  .pmap-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 1rem; align-items: center; min-height: 84px; }
+  .pmap-card-img { width: 84px; height: 84px; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 50%, rgba(217,192,138,.25), rgba(217,192,138,.05) 60%), #1D2742; border: 1px solid rgba(217,192,138,.25); }
+  .pmap-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; animation: pmap-in .5s ease; }
+  @keyframes pmap-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+  .pmap-card-region { font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: #d9c08a; }
+  .pmap-card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.1; color: #fff; margin: .2rem 0 .25rem; }
+  .pmap-card-sum { font-size: .86rem; line-height: 1.45; color: rgba(239,233,220,.78); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pmap-card-link { display: inline-block; margin-top: .35rem; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #ecd394; text-decoration: none; border-bottom: 1px solid rgba(236,211,148,.4); }
+  .pmap-card-link[hidden] { display: none; }
+  .pmap-legend { list-style: none; padding: .9rem 0 0; margin: 0; border-top: 1px solid rgba(217,192,138,.14); display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; font-size: .74rem; letter-spacing: .04em; color: rgba(239,233,220,.75); white-space: nowrap; }
+  .pmap-legend li { display: flex; align-items: center; gap: .55rem; }
+  .pmap-key { width: 10px; height: 10px; border-radius: 50%; background: #efe9dc; box-shadow: 0 0 0 2px var(--ink); flex: none; margin: 0 4px; }
+  .pmap-key.is-heritage { background: #d9b462; box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px rgba(217,180,98,.45); }
+  .pmap-key-line { width: 18px; height: 0; flex: none; }
+  .pmap-key-line.is-route { border-top: 2px solid #ecd394; box-shadow: 0 0 5px rgba(236,211,148,.6); }
+  .pmap-key-line.is-road { border-top: 2px dotted rgba(217,192,138,.7); }
+
+  /* Region chips: phones and tablets, in place of the list. */
+  .pmap-chips { display: none; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  @media (max-width: 1100px) {
+    .pmap-inner { gap: 0 3rem; }
+    .pmap-list { columns: 1; }
+  }
+  @media (max-width: 960px) {
+    .pmap { padding: 4.5rem 1.5rem; }
+    .pmap-inner { grid-template-columns: 1fr; grid-template-areas: 'head' 'stage'; }
+    .pmap-list { display: none; }
+    .pmap-stage { position: relative; top: 0; width: 100%; min-width: 0; max-width: 560px; justify-self: center; }
+    .pmap-panel { border-radius: 22px; }
+    .pmap-chips { display: flex; gap: .5rem; overflow-x: auto; padding: 0 1.2rem 1.2rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; background: var(--ink); }
+    .pmap-chips::-webkit-scrollbar { display: none; }
+    .pmap-chips button { flex: none; font: inherit; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: #efe9dc; background: rgba(239,233,220,.06); border: 1px solid rgba(217,192,138,.35); border-radius: 999px; padding: .7rem 1.05rem; cursor: pointer; }
+    .pmap-chips button[aria-pressed='true'] { background: #e7cf8f; border-color: #e7cf8f; color: #161E33; }
+    .pmap-card-title { font-size: 1.35rem; }
+  }
+  @media (max-width: 420px) {
+    .pmap { padding: 4rem 1rem; }
+    .pmap-card { grid-template-columns: 72px minmax(0, 1fr); gap: .85rem; }
+    .pmap-card-img { width: 72px; height: 72px; }
+    .pmap-compass { top: .8rem; right: .8rem; width: 30px; height: 30px; }
+    .pmap-scale { left: .9rem; bottom: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pmap-dot, .pmap-halo, .pmap-name, .pmap-label, .pmap-tick { transition: none; }
+    .pmap.js-draw .pmap-route { stroke-dashoffset: 0; transition: none; }
+    .pmap-card-img img { animation: none; }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.pmap');
+  const svg = document.getElementById('pmap-svg') as SVGSVGElement | null;
+  if (section && svg) {
+    const W = 743.2, H = 1000;
+    const UNITS_PER_KM = 49.505 / 111.2; // map units per km (one degree of latitude)
+    const MAX_ZOOM = 4.5;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const touch = matchMedia('(hover: none)').matches;
+    const pins = [...svg.querySelectorAll<SVGAElement>('.pmap-pin')];
+    const byId = new Map(pins.map((p) => [p.dataset.pin!, p]));
+    const names = [...section.querySelectorAll<HTMLAnchorElement>('.pmap-group a')];
+    const areaBtns = [...section.querySelectorAll<HTMLButtonElement>('button[data-area]')];
+    const reset = section.querySelector<HTMLButtonElement>('.pmap-reset')!;
+    const bar = section.querySelector<HTMLElement>('.pmap-scale-bar')!;
+    const barT = section.querySelector<HTMLElement>('.pmap-scale-t')!;
+    const card = {
+      img: section.querySelector<HTMLImageElement>('.pmap-card-img img')!,
+      region: section.querySelector<HTMLElement>('.pmap-card-region')!,
+      title: section.querySelector<HTMLElement>('.pmap-card-title')!,
+      sum: section.querySelector<HTMLElement>('.pmap-card-sum')!,
+      link: section.querySelector<HTMLAnchorElement>('.pmap-card-link')!,
+    };
+
+    // The view: the part of the map in the frame, as a viewBox.
+    let vb = [0, 0, W, H];
+    let current = '';
+    const paint = () => {
+      svg.setAttribute('viewBox', vb.map((n) => n.toFixed(2)).join(' '));
+      const w = svg.clientWidth || 500;
+      const k = vb[2] / w; // map units per screen pixel
+      svg.style.setProperty('--k', k.toFixed(4));
+      // A scale bar of a round distance, 50–110 px long.
+      const pxPerKm = UNITS_PER_KM / k;
+      const km = [25, 50, 100, 200, 300, 500].find((d) => d * pxPerKm >= 50) ?? 500;
+      bar.style.width = `${Math.round(km * pxPerKm)}px`;
+      barT.textContent = `${km} km`;
+    };
+    const ease = (t: number) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    let anim = 0;
+    const glide = (to: number[]) => {
+      cancelAnimationFrame(anim);
+      if (reduce) { vb = to; paint(); return; }
+      const from = [...vb];
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / 950);
+        const e = ease(t);
+        vb = from.map((a, i) => a + (to[i] - a) * e);
+        paint();
+        if (t < 1) anim = requestAnimationFrame(step);
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const frame = (area: string) => {
+      const list = pins.filter((p) => p.dataset.area === area);
+      if (!list.length) return [0, 0, W, H];
+      // Fit the places and their names. Names are drawn in pixels, so for each axis we find the
+      // smallest span (in map units) that holds every pin plus its name's overhang in pixels:
+      // span >= (b - a) / (1 - (hiB - loA) / px) for every pair of pins a, b.
+      const w = svg.clientWidth || 500, h = w * H / W;
+      const len = (p: SVGAElement) => {
+        const t = p.querySelector<SVGTextContentElement>('.pmap-name');
+        let n = 0;
+        try { n = t?.getComputedTextLength() ?? 0; } catch { /* not rendered */ }
+        return (n || (t?.textContent ?? '').length * 6.7) + 14;
+      };
+      const M = { l: 20, r: 20, t: 66, b: 48 }; // px kept clear for the edges, the button and the scale
+      const box = list.map((p) => {
+        const n = len(p), s = p.dataset.side;
+        const xr = s === 'l' ? [-n, 10] : s === 't' || s === 'b' ? [-n / 2, n / 2] : [-10, n];
+        const yr = s === 't' ? [-28, 10] : s === 'b' ? [-10, 30] : [-12, 12];
+        return { x: +p.dataset.x!, y: +p.dataset.y!, x0: xr[0] - M.l, x1: xr[1] + M.r, y0: yr[0] - M.t, y1: yr[1] + M.b };
+      });
+      const need = (axis: 'x' | 'y', size: number) => {
+        let span = 0;
+        for (const a of box) for (const b of box) {
+          const lo = axis === 'x' ? a.x0 : a.y0, hi = axis === 'x' ? b.x1 : b.y1;
+          const room = 1 - (hi - lo) / size;
+          span = Math.max(span, room > .04 ? (b[axis] - a[axis]) / room : Infinity);
+        }
+        return span;
+      };
+      let bw = Math.max(need('x', w), need('y', h) * W / H, W / MAX_ZOOM);
+      bw = Math.min(bw, W);
+      const bh = bw * H / W, k = bw / w;
+      const lx = Math.min(...box.map((b) => b.x + b.x0 * k)), hx = Math.max(...box.map((b) => b.x + b.x1 * k));
+      const ly = Math.min(...box.map((b) => b.y + b.y0 * k)), hy = Math.max(...box.map((b) => b.y + b.y1 * k));
+      const x = Math.min(Math.max((lx + hx) / 2 - bw / 2, 0), W - bw), y = Math.min(Math.max((ly + hy) / 2 - bh / 2, 0), H - bh);
+      return [x, y, bw, bh];
+    };
+    const open = (area: string) => {
+      current = area;
+      section.classList.toggle('is-zoomed', Boolean(area));
+      pins.forEach((p) => p.classList.toggle('in-region', Boolean(area) && p.dataset.area === area));
+      areaBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.area === area)));
+      reset.hidden = !area;
+      glide(frame(area));
+      const chip = section.querySelector<HTMLButtonElement>(`.pmap-chips button[data-area="${area}"]`);
+      chip?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    };
+    areaBtns.forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.area ?? '';
+      open(a === current && b.closest('.pmap-list') ? '' : a);
+      // On a wide screen the map is beside the list; make sure it is in view.
+      if (b.closest('.pmap-list')) svg.getBoundingClientRect().top > innerHeight * .6 && svg.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    reset.addEventListener('click', () => open(''));
+    section.addEventListener('keydown', (e) => { if (e.key === 'Escape' && current) open(''); });
+
+    // The preview card.
+    const show = (id: string | null) => {
+      pins.forEach((p) => p.classList.toggle('is-lit', p.dataset.pin === id));
+      names.forEach((n) => n.classList.toggle('is-lit', n.dataset.pin === id));
+      const p = id ? byId.get(id) : undefined;
+      if (!p || p.classList.contains('is-dim')) return;
+      // Lift the lit pin above its neighbours.
+      p.parentNode!.appendChild(p);
+      if (p.dataset.img) {
+        card.img.hidden = false;
+        if (card.img.getAttribute('src') !== p.dataset.img) {
+          card.img.src = p.dataset.img;
+          card.img.style.objectPosition = p.dataset.pos || '';
+          card.img.style.animation = 'none'; void card.img.offsetWidth; card.img.style.animation = '';
+        }
+      } else card.img.hidden = true;
+      card.region.textContent = p.dataset.region ?? '';
+      card.title.textContent = p.dataset.title ?? '';
+      card.sum.textContent = p.dataset.sum ?? '';
+      card.link.href = p.getAttribute('href') ?? '#';
+      card.link.hidden = false;
+    };
+    for (const el of [...pins, ...names]) {
+      const id = el.dataset.pin!;
+      el.addEventListener('mouseenter', () => show(id));
+      el.addEventListener('focus', () => show(id));
+      el.addEventListener('mouseleave', () => pins.forEach((p) => p.classList.remove('is-lit')));
+    }
+    // Phones: the first tap on a pin previews it; a second tap (or the card's link) opens it.
+    // (Phones also send mouseenter on a tap, so the tap itself keeps its own record.)
+    let tapped = '';
+    if (touch) pins.forEach((p) => p.addEventListener('click', (e) => {
+      if (tapped !== p.dataset.pin) { e.preventDefault(); tapped = p.dataset.pin!; show(tapped); }
+    }));
+
+    // Draw the first-trip line when the map comes into view.
+    if (!reduce && 'IntersectionObserver' in window) {
+      section.classList.add('js-draw');
+      new IntersectionObserver((entries, io) => {
+        if (entries.some((e) => e.isIntersecting)) { section.classList.add('is-drawn'); io.disconnect(); }
+      }, { threshold: .25 }).observe(svg);
+    }
+    paint();
+    addEventListener('resize', paint);
+  }
+</script>

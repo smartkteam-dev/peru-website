@@ -1,0 +1,326 @@
+[
+  {
+    "id": "caral",
+    "title": "Caral, One of the Oldest Cities in the Americas",
+    "year": "2600 BC",
+    "era": "Before the Incas",
+    "summary": "In the Supe Valley, a few hours north of Lima, people raised monumental platforms, plazas and sunken circular courts and lived there from about 2600 to 2000 BC, in the age of Egypt's pyramids. Caral is the best-studied city of the Norte Chico civilisation, among the oldest in the Americas.",
+    "region": "Lima",
+    "order": 1,
+    "home": true,
+    "fact": "Excavators found no weapons and no defensive walls at Caral. They also uncovered a knotted cord they identified as a quipu, which would push Andean knot-recording back some 4,000 years before the Incas. That reading is still debated.",
+    "sources": [
+      "https://www.history.com/articles/caral-peru-norte-chico-oldest-civilization-western-hemisphere",
+      "https://www.smithsonianmag.com/history/first-city-in-the-new-world-66643778/",
+      "https://www.discovermagazine.com/is-caral-peru-the-oldest-city-in-the-americas-42116"
+    ],
+    "image": "/images/history/caral.webp",
+    "imageAlt": "Aerial view of a stepped stone platform pyramid at Caral, with a sunken circular plaza in front and green fields behind",
+    "line": "A city of platforms and sunken plazas, raised around 2600 BC, in the age of Egypt's pyramids.",
+    "visit": "Caral lies in the Supe Valley, about 190 km (120 miles) north of Lima, and has been a UNESCO World Heritage Site since 2009: a long day out with a driver."
+  },
+  {
+    "id": "chavin",
+    "title": "Chavín de Huántar",
+    "year": "1500 BC",
+    "era": "Before the Incas",
+    "summary": "High in the Andes, the Chavín culture raised a stone temple complex of galleries and carved heads. Its art and ideas spread across ancient Peru for centuries, and the site is now UNESCO-listed.",
+    "region": "Ancash",
+    "order": 2,
+    "home": false,
+    "fact": "The carved motifs once credited to Chavín also appear at Sechín, on the coast, where they may be around 600 years older.",
+    "body": "The temple is a massive complex of dressed stone, threaded with galleries at several levels and ventilated by shafts. Where the oldest galleries cross stands the Lanzón, a carved granite shaft about 4.5 m (15 ft) tall, believed to have been the temple's main object of worship. A 2019 study found that a duct leading into one gallery amplifies the tones of conch-shell trumpets.",
+    "visit": "Chavín de Huántar is in the highlands of Ancash, north of Lima, and has been a UNESCO World Heritage Site since 1985.",
+    "sources": [
+      "https://www.britannica.com/place/Chavin-de-Huantar",
+      "https://www.britannica.com/topic/El-Lanzon"
+    ]
+  },
+  {
+    "id": "nazca-moche",
+    "title": "Nazca Lines & the Moche Lords",
+    "year": "500 BC",
+    "era": "Before the Incas",
+    "summary": "On the southern desert, the Nazca drew giant figures and lines across the ground over a thousand years, from about 500 BC to 500 AD. On the northern coast, the Moche built adobe pyramids, made astonishing portrait ceramics and buried their rulers in gold.",
+    "region": "Ica and Lambayeque",
+    "order": 3,
+    "home": true,
+    "fact": "In 1987, archaeologist Walter Alva opened the tomb of the Lord of Sipán, untouched by looters. It held 451 ceremonial objects and is considered one of the richest burials ever found in the Americas. The Nazca Lines were only fully appreciated once aeroplanes could fly over them.",
+    "sources": [
+      "https://www.nationalgeographic.com/history/article/nasca-lines",
+      "https://www.history.com/topics/south-america/nazca-lines",
+      "https://www.nationalgeographic.com/history/article/130731-moche-mural-huaca-de-la-luna-interactive-photo-gigapixel",
+      "https://www.britannica.com/place/Huaca-Rajada",
+      "https://www.historyhit.com/locations/royal-sipan-tombs/"
+    ],
+    "image": "/images/history/nazca-moche.webp",
+    "imageAlt": "The Spider geoglyph seen from the air: a round body and eight bent legs drawn in pale lines across the ochre Nazca desert",
+    "imageCleared": false,
+    "line": "Giant figures drawn across the southern desert, and Moche lords buried in gold on the northern coast.",
+    "body": "The Nazca made their figures by clearing the dark surface stones to expose the pale ground beneath. Many, like the spider and the hummingbird, are a single line you could walk without crossing it, and archaeologists now read them as ritual paths tied to water and rain. On the north coast, the Moche painted the walls of the Huaca de la Luna near Trujillo with murals that survive today, and in 1987 archaeologists at Huaca Rajada opened the tomb of the Lord of Sipán, a warrior-priest buried in gold around AD 250: the richest unlooted grave yet found in the Americas.",
+    "visit": "The Nazca Lines can only really be appreciated from the air, on a short flight over the desert. The Lord of Sipán's treasures are in the Royal Tombs of Sipán Museum in Lambayeque."
+  },
+  {
+    "id": "wari",
+    "title": "The Wari: An Empire Before the Empire",
+    "year": "600 AD",
+    "era": "Before the Incas",
+    "summary": "From Ayacucho, the Wari built large cities and extended their reach from Cajamarca in the north to the edge of modern Bolivia. Their state faded around 1000 AD, and Peru broke back into smaller regional cultures.",
+    "region": "Ayacucho",
+    "order": 4,
+    "home": false,
+    "body": "Many archaeologists consider the Wari the first empire of the Andes. From the Ayacucho valley they ruled for about four centuries before the Incas, building roads and irrigation canals and leaving no writing at all. At Cerro Baúl, their southern outpost, a brewery served beer to cement alliances, and in 2013 archaeologists at El Castillo de Huarmey found an unlooted Wari royal tomb holding three queens.",
+    "visit": "Pikillaqta, one of the largest Wari settlements, can be visited on a short trip from Cusco.",
+    "sources": [
+      "https://www.nationalgeographic.com/magazine/article/peru-royal-tomb",
+      "https://www.nationalgeographic.com/culture/article/beer-diplomacy-dying-days-wari-empire",
+      "https://en.wikipedia.org/wiki/Wari_culture"
+    ]
+  },
+  {
+    "id": "inca-rise",
+    "title": "Tawantinsuyu, the Land of Four Quarters",
+    "year": "1438 AD",
+    "era": "The Inca Empire",
+    "summary": "From the valley of Cusco, the Incas grew in under a century into the largest empire in pre-Columbian America. They called it Tawantinsuyu, 'the four parts together', stretching across the Andes from what is now Ecuador to central Chile.",
+    "region": "Cusco",
+    "order": 5,
+    "home": true,
+    "fact": "The Incas had no written language, no iron and no wheel. They governed millions with quipus, knotted cords whose full meaning scholars are still working to decode.",
+    "image": "/images/history/inca-rise.webp",
+    "imageAlt": "Performers in Inca royal dress stand before giant fitted stone walls",
+    "imageCaption": "Performers at a modern re-enactment of Inti Raymi, the Inca festival of the sun, before Inca walls in Cusco.",
+    "line": "In under a century, the Incas grew from the Cusco valley into the largest empire in pre-Columbian America.",
+    "body": "At the heart of the capital stood the Qorikancha, the 'golden enclosure', temple of the sun. Its walls were sheathed in plates of gold and silver, and its gardens held golden statues of corn. After the Spanish took Cusco in 1533 the treasure was melted into bullion, and the Dominicans built their church on the temple's walls; it was consecrated in 1654.",
+    "visit": "At the Church of Santo Domingo in Cusco, Spanish baroque sits directly on the Qorikancha's precisely cut Inca stone. Cusco has been a UNESCO World Heritage Site since 1983.",
+    "sources": [
+      "https://www.history.com/articles/inca",
+      "https://www.britannica.com/place/Koricancha",
+      "https://www.britannica.com/topic/Church-of-Santo-Domingo-church-Cuzco-Peru",
+      "https://www.britannica.com/place/Cuzco"
+    ]
+  },
+  {
+    "id": "machu-picchu",
+    "title": "Machu Picchu",
+    "year": "c. 1450 AD",
+    "era": "The Inca Empire",
+    "summary": "Built in the mid-1400s on a ridge above the Urubamba valley, Machu Picchu was abandoned and later forgotten by the outside world. Its terraces, temples and stonework still sit exactly where the Incas placed them, among clouds.",
+    "region": "Cusco",
+    "order": 6,
+    "home": true,
+    "fact": "When Hiram Bingham reached Machu Picchu in 1911, he was actually looking for Vilcabamba, the last Inca capital. He believed he had found it. Archaeologists now place Vilcabamba at Espíritu Pampa, deeper in the jungle.",
+    "image": "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&h=1000&q=78",
+    "sources": [
+      "https://www.nationalgeographic.com/adventure/article/machu-picchu-hiram-bingham",
+      "https://www.history.com/articles/machu-picchu",
+      "https://www.britannica.com/place/Cuzco"
+    ],
+    "imageAlt": "The terraces and stone buildings of Machu Picchu on a ridge, with Huayna Picchu behind",
+    "imageCredit": "Photo: Unsplash",
+    "imageCleared": true,
+    "line": "Built in the mid-1400s on a ridge above the Urubamba, then forgotten by the outside world for centuries.",
+    "visit": "Machu Picchu is about 80 km (50 miles) north-west of Cusco and has been a UNESCO World Heritage Site since 1983."
+  },
+  {
+    "id": "royal-road",
+    "title": "The Royal Road",
+    "year": "1400s",
+    "era": "The Inca Empire",
+    "summary": "The Qhapaq Ñan joined the empire with roughly 40,000 km of roads, from desert coast to high passes and cloud forest. It was built without iron, the wheel or pack animals pulling loads, and UNESCO listed it in 2014.",
+    "region": "All of the Andes",
+    "order": 7,
+    "home": true,
+    "fact": "Where roads crossed the Apurímac canyon, the Incas hung bridges woven from grass. One of them, Q'eswachaka, is still rewoven by hand by local communities, and you can walk across it.",
+    "sources": [
+      "https://www.smithsonianmag.com/smithsonian-institution/how-inca-empire-engineered-road-would-endure-centuries-180955709/",
+      "https://www.smithsonianmag.com/innovation/what-its-like-travel-inca-road-today-180955740/",
+      "https://www.worldhistory.org/article/757/the-inca-road-system/",
+      "https://en.wikipedia.org/wiki/Hatun_Rumiyoc"
+    ],
+    "line": "Some 40,000 km of road, from desert coast to high passes, built without iron or the wheel.",
+    "visit": "In Cusco, the lane of Hatun Rumiyoc, beside a wall of the emperor Inca Roca's palace, is part of the Qhapaq Ñan World Heritage listing."
+  },
+  {
+    "id": "moray",
+    "title": "Moray, the Mountain Laboratory",
+    "year": "1400s",
+    "era": "The Inca Empire",
+    "summary": "Near Cusco at about 3,500 m, Moray is a set of deep circular terraces. Many scholars read it as an agricultural experiment station for testing crops at different heights.",
+    "region": "Cusco",
+    "order": 8,
+    "home": false,
+    "fact": "Temperatures at Moray differ by about 15 °C between the top and bottom terraces, and soil was brought in from different regions. The Incas also freeze-dried potatoes into chuño, which kept for years in state storehouses and fed the empire through bad harvests.",
+    "sources": [
+      "https://www.nationalgeographic.com/history/article/inca-sacred-valley"
+    ],
+    "body": "Moray's rings drop into the earth like an amphitheatre, each terrace built over layers of stone and sand for drainage. National Geographic describes it as a laboratory where the Incas studied how crops grew under different conditions, though its purpose is still debated.",
+    "visit": "Moray is open to visitors in the Sacred Valley, north-west of Cusco."
+  },
+  {
+    "id": "royal-mummies",
+    "title": "Emperors Who Never Left",
+    "year": "1400s",
+    "era": "The Inca Empire",
+    "summary": "Dead Inca rulers were mummified and kept in their own palaces in Cusco, still treated as part of the court.",
+    "region": "Cusco",
+    "order": 9,
+    "home": true,
+    "fact": "According to Spanish chroniclers, the mummies were fed, dressed and attended, and descendants consulted them on decisions such as royal marriages. At great festivals they were carried through Cusco's streets on litters. After 1533 the Spanish hunted them down, and no royal Inca mummy has ever been definitively found.",
+    "sources": [
+      "https://www.worldhistory.org/article/699/inca-mummies/",
+      "https://www.smithsonianmag.com/travel/fascinating-afterlife-perus-mummies-180956319/"
+    ],
+    "nearbyCity": "cusco",
+    "line": "Dead emperors were kept in their own palaces, still fed, dressed and treated as part of the court."
+  },
+  {
+    "id": "inca-surgeons",
+    "title": "Skull Surgeons",
+    "year": "1400s",
+    "era": "The Inca Empire",
+    "summary": "Andean healers drilled and scraped openings in the skull to treat head wounds, a practice called trepanation, long before the Incas.",
+    "region": "Cusco",
+    "order": 10,
+    "home": false,
+    "fact": "Studies of skulls from the Cusco region suggest Inca-era patients survived around 75–83% of the time, and by the 1400s some groups approached 90%. Surgeons in the American Civil War lost roughly half of their patients. Researchers judged survival by bone healing around the cut.",
+    "sources": [
+      "https://www.nationalgeographic.com/history/article/what-is-trepanation-skull-surgery-peru-inca-archaeology-science",
+      "https://www.nationalgeographic.com/science/article/news-trepanation-inca-medicine-archaeology",
+      "https://www.smithsonianmag.com/smart-news/inca-head-crackers-had-better-success-rates-civil-war-surgeons-180969324/"
+    ],
+    "body": "Archaeologists have studied hundreds of trepanned skulls from Peru. Early operations were often fatal, but survival improved over the centuries: by Inca times roughly three patients in four lived, judging by healed bone, a better record than surgeons managed in the American Civil War."
+  },
+  {
+    "id": "inca-stone",
+    "title": "Stone That Moves with the Earth",
+    "year": "1400s",
+    "era": "The Inca Empire",
+    "summary": "Cusco sits in an earthquake zone. Inca builders tapered their walls inward and cut doorways and niches as trapezoids, shapes that help a structure survive shaking.",
+    "region": "Cusco",
+    "order": 11,
+    "home": false,
+    "fact": "A 2022 study of Cusco's monuments found Inca walls came through the 1950 earthquake with far fewer fractures than expected, while colonial buildings were damaged in different directions. Whether the design was deliberate or a lucky result is still discussed.",
+    "sources": [
+      "https://www.britannica.com/place/Sacsayhuaman",
+      "https://www.nationalgeographic.com/history/article/inca-sacred-valley",
+      "https://eos.org/articles/written-in-stone-",
+      "https://en.wikipedia.org/wiki/Sacsayhuam%C3%A1n"
+    ],
+    "nearbyCity": "cusco",
+    "body": "Above Cusco, the zigzag walls of Sacsayhuamán run for more than 300 m, built without mortar from stones up to 8 m tall. National Geographic notes that some weigh as much as 300 tons, yet fit together as tightly as a jigsaw puzzle.",
+    "visit": "Sacsayhuamán is on the hill above Cusco and a World Heritage Site since 1983. Inti Raymi, the festival of the sun, is staged there every 24 June."
+  },
+  {
+    "id": "civil-war",
+    "title": "A Civil War Before the Conquest",
+    "year": "1527 AD",
+    "era": "The Empire Divided",
+    "summary": "When the emperor Huayna Capac died around 1525–27, probably of a disease such as smallpox that had spread ahead of the Spaniards, two sons claimed the throne. Huáscar and Atahualpa fought a civil war that lasted until 1532.",
+    "region": "Cusco and Cajamarca",
+    "order": 12,
+    "home": false,
+    "fact": "Atahualpa won the war in April 1532. Pizarro arrived at Cajamarca that November, and found an empire exhausted by years of fighting.",
+    "sources": [
+      "https://www.britannica.com/biography/Atahuallpa",
+      "https://www.history.com/this-day-in-history/july-26/pizarro-executes-last-inca-emperor",
+      "https://www.worldhistory.org/Atahualpa/"
+    ],
+    "body": "The war between the half-brothers Huáscar and Atahualpa left the empire worn down just as the Spaniards arrived. Atahualpa had Huáscar killed, and Pizarro later used that death as one of the charges against him."
+  },
+  {
+    "id": "cajamarca",
+    "title": "Cajamarca and the Ransom Room",
+    "year": "1532 AD",
+    "era": "The Fall & the Fusion",
+    "summary": "In November 1532 Francisco Pizarro, with a force of about 168 men, captured the emperor Atahualpa at Cajamarca. Atahualpa offered a room full of gold and silver for his release.",
+    "region": "Cajamarca",
+    "order": 13,
+    "home": true,
+    "fact": "Atahualpa drew a line about eight feet up the walls of a room and offered to fill it with gold, and two more rooms with silver. Some 24 tons of gold and silver were carried in from across the empire, and he was executed anyway in 1533 (sources give 26 July or 29 August).",
+    "sources": [
+      "https://www.history.com/this-day-in-history/november-16/pizarro-traps-incan-emperor-atahualpa",
+      "https://www.history.com/this-day-in-history/july-26/pizarro-executes-last-inca-emperor",
+      "https://www.britannica.com/event/Battle-of-Cajamarca-1532",
+      "https://www.britannica.com/place/Cajamarca-Peru"
+    ],
+    "image": "/images/history/cajamarca.webp",
+    "imageAlt": "Two artworks side by side: a Spanish soldier seizes Atahualpa, and a mounted conquistador charges on a rearing white horse",
+    "imageCaption": "The capture of Atahualpa as later artists imagined it, combining a 19th-century painting with a modern illustration.",
+    "line": "In 1532 Pizarro seized the emperor Atahualpa, who offered a room full of gold for his freedom.",
+    "body": "Pizarro's men ambushed the emperor's unarmed retinue in Cajamarca's main square on 16 November 1532 (Britannica gives the 15th), killed thousands, and took Atahualpa prisoner.",
+    "visit": "The Ransom Room (Cuarto del Rescate) still stands in the town of Cajamarca, in Peru's northern highlands."
+  },
+  {
+    "id": "colonial",
+    "title": "A Viceroyalty Built on Inca Stone",
+    "year": "1535 AD",
+    "era": "The Fall & the Fusion",
+    "summary": "Lima was founded in 1535 and became the capital of Spain's South American viceroyalty. In Cusco, churches and mansions rose directly on Inca foundations, and languages, foods and traditions blended into Peru's layered identity.",
+    "region": "Lima and Cusco",
+    "order": 14,
+    "home": false,
+    "fact": "In Cusco, the Church of Santo Domingo stands on the walls of the Coricancha, the Inca Temple of the Sun. Inca masonry and Spanish baroque share one building.",
+    "nearbyCity": "cusco",
+    "body": "Pizarro founded Lima in 1535, and in 1542 it became the capital of a viceroyalty that took in most of Spanish South America. Its wealth rested on silver: Cerro Rico at Potosí, now in Bolivia, became the largest silver mine in the world.",
+    "visit": "Lima's historic centre and the city of Cusco are both UNESCO World Heritage Sites.",
+    "sources": [
+      "https://www.britannica.com/place/Viceroyalty-of-Peru",
+      "https://www.britannica.com/topic/history-of-Peru",
+      "https://www.britannica.com/topic/Church-of-Santo-Domingo-church-Cuzco-Peru"
+    ]
+  },
+  {
+    "id": "vilcabamba",
+    "title": "The Last Inca Kingdom",
+    "year": "1572 AD",
+    "era": "The Fall & the Fusion",
+    "summary": "After Cajamarca, the Incas did not simply vanish. A neo-Inca state held out in the jungle at Vilcabamba from 1539 to 1572, forty years after Pizarro's arrival.",
+    "region": "Cusco",
+    "order": 15,
+    "home": true,
+    "fact": "Its last emperor, Túpac Amaru, was captured and executed in Cusco on 24 September 1572, ending organised Inca resistance.",
+    "sources": [
+      "https://www.nationalgeographic.com/adventure/article/machu-picchu-hiram-bingham",
+      "https://www.history.com/articles/inca",
+      "https://www.britannica.com/place/Vilcabamba"
+    ],
+    "nearbyCity": "cusco",
+    "line": "A neo-Inca state held out in the jungle at Vilcabamba for forty years after the conquest.",
+    "body": "Manco Inca fled to Vilcabamba after his rising against the Spanish failed, and ran a guerrilla war from the jungle. In 1911 Hiram Bingham went looking for it and found Machu Picchu instead; the real Vilcabamba is the ruin now called Espíritu Pampa.",
+    "visit": "Espíritu Pampa lies about 130 km (80 miles) west of Cusco, deep in the forest and hard to reach. Go with a specialist operator."
+  },
+  {
+    "id": "independence",
+    "title": "Independence",
+    "year": "1821 AD",
+    "era": "The Republic",
+    "summary": "Peru proclaimed its independence from Spain in Lima on 28 July 1821, a date celebrated every year as Fiestas Patrias.",
+    "region": "Lima",
+    "order": 16,
+    "home": false,
+    "nearbyCity": "lima",
+    "body": "José de San Martín entered Lima once the viceroy withdrew, and independence was declared on 28 July 1821, but Spanish forces held the highlands for three more years. Sucre's victory at Ayacucho on 9 December 1824 finally assured it.",
+    "sources": [
+      "https://www.britannica.com/place/Peru/Achievement-of-independence",
+      "https://www.britannica.com/place/Ayacucho-Peru"
+    ]
+  },
+  {
+    "id": "modern-peru",
+    "title": "Peru Today",
+    "year": "Today",
+    "era": "Modern Peru",
+    "summary": "A multicultural nation where Quechua, Aymara and Spanish are spoken, and where Andean, Amazonian, Spanish, African, Chinese and Japanese traditions have shaped everything from music to one of the world's most admired cuisines.",
+    "region": "All of Peru",
+    "order": 17,
+    "home": true,
+    "fact": "The past is not behind glass here. It is on the plate, in the festival and in the street.",
+    "line": "A nation shaped by Andean, Amazonian, Spanish, African, Chinese and Japanese traditions.",
+    "body": "Spanish is the national language, and Quechua and Aymara are official too wherever they are widely spoken. Quechua, the language of the Inca state, is still spoken from southern Colombia to northern Chile.",
+    "sources": [
+      "https://www.britannica.com/place/Peru/Languages",
+      "https://www.britannica.com/topic/Quechua"
+    ]
+  }
+]

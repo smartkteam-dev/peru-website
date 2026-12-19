@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { render } from 'astro:content';
+import { getPosts } from '../../lib/site';
+import { t } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+---
+<Base title={d.title} description={d.description} image={d.image} noindex={d.draft}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, datePublished: d.pubDate.toISOString(), image: d.image }}>
+  <header class="page-head">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a></p>
+      <span class="label">{d.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}{d.sponsored ? ` · ${t('badge.sponsored')}` : ''}</span>
+      <h1 class="h2">{d.title}</h1>
+      <p class="lede">{d.description}</p>
+    </div>
+  </header>
+  <div class="wrap narrow">
+    {d.sponsored && <p class="disclosure">{t('badge.sponsored')}{d.sponsorName ? ` by ${d.sponsorName}` : ''}. This guide was paid for; links to the sponsor are marked accordingly. <a href="/disclosure/">Learn more</a>.</p>}
+    {d.draft && <p class="disclosure">Draft guide, not yet published.</p>}
+    {d.image && <div class="detail-hero"><img src={d.image} alt={d.title} /></div>}
+    <p class="running-head"><span>Discover Peru · Guides</span><span>{d.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}</span></p>
+    <div class="prose prose-book"><Content /></div>
+    <AdSlot />
+  </div>
+</Base>

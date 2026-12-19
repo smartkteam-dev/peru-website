@@ -1,0 +1,705 @@
+[
+  {
+    "curated": true,
+    "history": [],
+    "places": [
+      "la-mar-cebicheria",
+      "canta-rana",
+      "barra-maretazo"
+    ],
+    "destinations": [
+      "lima-historic-centre",
+      "trujillo-huanchaco"
+    ],
+    "imageCleared": true,
+    "styles": [],
+    "id": "ceviche",
+    "title": "Ceviche",
+    "tag": "From the coast",
+    "order": 1,
+    "region": "The Peruvian coast",
+    "place": "Lima and the coast",
+    "nearbyCity": "lima",
+    "summary": "Raw fish cured in lime with chilli, onion and salt: Peru’s best-loved dish, and the only Peruvian dish on UNESCO’s list of humanity’s living heritage.",
+    "heritage": {
+      "name": "Practices and meanings associated with the preparation and consumption of ceviche, an expression of Peruvian traditional cuisine",
+      "year": 2023,
+      "url": "https://ich.unesco.org/en/RL/practices-and-meanings-associated-with-the-preparation-and-consumption-of-ceviche-an-expression-of-peruvian-traditional-cuisine-01952",
+      "why": "Inscribed for the knowledge of the fishers and the cooks, many of them women, who keep the dish alive, and for its place in community life along the coast."
+    },
+    "body": "Ceviche is fresh raw fish marinated in lime juice with chilli, onion and salt, and served with the produce of the land, sweet potato and large-grained corn. The acid firms the fish and turns it opaque, and the juice it leaves behind, fiery and bright, is called leche de tigre, tiger’s milk.\n\nIts history is argued over. Many trace it to the fish dishes of the coast long before the Spanish, who later brought the limes; others believe early cooks used the juice of a local fruit, or chilli and seaweed, before limes arrived.\n\nIn 2023 UNESCO recognised the practices around ceviche as part of the cultural heritage of humanity: the knowledge of artisanal fishers and of the cooks, many of them women, who run the cevicherías, and its ties to the feast of St Peter, patron of fishermen.",
+    "pull": "Fish from the morning’s catch, lime, chilli and salt: nothing more, and nothing missing.",
+    "fact": "Leche de tigre, the marinade left in the bowl, is drunk on its own in Lima, and is said to cure everything from tiredness to a hangover.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "The Pacific coast; Lima is its capital."
+      },
+      {
+        "label": "When",
+        "value": "At lunch: Limeños rarely eat ceviche at night, when the fish is no longer that day’s."
+      },
+      {
+        "label": "Taste",
+        "value": "With a cold beer or a glass of chicha morada."
+      }
+    ],
+    "savour": [
+      "Eat ceviche at lunch, at a cevichería that buys its fish that morning.",
+      "Drink the leche de tigre from the bowl, or order a glass of it on its own.",
+      "Try it with corvina (sea bass), the classic fish of Lima’s ceviche."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/travel/article/ceviche-surprising-history-behind-perus-raw-fish-dish",
+      "https://ich.unesco.org/en/RL/practices-and-meanings-associated-with-the-preparation-and-consumption-of-ceviche-an-expression-of-peruvian-traditional-cuisine-01952",
+      "https://www.britannica.com/topic/ceviche",
+      "https://www.nationalgeographic.com/travel/article/culinary-guide-to-lima-from-ceviches-to-saltados"
+    ],
+    "image": "/images/food/ceviche.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "A plate of Peruvian ceviche: white fish and octopus cured in lime with thinly sliced red onion and chilli",
+    "imageCredit": {
+      "author": "Yogma",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Best_Ceviche_Ever_(Lima,_Peru).jpg"
+    },
+    "photo2": {
+      "src": "/images/food/ceviche-2.webp",
+      "alt": "Artisanal fishermen in a small wooden boat flying the Peruvian flag, with brightly painted fishing boats behind",
+      "caption": "Artisanal fishermen, whose catch begins every ceviche.",
+      "credit": {
+        "author": "Ministerio de la Producción",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Ceviche_peruano_es_inscrita_en_la_Lista_Representativa_de_Patrimonio_Cultural_Inmaterial_de_la_Humanidad_-_53382086930.jpg"
+      }
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [],
+    "imageCleared": true,
+    "styles": [],
+    "id": "causa-limena",
+    "title": "Causa limeña",
+    "tag": "From the coast",
+    "order": 2,
+    "region": "Lima",
+    "place": "Lima",
+    "nearbyCity": "lima",
+    "summary": "Cold mashed yellow potato seasoned with lime and chilli, layered with chicken, tuna or crab and avocado: Lima’s elegant, everyday starter.",
+    "body": "Causa begins with the yellow potato of the Andes, mashed smooth and seasoned with lime, oil and ají amarillo, the yellow chilli that gives so much Peruvian food its colour. It is served cold, in layers: potato, a filling of chicken, tuna, crab or prawns bound with mayonnaise, avocado, and potato again.\n\nWhere its name comes from is disputed. A popular story says it was sold to raise money “for the cause” during the War of the Pacific in the 1880s; another links it to the Quechua word for sustenance. Neither is proven.\n\nWhat is certain is the potato. Peru is the home of the potato, and the International Potato Center outside Lima keeps close to 5,000 varieties.",
+    "pull": "Potato from the Andes, seasoned like the coast.",
+    "fact": "Around Cusco, the communities of the Potato Park grow more than 1,300 varieties of potato in their own fields.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "Lima’s home cooking, now on every menu."
+      },
+      {
+        "label": "When",
+        "value": "As a starter, at lunch."
+      },
+      {
+        "label": "Taste",
+        "value": "Causa de cangrejo, with crab, is a classic."
+      }
+    ],
+    "savour": [
+      "Order it as a starter to share; it is rich, and a little goes a long way.",
+      "Look for causa made with fresh crab on the coast, or with chicken inland."
+    ],
+    "sources": [
+      "https://www.smithsonianmag.com/history/how-the-potato-changed-the-world-108470605/",
+      "https://www.nationalgeographic.com/travel/article/culinary-guide-to-lima-from-ceviches-to-saltados",
+      "https://www.nationalgeographic.com/travel/article/best-food-peru",
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8626715/"
+    ],
+    "image": "/images/food/causa-limena.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "A causa limeña on a white plate: layered yellow potato with a filling, topped with avocado, egg and tomato",
+    "imageCredit": {
+      "author": "F Delventhal",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Causa_a_la_Lime%C3%B1a_(48836160237).jpg"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [],
+    "imageCleared": true,
+    "styles": [],
+    "id": "lomo-saltado",
+    "title": "Lomo saltado",
+    "tag": "From the coast",
+    "order": 3,
+    "region": "Lima",
+    "place": "Lima",
+    "nearbyCity": "lima",
+    "summary": "Beef, onion and tomato flashed in a wok with soy and vinegar, served with chips and rice: the classic of chifa, Peru’s Chinese-Peruvian cooking.",
+    "body": "Chinese immigrants began arriving in Peru in the 19th century, and over almost two centuries their cooking and Peru’s ingredients became one cuisine: chifa. Lima is its birthplace, and its Barrio Chino, around Calle Capon, is still full of chifa restaurants.\n\nLomo saltado is its most famous dish. Strips of sirloin are stir-fried at high heat in a wok with red onion, tomato, ají amarillo, soy sauce and vinegar, then served with chips and white rice, so that the juices soak into both.\n\nIt is everyday food in Peru, from humble lunch counters to the best restaurants, and almost every Peruvian has an opinion on how it should be made.",
+    "pull": "A Chinese wok, Peruvian beef and chillies, and chips: chifa at its best.",
+    "fact": "The word chifa is often said to come from the Cantonese for ‘eating rice’, a reminder of where this cooking began.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "Lima’s chifa kitchens."
+      },
+      {
+        "label": "When",
+        "value": "Lunch or dinner, any day."
+      },
+      {
+        "label": "Taste",
+        "value": "With a cold Inca Kola, if you dare."
+      }
+    ],
+    "savour": [
+      "Try it in a proper chifa, then compare it with a criollo restaurant’s version.",
+      "Eat it quickly, while the chips are still crisp under the sauce."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/travel/article/culinary-guide-to-lima-from-ceviches-to-saltados",
+      "https://www.lonelyplanet.com/articles/lima-premiere-itinerary",
+      "https://www.lonelyplanet.com/articles/best-chinatowns-in-the-world"
+    ],
+    "image": "/images/food/lomo-saltado.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "Lomo saltado: stir-fried strips of beef with red onion and tomato, with rice, fried potatoes and avocado on a white plate",
+    "imageCredit": {
+      "author": "PapiPijuan",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lomo_Salteado.jpg"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [],
+    "imageCleared": true,
+    "styles": [],
+    "id": "aji-de-gallina",
+    "title": "Ají de gallina",
+    "tag": "From the coast",
+    "order": 4,
+    "region": "Lima",
+    "place": "Lima",
+    "nearbyCity": "lima",
+    "summary": "Shredded chicken in a velvety sauce of yellow chilli, bread and milk, with potatoes, rice, egg and olive: Lima’s comfort food.",
+    "body": "Ají de gallina is the dish Limeños think of as home. Shredded chicken is simmered in a creamy sauce of ají amarillo, the mild yellow chilli of Peru, thickened with bread soaked in milk, and often enriched with walnuts or pecans and a little cheese.\n\nIt is served over boiled yellow potatoes with white rice, and finished with a slice of hard-boiled egg and a black olive. The heat is gentle; what the chilli brings is colour and a fruity warmth.\n\nIt belongs to Lima’s criollo cooking, the food of the old city, where Spanish, African, Andean and Asian traditions met over four centuries.",
+    "pull": "Gentle heat, golden colour, and the taste of a Lima kitchen.",
+    "fact": "Ají amarillo, the yellow chilli in this sauce, is the backbone of Peruvian cooking: it colours and seasons dozens of the country’s best-known dishes.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "Lima’s criollo cooking."
+      },
+      {
+        "label": "When",
+        "value": "A long lunch."
+      },
+      {
+        "label": "Taste",
+        "value": "With white rice and a black olive."
+      }
+    ],
+    "savour": [
+      "Order it in a traditional criollo restaurant, where it is made as at home.",
+      "Ask for it ‘poco picante’ if you are wary of chilli; it is usually mild anyway."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/travel/article/culinary-guide-to-lima-from-ceviches-to-saltados",
+      "https://www.nationalgeographic.com/travel/article/best-food-peru",
+      "https://www.lonelyplanet.com/articles/peru-foodies-journey-countrys-culinary-hotspots"
+    ],
+    "image": "/images/food/aji-de-gallina.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "Ají de gallina: shredded chicken in a golden yellow sauce with white rice, egg and olive on a white plate",
+    "imageCredit": {
+      "author": "Bex Walton",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Aj%C3%AD_de_gallina_at_Pachapapa,_Cusco.jpg"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [
+      "panchita"
+    ],
+    "destinations": [],
+    "imageCleared": true,
+    "styles": [],
+    "id": "anticuchos",
+    "title": "Anticuchos",
+    "tag": "From the coast",
+    "order": 5,
+    "region": "Lima",
+    "place": "Lima",
+    "nearbyCity": "lima",
+    "summary": "Skewers of beef heart, marinated in chilli, vinegar and cumin and grilled over charcoal: street food with a long and painful history.",
+    "body": "Anticuchos are skewers of beef heart, marinated in ají panca, a smoky red chilli, with vinegar, garlic and cumin, then grilled over charcoal and served with potatoes and corn. The heart is lean and tender, and the smoke does the rest.\n\nTheir story is thought to begin in colonial times. The Spanish kept the choice cuts of beef for themselves and left the organs to the enslaved Africans who worked for them, who made something remarkable from them. Historians are careful to say this is the usual account rather than a proven one.\n\nToday anticuchos are sold from street carts at dusk all over Lima, and in fine restaurants too.",
+    "pull": "What was left over became one of Lima’s great tastes.",
+    "fact": "In the 1970s Japanese-Peruvian cooks in Lima reworked the anticucho, shortening its marinade, one of many ways Nikkei cooking has shaped the city’s food.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "Lima’s streets and Afro-Peruvian cooking."
+      },
+      {
+        "label": "When",
+        "value": "Evening, from a cart or an anticuchería."
+      },
+      {
+        "label": "Taste",
+        "value": "With boiled potato, corn and a spicy sauce."
+      }
+    ],
+    "savour": [
+      "Try them first at a well-known anticuchería, then from a busy street cart where the locals queue.",
+      "If beef heart gives you pause, try chicken or fish anticuchos first: the marinade is the point."
+    ],
+    "sources": [
+      "https://www.smithsonianmag.com/travel/lima-peru-food-culinary-boom-cooking-restaurants-180956467/",
+      "https://www.nationalgeographic.com/travel/article/culinary-guide-to-lima-from-ceviches-to-saltados"
+    ],
+    "image": "/images/food/anticuchos.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "Rows of anticucho skewers grilling over charcoal on a street grill at night",
+    "imageCredit": {
+      "author": "Marco Antonio Correa Flores",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Anticuchos_01.JPG"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [
+      "chiclayo-sipan",
+      "trujillo-huanchaco"
+    ],
+    "imageCleared": true,
+    "styles": [],
+    "id": "arroz-con-pato",
+    "title": "Arroz con pato",
+    "tag": "From the coast",
+    "order": 6,
+    "region": "Lambayeque",
+    "place": "Chiclayo and the north coast",
+    "summary": "Duck slow-cooked with rice turned green by coriander, beer and chilli: the great dish of Peru’s north coast.",
+    "body": "On the north coast, around Chiclayo, the dish of celebration is arroz con pato. Pieces of duck are browned and slowly cooked, then rice is simmered in the same pot with a purée of fresh coriander, chilli and often dark beer or chicha, which turns it a deep green.\n\nIt arrives with the duck on top and a sharp salsa criolla of onion and lime beside it to cut the richness.\n\nThe north has its own proud kitchen, distinct from Lima’s, and this is its most famous plate.",
+    "pull": "Rice cooked green with coriander, and duck to crown it.",
+    "fact": "In Lambayeque the dish is often called arroz con pato a la chiclayana, after the city that claims it.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "Chiclayo and the north coast."
+      },
+      {
+        "label": "When",
+        "value": "Lunch, especially on Sundays."
+      },
+      {
+        "label": "Taste",
+        "value": "With salsa criolla, onion and lime."
+      }
+    ],
+    "savour": [
+      "Eat it in Chiclayo, where it is made with real pride.",
+      "Share a plate: the portions in the north are generous."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/travel/article/best-food-peru",
+      "https://www.lonelyplanet.com/articles/peru-foodies-journey-countrys-culinary-hotspots"
+    ],
+    "image": "/images/food/arroz-con-pato.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "Arroz con pato a la chiclayana: green coriander rice with peas and a duck leg, salsa criolla and avocado on a white plate",
+    "imageCredit": {
+      "author": "Dtarazona",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Arroz_con_pato_a_la_chiclayana.JPG"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [],
+    "imageCleared": true,
+    "styles": [],
+    "id": "papa-a-la-huancaina",
+    "title": "Papa a la huancaína",
+    "tag": "From the Andes",
+    "order": 1,
+    "region": "Junín",
+    "place": "Huancayo, and every table in Peru",
+    "summary": "Boiled yellow potatoes under a smooth sauce of fresh cheese and yellow chilli: the simplest of Peru’s classics, and one of the best.",
+    "body": "Papa a la huancaína takes its name from Huancayo, in the central Andes, but it is eaten all over Peru. Slices of boiled yellow potato are covered with a cold, creamy sauce of fresh white cheese blended with ají amarillo, milk, oil and soda crackers.\n\nIt is served on lettuce with a hard-boiled egg and a black olive, as a starter or alongside other dishes.\n\nIt shows what Peruvian cooking does so well: an Andean potato, a native chilli and a European cheese, made into something entirely Peruvian.",
+    "pull": "A potato, a cheese and a chilli, made into something entirely Peruvian.",
+    "fact": "The same huancaína sauce turns up all over Peru: on pasta, as a dip for fried yuca, and beside rice dishes.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "Huancayo, in the central Andes."
+      },
+      {
+        "label": "When",
+        "value": "As a starter, at lunch."
+      },
+      {
+        "label": "Taste",
+        "value": "With a hard-boiled egg and a black olive."
+      }
+    ],
+    "savour": [
+      "Order it as a starter to share; it is filling.",
+      "Try the sauce with fried yuca too, if it is on the menu."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/travel/article/culinary-guide-to-lima-from-ceviches-to-saltados",
+      "https://www.nationalgeographic.com/travel/article/best-food-peru"
+    ],
+    "image": "/images/food/papa-a-la-huancaina.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "Papa a la huancaína: sliced yellow potatoes in a creamy cheese sauce with an olive and a cob of white corn on lettuce",
+    "imageCredit": {
+      "author": "tacowitte",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Papa_a_la_Huanca%C3%ADna.jpg"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [
+      "sol-de-mayo-arequipa"
+    ],
+    "destinations": [
+      "arequipa-historic-centre"
+    ],
+    "imageCleared": true,
+    "styles": [],
+    "id": "rocoto-relleno",
+    "title": "Rocoto relleno",
+    "tag": "From the Andes",
+    "order": 2,
+    "region": "Arequipa",
+    "place": "Arequipa",
+    "nearbyCity": "arequipa",
+    "summary": "A fiery red rocoto pepper stuffed with beef, olives and egg and baked under cheese: the pride of Arequipa’s picanterías.",
+    "body": "The rocoto is a fat red pepper of the Andes, and a hot one. In Arequipa it is tamed by long preparation: soaked and boiled to soften its fire, then stuffed with a filling of minced beef, onion, olives, raisins and egg, and baked with cheese until it bubbles.\n\nIt is the signature dish of Arequipa’s picanterías, the traditional lunch houses, mostly run by women, where it is often served with a slice of creamy potato gratin, pastel de papa.\n\nIt can still be spicy. Taste with care, and keep a glass of something cool close by.",
+    "pull": "Arequipa’s fiery pepper, tamed with patience and baked under cheese.",
+    "fact": "The rocoto looks like a sweet red pepper but has black seeds, and is many times hotter: the soaking and boiling is what makes it edible as a whole.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "Arequipa’s picanterías."
+      },
+      {
+        "label": "When",
+        "value": "At lunch, the picanterías’ hour."
+      },
+      {
+        "label": "Taste",
+        "value": "With pastel de papa, the potato gratin."
+      }
+    ],
+    "savour": [
+      "Eat it in a traditional picantería in Arequipa, at lunchtime.",
+      "Ask how hot today’s rocotos are; it varies."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/travel/article/is-arequipa-perus-next-great-food-city",
+      "https://www.lonelyplanet.com/articles/southern-peru-food-culture",
+      "https://www.nationalgeographic.com/travel/article/best-food-peru"
+    ],
+    "image": "/images/food/rocoto-relleno.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "A rocoto relleno: a red stuffed pepper baked over a bed of cheesy potato gratin, garnished with a herb sprig",
+    "imageCredit": {
+      "author": "Idan Robbins",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Rocoto_relleno.jpg"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [
+      "huascaran"
+    ],
+    "imageCleared": true,
+    "styles": [],
+    "id": "pachamanca",
+    "title": "Pachamanca",
+    "tag": "From the Andes",
+    "order": 3,
+    "region": "The Andes",
+    "place": "The Andes",
+    "summary": "Meat, potatoes, beans and corn cooked underground on hot stones, wrapped in leaves: the Andean feast cooked by the earth itself.",
+    "body": "Pachamanca means, in Quechua, the earth pot. Stones are heated in a fire until they glow, then layered in a pit with meats marinated in herbs and spices, potatoes, sweet potatoes, broad beans and corn, wrapped in leaves and covered with earth.\n\nAfter an hour or more it is opened, and everything has steamed in its own juices and the heat of the stones. Lonely Planet calls it an Inca way of cooking; it is still the food of Andean celebrations, cooked for family gatherings and feast days.\n\nIt is a meal for a long lunch in the countryside, not a quick plate.",
+    "pull": "A feast cooked by hot stones and the earth.",
+    "fact": "The marinade is green with Andean herbs such as huacatay, black mint, which gives pachamanca its unmistakable perfume.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "The central and southern Andes."
+      },
+      {
+        "label": "When",
+        "value": "Sundays and celebrations, in the countryside."
+      },
+      {
+        "label": "Taste",
+        "value": "Straight from the earth, with a spicy sauce."
+      }
+    ],
+    "savour": [
+      "Look for a country restaurant that cooks it in the ground on Sundays.",
+      "Ask to watch the opening of the pachamanca: it is half the pleasure."
+    ],
+    "sources": [
+      "https://www.lonelyplanet.com/articles/peru-foodies-journey-countrys-culinary-hotspots",
+      "https://www.nationalgeographic.com/travel/article/paid-content-fed-by-peru-ingredients-that-have-helped-shape-limas-gastronomy"
+    ],
+    "image": "/images/food/pachamanca.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "A plate of pachamanca on a woven Andean cloth: meats, potato, sweet potato, corn and a tamale",
+    "imageCredit": {
+      "author": "Stanglavine",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pachamanca_en_Huaraz_(2024).jpg"
+    },
+    "photo2": {
+      "src": "/images/food/pachamanca-2.webp",
+      "alt": "A pachamanca being opened in the ground, with leaves and cloths covering the food on hot stones",
+      "caption": "Opening a pachamanca cooked in the earth.",
+      "credit": {
+        "author": "Unukorno",
+        "license": "CC BY 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pachamanca_in_Peru.jpg"
+      }
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [],
+    "imageCleared": true,
+    "styles": [],
+    "id": "cuy",
+    "title": "Cuy",
+    "tag": "From the Andes",
+    "order": 4,
+    "region": "The Andes",
+    "place": "Cusco, Arequipa and the highlands",
+    "nearbyCity": "cusco",
+    "summary": "Roast guinea pig, a delicacy of the Andes since before the Incas: the dish that most surprises visitors, and most honours its hosts.",
+    "body": "In the Andes, guinea pigs have been raised for food since long before the Incas, and Britannica notes they have been a delicacy since at least Inca times. Many highland families still keep them in the kitchen.\n\nCuy is roasted whole, or flattened and fried crisp, as cuy chactado in Arequipa, and served with potatoes and a spicy sauce. The meat is rich and tender, a little like rabbit or the dark meat of a chicken.\n\nIt is a dish for celebrations, and being offered it is a mark of hospitality. Whether or not you order it, it is part of the Andean story.",
+    "pull": "A delicacy since before the Incas, and a mark of hospitality today.",
+    "fact": "In Cusco Cathedral, a colonial painting of the Last Supper is often said to show Christ and the apostles about to eat a guinea pig.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "The Andean highlands."
+      },
+      {
+        "label": "When",
+        "value": "Celebrations and Sunday lunches."
+      },
+      {
+        "label": "Taste",
+        "value": "Roasted or fried, with potatoes and chilli sauce."
+      }
+    ],
+    "savour": [
+      "If you want to try it, order it at a respected restaurant rather than a roadside stall.",
+      "Share one: a whole cuy is plenty for two to taste."
+    ],
+    "sources": [
+      "https://www.britannica.com/place/Peru/Plant-and-animal-life",
+      "https://nationalgeographic.com/travel/destinations/south-america/peru/epic-dining-experiences-sacred-valley-cusco",
+      "https://www.lonelyplanet.com/articles/peru-foodies-journey-countrys-culinary-hotspots"
+    ],
+    "image": "/images/food/cuy.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "A roast cuy (guinea pig) served on a plate with potatoes, tomato and a green chilli sauce, on a wooden table in Cusco",
+    "imageCredit": {
+      "author": "Carlo Brescia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cuy_al_horno_en_La_Chomba,_Cusco.jpg"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [
+      "iquitos-pacaya-samiria",
+      "tambopata"
+    ],
+    "imageCleared": true,
+    "styles": [],
+    "id": "juane",
+    "title": "Juane",
+    "tag": "From the Amazon",
+    "order": 1,
+    "region": "The Amazon",
+    "place": "Iquitos, Tarapoto and the Amazon",
+    "summary": "Rice seasoned with turmeric, chicken, egg and olive, wrapped in a bijao leaf and steamed: the Amazon’s portable feast.",
+    "body": "Juane is the dish of the Peruvian Amazon. Rice is seasoned with garlic, cumin and turmeric, mixed with chicken, a hard-boiled egg and an olive, then tied up in the broad leaf of the bijao plant and boiled until the leaf has perfumed everything inside.\n\nLonely Planet describes juanes as rice steamed with meat or fish in a jungle leaf, perfectly portable for long river trips, and that is how they were eaten: packed for a day on the river.\n\nThey are made in great numbers for the feast of San Juan in June, the biggest celebration of the Amazon.",
+    "pull": "A whole meal wrapped in a leaf, made for a day on the river.",
+    "fact": "Each juane is opened at the table, and the leaf it was cooked in becomes the plate.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "The Peruvian Amazon."
+      },
+      {
+        "label": "When",
+        "value": "Any day, and above all at the feast of San Juan in June."
+      },
+      {
+        "label": "Taste",
+        "value": "With a fresh chilli sauce."
+      }
+    ],
+    "savour": [
+      "Try juane in Iquitos or Tarapoto, where it is made daily.",
+      "Taste tacacho too, mashed green plantain with pork: the other great dish of the forest."
+    ],
+    "sources": [
+      "https://www.lonelyplanet.com/articles/peru-foodies-journey-countrys-culinary-hotspots",
+      "https://www.lonelyplanet.com/destinations/peru/iquitos"
+    ],
+    "image": "/images/food/juane.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "A juane on a black plate: a parcel of seasoned rice with a chicken leg, unwrapped from its leaf",
+    "imageCredit": {
+      "author": "Neil Vega Murrieta",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Juane,_plato_emblema_de_la_selva_del_Per%C3%BA.jpg"
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [
+      "antigua-taberna-queirolo"
+    ],
+    "destinations": [
+      "paracas-ica"
+    ],
+    "imageCleared": true,
+    "styles": [],
+    "id": "pisco-sour",
+    "title": "Pisco sour",
+    "tag": "To drink",
+    "order": 1,
+    "region": "Ica",
+    "place": "Lima and the pisco valleys",
+    "nearbyCity": "lima",
+    "summary": "Pisco shaken with lime, sugar and egg white, finished with bitters: the national drink, made from the grape brandy of Peru’s coastal valleys.",
+    "body": "Pisco is a grape brandy, distilled from wine in the coastal valleys of Peru. In 1991 Peru recognised five valleys, Lima, Ica, Arequipa, Moquegua and Tacna, as its denomination of origin.\n\nThe pisco sour shakes it with fresh lime juice, sugar syrup and egg white until a white foam rises, and finishes it with a few drops of Angostura bitters. Bars in Lima helped make it famous in the early 20th century; the Hotel Maury is one of those credited with popularising it.\n\nPeru and Chile both claim pisco and the pisco sour as their national drink, a friendly but heartfelt rivalry. In Peru, it is a matter of national pride.",
+    "pull": "Grape brandy, lime and a cloud of egg white: Peru in a glass.",
+    "fact": "Chile renamed one of its towns Pisco Elqui in 1936, a move many Peruvians still see as part of the long rivalry over the drink.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "The coastal valleys, Lima to Tacna."
+      },
+      {
+        "label": "When",
+        "value": "Before dinner."
+      },
+      {
+        "label": "Taste",
+        "value": "One is delightful; two are strong."
+      }
+    ],
+    "savour": [
+      "Have your first in a classic Lima bar, then taste pisco neat at a bodega in Ica.",
+      "Go gently: a pisco sour is stronger than it tastes, and more so at altitude."
+    ],
+    "sources": [
+      "https://www.britannica.com/topic/pisco-distilled-liquor",
+      "https://www.lonelyplanet.com/articles/149099",
+      "https://www.lonelyplanet.com/peru/lima/nightlife/hotel-maury/a/poi-dri/1409022/363412"
+    ],
+    "image": "/images/food/pisco-sour.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "A tall frothy pisco sour on a table in Cusco beside ceramic figures and a pink flower",
+    "imageCredit": {
+      "author": "Erik Cleves Kristensen",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pisco_sour_cuzco.jpg"
+    },
+    "photo2": {
+      "src": "/images/food/pisco-sour-2.webp",
+      "alt": "A waitress pouring frothy pisco sour from a jug into a tray of small glasses",
+      "caption": "Pouring pisco sours.",
+      "credit": {
+        "author": "Pierre André Leclercq",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:P%C3%A9rou_Pr%C3%A9paration_d%27un_cocktail_Pisco_Sour.jpg"
+      }
+    }
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "destinations": [],
+    "imageCleared": true,
+    "styles": [],
+    "id": "chicha-morada",
+    "title": "Chicha morada",
+    "tag": "To drink",
+    "order": 2,
+    "region": "All of Peru",
+    "place": "All of Peru",
+    "summary": "A deep purple drink made by simmering purple corn with pineapple, cinnamon and cloves: sweet, spiced, cold and alcohol-free.",
+    "body": "Chicha morada is made from maíz morado, the purple corn of the Andes. The cobs are simmered for an hour with pineapple peel, cinnamon and cloves until the water turns the colour of dark wine, then sweetened, cooled and sharpened with lime.\n\nIt is drunk cold, by everyone, at lunch, and it contains no alcohol, unlike the older fermented corn chicha of the Andes.\n\nPeru grows more than fifty kinds of corn, and this is one of the most striking.",
+    "pull": "Purple corn, pineapple and cinnamon: the colour of the Andes in a glass.",
+    "fact": "The same purple corn makes mazamorra morada, a thick spiced pudding often eaten with rice pudding, called ‘un clásico’, ‘the classic’.",
+    "glance": [
+      {
+        "label": "From",
+        "value": "All of Peru; the corn is Andean."
+      },
+      {
+        "label": "When",
+        "value": "With lunch, very cold."
+      },
+      {
+        "label": "Taste",
+        "value": "With ceviche, or any criollo dish."
+      }
+    ],
+    "savour": [
+      "Order a jug with lunch; restaurants make their own and it varies wonderfully.",
+      "Try mazamorra morada for dessert, made from the same corn."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/travel/article/lima-culinary-guide-south-america",
+      "https://www.nationalgeographic.com/travel/article/best-food-peru"
+    ],
+    "image": "/images/food/chicha-morada.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "Purple corn cobs simmering in a pot of deep purple liquid to make chicha morada",
+    "imageCredit": {
+      "author": "Dtarazona",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Chicha_morada_(olla).JPG"
+    }
+  }
+]

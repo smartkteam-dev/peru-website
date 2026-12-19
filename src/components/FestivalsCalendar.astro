@@ -1,0 +1,125 @@
+---
+// Festivals as a year: a twelve-month strip with each festival placed in its months, a "coming up"
+// note worked out in the browser from today's date, then the festivals as large editorial rows.
+import { MONTHS } from '../lib/site';
+
+interface Props {
+  items: any[];
+}
+const { items } = Astro.props;
+const sorted = [...items].sort((a, b) => a.data.month - b.data.month || a.data.order - b.data.order);
+const months = (e: any): number[] => {
+  const a = e.data.month, b = e.data.monthTo ?? e.data.month;
+  if (b >= a) return Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  return [...Array.from({ length: 12 - a + 1 }, (_, i) => a + i), ...Array.from({ length: b }, (_, i) => i + 1)];
+};
+const byMonth = MONTHS.map((m, i) => ({ name: m, n: i + 1, list: sorted.filter((e) => months(e).includes(i + 1)) }));
+const href = (id: string) => `/discover/festivals/${id}/`;
+const data = sorted.map((e) => ({ id: e.id, title: e.data.title, when: e.data.when, months: months(e) }));
+---
+<section class="fc" id="calendar" aria-labelledby="fc-h">
+  <div class="fc-inner">
+    <p class="label">The calendar</p>
+    <h2 id="fc-h" class="h2">A year of <em>festivals</em></h2>
+    <p class="fc-lede">Peru celebrates all year, from the dances of February to the Christmas markets of December. Plan a journey around one of these and you will see the country at its most itself. Many dates follow the church calendar, so confirm them for the year you travel.</p>
+    <p class="fc-next" id="fc-next" hidden></p>
+    <ol class="fc-strip">
+      {byMonth.map((m) => (
+        <li class={`fc-month${m.list.length ? ' has' : ''}`} data-month={m.n}>
+          <span class="fc-mname"><span class="fc-mlong">{m.name}</span><span class="fc-mshort" aria-hidden="true">{m.name.slice(0, 3)}</span></span>
+          <span class="fc-dots">{m.list.map((e) => <a href={href(e.id)} class={`fc-dot${e.data.heritage ? ' is-unesco' : ''}`} title={`${e.data.title}: ${e.data.when}`}><span>{e.data.title}</span></a>)}</span>
+        </li>
+      ))}
+    </ol>
+    <p class="fc-key"><span class="fc-key-dot is-unesco"></span> UNESCO Intangible Cultural Heritage <span class="fc-key-dot"></span> Festival</p>
+  </div>
+</section>
+
+<section class="fr" aria-label="The festivals, month by month">
+  {sorted.map((e, i) => (
+    <article class={`fr-row${i % 2 ? ' is-flip' : ''}`} id={e.id}>
+      <a class="fr-img" href={href(e.id)} tabindex="-1" aria-hidden="true">
+        {e.data.image && <img src={e.data.image} alt="" loading="lazy" decoding="async" style={e.data.imagePosition ? `object-position:${e.data.imagePosition}` : undefined} />}
+        {e.data.heritage && <span class="fr-seal">UNESCO<br /><b>{e.data.heritage.year}</b></span>}
+      </a>
+      <div class="fr-text up">
+        <p class="fr-when">{e.data.when}</p>
+        <h3 class="fr-title"><a href={href(e.id)}>{e.data.title}</a></h3>
+        <p class="fr-place">{e.data.place ?? e.data.region}</p>
+        <p class="fr-sum">{e.data.summary}</p>
+        <a class="fr-more" href={href(e.id)}>Read the festival <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  ))}
+</section>
+
+<script define:vars={{ data }}>
+  // "Coming up": the next festival from today, and today's month lit on the strip.
+  const now = new Date();
+  const m = now.getMonth() + 1;
+  document.querySelector(`.fc-month[data-month="${m}"]`)?.classList.add('is-now');
+  const order = (x) => { const d = x.months.map((k) => (k - m + 12) % 12); return Math.min(...d); };
+  const next = [...data].sort((a, b) => order(a) - order(b))[0];
+  const el = document.getElementById('fc-next');
+  if (next && el) {
+    const soon = order(next) === 0 ? 'This month' : 'Coming up';
+    el.innerHTML = `<span>${soon}</span> <a href="/discover/festivals/${next.id}/">${next.title}</a> <em>${next.when}</em>`;
+    el.hidden = false;
+  }
+</script>
+
+<style>
+  .fc { background: #1F2A44; color: #efe9dc; padding: 5.5rem 3rem 5rem; --gold: #b08d3c; --gold-soft: #d9c08a; scroll-margin-top: 4rem; }
+  .fc-inner { max-width: 1160px; margin: 0 auto; }
+  .fc .label { color: var(--gold-soft); }
+  .fc .h2 { color: #fff; }
+  .fc .h2 em { color: var(--sand); }
+  .fc-lede { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.75; max-width: 680px; margin-top: 1.1rem; color: #ece6d8; }
+  .fc-next { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin-top: 1.6rem; padding: .7rem 1.2rem; border-radius: 999px; background: rgba(217,192,138,.14); border: 1px solid rgba(217,192,138,.4); font-size: 1rem; }
+  .fc-next :global(span) { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-soft); }
+  .fc-next :global(a) { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.4); }
+  .fc-next :global(em) { font-style: normal; color: rgba(239,233,220,.8); font-size: .95rem; }
+  .fc-strip { list-style: none; padding: 0; margin: 2.6rem 0 1rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-top: 1px solid rgba(217,192,138,.35); }
+  .fc-month { padding: .9rem .35rem 0 0; min-height: 9rem; border-left: 1px solid rgba(217,192,138,.14); padding-left: .55rem; }
+  .fc-month:first-child { border-left: 0; padding-left: 0; }
+  .fc-mname { display: block; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(239,233,220,.55); margin-bottom: .7rem; }
+  .fc-mshort { display: none; }
+  .fc-month.has .fc-mname { color: #efe9dc; }
+  .fc-month.is-now .fc-mname { color: var(--gold-soft); }
+  .fc-month.is-now { background: linear-gradient(to bottom, rgba(217,192,138,.12), transparent); }
+  .fc-dots { display: flex; flex-direction: column; gap: .45rem; }
+  .fc-dot { display: flex; align-items: flex-start; gap: .4rem; font-size: .84rem; line-height: 1.25; color: #fff; text-decoration: none; }
+  .fc-dot::before { content: ''; flex: none; width: 9px; height: 9px; margin-top: .3em; border-radius: 50%; background: var(--sand); }
+  .fc-dot.is-unesco::before { background: var(--gold); box-shadow: 0 0 0 3px rgba(176,141,60,.25); }
+  .fc-dot:hover span, .fc-dot:focus-visible span { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+  .fc-key { font-size: .85rem; color: rgba(239,233,220,.8); display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .fc-key-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--sand); display: inline-block; margin-left: .8rem; }
+  .fc-key-dot.is-unesco { background: var(--gold); margin-left: 0; }
+
+  .fr { max-width: calc(1160px + 6rem); margin: 0 auto; padding: 5rem 3rem 3rem; display: grid; gap: 4.5rem; }
+  .fr-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5rem; align-items: center; scroll-margin-top: 6rem; }
+  .fr-row.is-flip .fr-img { order: 2; }
+  .fr-img { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; background: var(--sage-pale); box-shadow: 0 24px 50px -32px rgba(31,42,68,.55); }
+  .fr-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+  .fr-row:hover .fr-img img { transform: scale(1.04); }
+  .fr-seal { position: absolute; top: 1rem; right: 1rem; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-size: .5rem; letter-spacing: .2em; line-height: 1.3; color: #d9c08a; background: rgba(22,22,18,.5); border: 1px solid #d9c08a; backdrop-filter: blur(4px); }
+  .fr-seal b { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; letter-spacing: 0; font-weight: 400; color: #fff; }
+  .fr-when { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold, #b08d3c); }
+  .fr-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.05; margin: .35rem 0 .3rem; }
+  .fr-title a { color: var(--dark); text-decoration: none; }
+  .fr-title a:hover { color: var(--sage-dark); }
+  .fr-place { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 1rem; }
+  .fr-sum { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.7; color: #3d3a33; }
+  .fr-more { display: inline-block; margin-top: 1.1rem; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-dark); text-decoration: none; border-bottom: 1px solid rgba(31,42,68,.35); padding-bottom: .15rem; }
+
+  @media (max-width: 900px) {
+    .fc { padding: 4rem 1.5rem; }
+    .fc-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1rem; }
+    .fc-month { min-height: 0; border-left: 0; padding-left: 0; border-top: 1px solid rgba(217,192,138,.14); }
+    .fc-mlong { display: none; }
+    .fc-mshort { display: inline; }
+    .fr { padding: 3.5rem 1.5rem 2rem; gap: 3rem; }
+    .fr-row, .fr-row.is-flip { grid-template-columns: 1fr; gap: 1.4rem; }
+    .fr-row.is-flip .fr-img { order: 0; }
+  }
+</style>

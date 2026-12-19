@@ -1,0 +1,16 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; kicker?: string; lede?: string; description?: string }
+const { title, kicker = 'Discover Peru', lede, description } = Astro.props;
+---
+<Base title={title} description={description ?? lede}>
+  <header class="page-head">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/">Home</a> / {title}</p>
+      <span class="label">{kicker}</span>
+      <h1 class="h2">{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+    </div>
+  </header>
+  <div class="wrap narrow"><div class="prose"><slot /></div></div>
+</Base>

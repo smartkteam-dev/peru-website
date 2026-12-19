@@ -1,0 +1,22 @@
+{
+  "name": "discover-peru",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "dev:drafts": "SHOW_DRAFTS=1 astro dev",
+    "build": "astro build",
+    "build:drafts": "SHOW_DRAFTS=1 astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:seo": "node scripts/check-seo.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "latest",
+    "astro": "^7.4.11"
+  }
+}

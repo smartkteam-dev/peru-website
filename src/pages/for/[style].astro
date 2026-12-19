@@ -1,0 +1,61 @@
+---
+// /for/history/ : choose a city for this traveller type.
+import Base from '../../layouts/Base.astro';
+import DestinationCard from '../../components/DestinationCard.astro';
+import { STYLES, CITY_META, cityCardImage, getPlans, getListings, getDestinations, destinationSequence, type Style, type City } from '../../lib/site';
+
+export function getStaticPaths() {
+  return Object.keys(STYLES).map((style) => ({ params: { style } }));
+}
+const { style } = Astro.params as { style: Style };
+const s = STYLES[style];
+const plans = await getPlans();
+const listings = await getListings();
+const dests = destinationSequence(await getDestinations()).filter((d) => d.data.styles.includes(style));
+const cities = (Object.keys(CITY_META) as City[]).map((c) => ({
+  slug: c,
+  plan: plans.find((p) => p.data.city === c && p.data.style === style),
+  count: listings.filter((l) => l.data.city === c && l.data.styles.includes(style)).length,
+}));
+---
+<Base title={s.name} description={`${s.name} in Peru: ${s.tagline}`}>
+  <header class="page-head">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/">Home</a> / For you</p>
+      <span class="label">Traveller type</span>
+      <h1 class="h2">{s.name}</h1>
+      <p class="lede">{s.tagline} Choose a city to see a curated day and the places that fit.</p>
+      <div class="pills">
+        {(Object.keys(STYLES) as Style[]).map((k) => <a class={`pill ${k === style ? 'active' : ''}`} href={`/for/${k}/`}>{STYLES[k].short}</a>)}
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="city-row">
+      {cities.map((c) => (
+        <a class="city-card" href={`/${c.slug}/for/${style}/`}>
+          <img src={cityCardImage(c.slug)} alt={CITY_META[c.slug].name} loading="lazy" />
+          <div class="d-mask"></div>
+          <div class="d-body">
+            <p class="d-region">{c.plan ? 'Curated day available' : 'In preparation'} · {c.count} place{c.count === 1 ? '' : 's'}</p>
+            <h3 class="d-name">{CITY_META[c.slug].name}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+  {dests.length > 0 && (
+    <section class="wrap for-dests" aria-labelledby="for-dests-h">
+      <p class="label">Chapter I · Discover</p>
+      <h2 id="for-dests-h" class="h2">Beyond the cities: <em>{dests.length} destinations</em></h2>
+      <p class="for-dests-lede">Places across Peru {({ history: 'for lovers of history and architecture', romantic: 'to share with someone', adventure: 'for the adventurous', solo: 'that suit travelling solo' } as Record<Style, string>)[style]}, each with its story, its season and the way to enjoy it.</p>
+      <div class="for-dests-grid">{dests.map((d) => <DestinationCard entry={d} />)}</div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .for-dests { padding-top: 5rem; padding-bottom: 5.5rem; }
+  .for-dests-lede { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.7; color: #3d3a33; max-width: 640px; margin: 1rem 0 2.2rem; }
+  .for-dests-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1.1rem; }
+</style>

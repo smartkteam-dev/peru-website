@@ -1,0 +1,1813 @@
+[
+  {
+    "id": "machu-picchu",
+    "curated": true,
+    "title": "Machu Picchu",
+    "summary": "An Inca royal estate on a saddle of mountain between two peaks, built in the mid-1400s, abandoned within a century, and never truly lost.",
+    "region": "Cusco",
+    "place": "Machu Picchu",
+    "nearbyCity": "cusco",
+    "altitude": "2,430 m",
+    "area": "Cusco & the Sacred Valley",
+    "order": 1,
+    "unesco": {
+      "name": "Historic Sanctuary of Machu Picchu",
+      "year": 1983,
+      "type": "Mixed",
+      "ref": 274,
+      "why": "Listed for both its culture and its nature, a rare double honour: the summit of Inca building and land engineering, set in steep cloud forest that shelters rare plants and wildlife."
+    },
+    "wonder": {
+      "list": "New7Wonders of the World",
+      "year": 2007,
+      "note": "On 7 July 2007, in Lisbon, Machu Picchu was named one of the New Seven Wonders of the World. The list came from a worldwide public vote, run by the Swiss-based New7Wonders Foundation, which said more than 100 million votes were cast online and by telephone. It is a popular honour rather than an official one: UNESCO took no part in it.",
+      "others": [
+        "Chichén Itzá, Mexico",
+        "Christ the Redeemer, Brazil",
+        "The Colosseum, Italy",
+        "The Great Wall, China",
+        "Petra, Jordan",
+        "The Taj Mahal, India"
+      ]
+    },
+    "body": "Machu Picchu sits on a saddle of mountain between two peaks: Machu Picchu, the “old peak”, and Huayna Picchu, the “young peak”, whose sugarloaf rises behind almost every photograph of the place. Research into its burials suggests it was built in the middle of the fifteenth century, most likely for the emperor Pachacuti, who ruled from about 1438 to 1471.\n\nIt was never a city in the modern sense. Most archaeologists now read it as a royal estate. A household lived there all year, and when the emperor and his court arrived, for part of each year, the population could swell to about a thousand. More than 150 buildings, from baths and houses to temples, are joined by over 3,000 stone steps. There are farming terraces, a residential quarter, a royal district and a sacred sector, with the Temple of the Sun and the Intihuatana stone, aligned with the solstices.\n\nThe finest walls are dry stone, held by gravity rather than mortar, each block shaped for its own place. When an earthquake brought down much of colonial Cusco in 1650, the Inca walls there, and those at Machu Picchu, came through unharmed. As the Yale archaeologist Richard Burger puts it, when the ground shakes, “only the restorations fall.”\n\nThe estate was abandoned about a century after it was built, as the Inca empire collapsed, and there is no evidence the Spanish ever reached it. On 24 July 1911 a farmer from the valley led the American explorer Hiram Bingham up the mountain, and an 11-year-old boy guided him the last stretch to the terraces. Bingham’s book, Lost City of the Incas, sent the world to Peru. The objects he took to Yale came home to Cusco only after a dispute of nearly a hundred years.",
+    "pull": "It was never truly lost: the farmers in the valley below had always known it was there.",
+    "fact": "Bingham was looking for somewhere else: Vilcabamba, the last Inca stronghold to fall to the Spanish. He believed Machu Picchu was it. Few historians agree today.",
+    "glance": {
+      "bestTime": "May to September is the dry season. April and October are quieter, with some rain.",
+      "time": "A full day. Two visits on consecutive mornings is the unhurried way.",
+      "gettingThere": "Train from Cusco (Poroy station) or Ollantaytambo to Aguas Calientes, then the bus up the mountain.",
+      "base": "A night in Aguas Calientes, with the Sacred Valley either side."
+    },
+    "savour": [
+      "Book as soon as your dates are fixed. Tickets are sold for a set entry hour and circuit, with a daily cap, on the Ministry of Culture’s official site, and dry-season days sell out weeks ahead.",
+      "Sleep below the mountain. A night in Aguas Calientes lets you choose your entry hour, rather than have the train choose it for you.",
+      "Hire a private guide and take the steps at your own pace. There are thousands of them, uneven and without rails in places, and the stones are better with someone who can read them."
+    ],
+    "sources": [
+      "https://www.history.com/articles/machu-picchu",
+      "https://www.history.com/articles/machu-picchu-construction",
+      "https://www.nationalgeographic.com/adventure/article/machu-picchu-hiram-bingham",
+      "https://whc.unesco.org/en/list/274/",
+      "https://www.nbcnews.com/news/amp/wbna19652635",
+      "https://learningenglish.voanews.com/amp/a-23-2007-07-10-voa3-83132932/127221.html"
+    ],
+    "history": [
+      "machu-picchu",
+      "inca-stone",
+      "vilcabamba"
+    ],
+    "places": [],
+    "image": "/images/destinations/machu-picchu.webp",
+    "imagePosition": "center 40%",
+    "imageCleared": true,
+    "imageAlt": "Machu Picchu’s terraces and stone buildings on a mountain saddle in warm evening light, with the peak of Huayna Picchu rising behind under heavy cloud",
+    "imageCredit": {
+      "author": "Martin St-Amant",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/machu-picchu-2.webp",
+      "alt": "Green Inca terraces and gabled stone houses at Machu Picchu, with Huayna Picchu behind",
+      "caption": "Gabled houses and terraces in the residential quarter.",
+      "credit": {
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG"
+      }
+    },
+    "styles": [
+      "history",
+      "romantic"
+    ],
+    "highAltitude": false,
+    "effort": "moderate",
+    "lat": -13.1631,
+    "lng": -72.545
+  },
+  {
+    "id": "cusco",
+    "curated": true,
+    "title": "Cusco",
+    "summary": "The Inca capital, where Spanish churches stand on Inca walls that came through the great earthquake of 1650 unharmed.",
+    "region": "Cusco",
+    "place": "Cusco",
+    "nearbyCity": "cusco",
+    "altitude": "About 3,400 m",
+    "area": "Cusco & the Sacred Valley",
+    "order": 2,
+    "unesco": {
+      "name": "City of Cuzco",
+      "year": 1983,
+      "type": "Cultural",
+      "ref": 273,
+      "why": "Listed as the Inca capital remade by the Spanish: two ways of building, and two faiths, standing one on top of the other in the same streets."
+    },
+    "body": "For the Incas, Cusco was the centre of the world. The name is usually translated from Quechua as the navel, and the roads of the empire ran out from here to its four quarters. The emperor Pachacuti, in the fifteenth century, is credited with the city’s plan and many of its great masonry buildings, and with enlarging the fortress on the hill above.\n\nIts religious heart was the Qorikancha, the temple of the Sun. The Spanish built the church and convent of Santo Domingo on its foundations and walls, and today you walk from one into the other. A curved Inca wall, about six metres high and fitted without a gap, runs beneath the colonial church.\n\nAbove the city, Sacsayhuamán’s zigzag walls run for more than 300 metres (1,000 feet), some of their stones taller than 8 metres (27 feet) and weighing many tons. What it was for is still debated: the walls look defensive, but the wide terraced plaza in front may have been for ceremony.\n\nThe Spanish took Cusco in November 1533. In 1536 Manco Inca besieged it and his forces seized Sacsayhuamán, but by 1537 the siege had failed. The earthquake of 1650 brought down much of the Spanish city; the Inca walls beneath it stood. That is still the shape of Cusco: walk almost any street in the old centre and the lower courses are Inca, the balconies above them colonial.",
+    "pull": "Walk almost any street in the old centre and the lower courses are Inca, the balconies above them colonial.",
+    "fact": "In 2026 the archaeologists Jorge Calero Flores and Mildred Fernández Palomino described passages under Cusco, known as the chincana, which they believe joined Sacsayhuamán to the Qorikancha: nearly two kilometres of tunnels, up to about nine metres below the streets. Others want more evidence.",
+    "glance": {
+      "bestTime": "May to September, the dry season. Inti Raymi, on 24 June, fills the city.",
+      "time": "At least three nights, the first two kept gentle while you acclimatise.",
+      "gettingThere": "A short flight from Lima, the usual way in.",
+      "base": "The historic centre, or San Blas, the hillside quarter of artists’ workshops."
+    },
+    "savour": [
+      "Give the altitude its due. Plan nothing strenuous for the first day or two, drink plenty of water, and take the steep lanes slowly.",
+      "See the Qorikancha and Santo Domingo together, early, then sit a while in the cloister, where Inca and colonial stone meet.",
+      "Go up to Sacsayhuamán in the late afternoon by taxi, and walk back down as the city’s roofs turn gold."
+    ],
+    "sources": [
+      "https://www.history.com/articles/underground-tunnels-inca-cusco-chincana",
+      "https://www.history.com/articles/machu-picchu-construction",
+      "https://www.britannica.com/place/Sacsayhuaman",
+      "https://www.britannica.com/summary/Cuzco",
+      "https://www.britannica.com/place/Koricancha",
+      "https://www.nationalgeographic.com/travel/article/just-back-cusco-peru",
+      "https://whc.unesco.org/en/list/273/"
+    ],
+    "history": [
+      "inca-rise",
+      "inca-stone",
+      "colonial",
+      "royal-mummies"
+    ],
+    "places": [
+      "qorikancha",
+      "sacsayhuaman",
+      "catedral-del-cusco",
+      "museo-inka-cusco"
+    ],
+    "image": "/images/destinations/cusco.webp",
+    "imagePosition": "center 55%",
+    "imageCleared": true,
+    "imageAlt": "The colonial church of Santo Domingo in Cusco rising from the curved, perfectly fitted stone wall of the Inca Qorikancha, under a blue sky",
+    "imageCredit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Coricancha,_Cusco,_Per%C3%BA,_2015-07-31,_DD_69.JPG"
+    },
+    "photo2": {
+      "src": "/images/destinations/cusco-2.webp",
+      "alt": "Huge fitted limestone blocks in the walls of Sacsayhuamán above Cusco",
+      "caption": "The great stones of Sacsayhuamán.",
+      "credit": {
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Sacsayhuam%C3%A1n,_Cusco,_Per%C3%BA,_2015-07-31,_DD_05.JPG"
+      }
+    },
+    "styles": [
+      "history",
+      "romantic",
+      "solo",
+      "adventure"
+    ],
+    "highAltitude": true,
+    "effort": "moderate",
+    "lat": -13.5163,
+    "lng": -71.9785
+  },
+  {
+    "id": "lima-historic-centre",
+    "curated": true,
+    "title": "Historic Centre of Lima",
+    "summary": "Pizarro’s City of Kings, capital of a viceroyalty: carved wooden balconies, gilded churches, and a monastery with catacombs beneath it.",
+    "region": "Lima",
+    "place": "Lima",
+    "nearbyCity": "lima",
+    "area": "Lima & the coast",
+    "order": 1,
+    "unesco": {
+      "name": "Historic Centre of Lima",
+      "year": 1988,
+      "extended": 1991,
+      "type": "Cultural",
+      "ref": 500,
+      "why": "Listed for the architecture of the viceroyalty’s capital: its churches, convents and mansions. The boundary was redrawn in 1991 to take in the monastery of San Francisco."
+    },
+    "body": "Francisco Pizarro founded Lima on 18 January 1535 and called it the Ciudad de los Reyes, the City of the Kings. He chose the coast over Cusco because a port could keep in touch with Spain, and the city became the seat of the Viceroyalty of Peru, from which Spain governed its South American lands.\n\nThe Plaza Mayor, also called the Plaza de Armas, is where it began. Around it stand the cathedral, the Government Palace and the Archbishop’s Palace, whose carved wooden balconies are among the finest in the city. The enclosed balconies are Lima’s signature, and the city now protects and restores them.\n\nLima has been shaken many times. The earthquake of 1746, the worst in its history, killed about 5,000 people, and much of the old centre you see was rebuilt after it.\n\nA short walk from the plaza is the monastery of San Francisco. Its church, consecrated in 1673, is one of the best preserved of colonial Lima, with gilded altars and carved choir stalls, and its library holds books older than the conquest. Below it lie the catacombs, where the city buried its dead until the early 1800s: the bones of tens of thousands of people, laid out in patterns that are hard to forget.",
+    "pull": "Pizarro chose the coast over the mountains, and from here Spain governed its South American lands.",
+    "fact": "On the main square, the Casa de Aliaga has been home to the descendants of Jerónimo de Aliaga, who came with Pizarro, for seventeen generations.",
+    "glance": {
+      "bestTime": "December to April is sunny. From June to October a grey sea mist, the garúa, usually covers the city.",
+      "time": "A long morning and lunch.",
+      "gettingThere": "About 30 to 45 minutes by taxi from Miraflores or Barranco, longer in traffic.",
+      "base": "Most visitors stay in Miraflores or Barranco and come in for the day."
+    },
+    "savour": [
+      "Come in the morning, before the heat and the traffic, and leave lunch for an old dining room near the plaza.",
+      "Walk slowly and look up. The balconies are best seen from across the street, and the Archbishop’s Palace is the place to start.",
+      "Take the monastery tour of San Francisco for the library and the catacombs, and allow an hour."
+    ],
+    "sources": [
+      "https://www.britannica.com/place/Lima",
+      "https://www.britannica.com/place/Lima/History",
+      "https://www.nationalgeographic.com/travel/article/top-activities-things-to-do-49",
+      "https://www.nationalgeographic.com/travel/article/free-things-to-do-in-lima",
+      "https://www.lonelyplanet.com/peru/lima/attractions/casa-aliaga/a/poi-sig/416040/363412",
+      "https://whc.unesco.org/en/list/500/"
+    ],
+    "history": [
+      "colonial",
+      "independence"
+    ],
+    "places": [
+      "catedral-de-lima",
+      "convento-de-san-francisco"
+    ],
+    "image": "/images/destinations/lima-historic-centre.webp",
+    "imagePosition": "center 45%",
+    "imageCleared": true,
+    "imageAlt": "The carved wooden balconies of the Archbishop’s Palace in Lima, lit warmly at dusk beside a tower of the cathedral",
+    "imageCredit": {
+      "author": "Miguel Francisco Rueda Ñañez",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:PALACIO_ARZOBISPAL_DE_LIMA.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/lima-historic-centre-2.webp",
+      "alt": "The yellow twin-towered church of San Francisco in Lima with a crowd and pigeons in the square before it",
+      "caption": "The church and monastery of San Francisco.",
+      "credit": {
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Francisco,_Lima,_Per%C3%BA,_2015-07-28,_DD_71.jpg"
+      }
+    },
+    "styles": [
+      "history",
+      "solo"
+    ],
+    "highAltitude": false,
+    "effort": "gentle",
+    "lat": -12.0464,
+    "lng": -77.03
+  },
+  {
+    "id": "arequipa-historic-centre",
+    "curated": true,
+    "title": "Historic Centre of Arequipa",
+    "summary": "The White City: churches and mansions carved from pale volcanic stone beneath the snow-capped cone of El Misti, and a long tradition of lunch.",
+    "region": "Arequipa",
+    "place": "Arequipa",
+    "nearbyCity": "arequipa",
+    "altitude": "About 2,300 m",
+    "area": "The south: Arequipa & Lake Titicaca",
+    "order": 1,
+    "unesco": {
+      "name": "Historical Centre of the City of Arequipa",
+      "year": 2000,
+      "type": "Cultural",
+      "ref": 1016,
+      "why": "Listed for the way European and native craftsmen worked together in its carved volcanic stone, and for a colonial centre that has kept its character."
+    },
+    "body": "Arequipa is built from its own volcanoes. The pale stone of its churches and mansions is sillar, a volcanic rock cut from the surrounding hills, and it gave the city its name: La Ciudad Blanca, the White City. Above it rises El Misti, 5,821 metres high, with Chachani and Pichu Pichu on either side.\n\nThe Spanish city was founded in 1540 on Pizarro’s orders, and Arequipa still celebrates its anniversary every 15 August. Today it is Peru’s second city, and its centre keeps the gentle scale of the colonial town: arcaded plazas, carved façades, and churches such as La Compañía, dating to 1590, whose stone is carved with Andean and Spanish motifs side by side.\n\nIn the middle of it all, behind high walls, is the monastery of Santa Catalina, founded in 1579. It is often called a city within a city: a maze of lanes, cloisters, courtyards and nuns’ cells, painted in deep reds and blues.\n\nA few streets away, the Museo Santuarios Andinos keeps Juanita, an Inca girl of 13 to 15 found in 1995 near the summit of the Ampato volcano. She died in the mid-1400s, sacrificed in the Inca ritual called capacocha.\n\nAnd Arequipa is a city for lunch. Its picanterías, traditional restaurants mostly run by women, grew from the chicherías of the seventeenth century. There were about 3,200 in the 1800s; about 80 remain. UNESCO named Arequipa a Creative City of Gastronomy in 2019.",
+    "pull": "Arequipa is built from its own volcanoes.",
+    "fact": "Arequipa once had about 3,200 picanterías. About 80 survive, still serving rocoto relleno and chupe de camarones at the meal that matters most in Arequipa: lunch.",
+    "glance": {
+      "bestTime": "April to November, the dry season. The days are mild and sunny all year.",
+      "time": "Two or three days; four with the Colca Canyon.",
+      "gettingThere": "About 90 minutes by air from Lima, or an hour from Cusco.",
+      "base": "The historic centre, within a walk of the Plaza de Armas."
+    },
+    "savour": [
+      "Give Santa Catalina a whole morning. It is larger than it looks from the street, and the quiet is the point.",
+      "Lunch at a picantería: rocoto relleno, then queso helado, the city’s hand-churned ice cream, in the plaza afterwards.",
+      "Watch the sun go down from the arcades of the Plaza de Armas, with El Misti behind the cathedral."
+    ],
+    "sources": [
+      "https://www.britannica.com/place/Arequipa-Peru",
+      "https://www.nationalgeographic.com/travel/article/best-small-towns-natural-wonders-peru",
+      "https://www.nationalgeographic.com/travel/article/is-arequipa-perus-next-great-food-city",
+      "https://www.smithsonianmag.com/smart-news/see-the-face-of-an-inca-teenager-killed-during-a-ritual-sacrifice-some-500-years-ago-180983139/",
+      "https://www.lonelyplanet.com/peru/arequipa/attractions/monasterio-de-santa-catalina/a/poi-sig/436942/363389",
+      "https://whc.unesco.org/en/list/1016/"
+    ],
+    "history": [
+      "colonial"
+    ],
+    "places": [
+      "monasterio-de-santa-catalina",
+      "catedral-de-arequipa",
+      "museo-santuarios-andinos"
+    ],
+    "image": "/images/destinations/arequipa-historic-centre.webp",
+    "imagePosition": "center 60%",
+    "imageCleared": true,
+    "imageAlt": "Arequipa’s Plaza de Armas at night: a lit fountain and palm trees before the long white sillar arcades of the municipal building",
+    "imageCredit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Portal_de_la_Municipalidad,_Arequipa,_Per%C3%BA,_2015-08-02,_DD_76-78_HDR.JPG"
+    },
+    "photo2": {
+      "src": "/images/destinations/arequipa-historic-centre-2.webp",
+      "alt": "A narrow lane in the Santa Catalina monastery with deep red walls and a carved stone doorway",
+      "caption": "A lane inside Santa Catalina.",
+      "credit": {
+        "author": "Estuardo02",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Portada_y_calle_en_el_monasterio_de_santa_Catalina,_Arequipa.jpg"
+      }
+    },
+    "styles": [
+      "history",
+      "romantic",
+      "solo"
+    ],
+    "highAltitude": false,
+    "effort": "gentle",
+    "lat": -16.3989,
+    "lng": -71.537
+  },
+  {
+    "id": "caral",
+    "curated": true,
+    "title": "Caral",
+    "summary": "A city of pyramids and sunken plazas in the Supe Valley, raised around 2600 BC, in the age of Egypt’s pyramids: one of the oldest cities in the Americas.",
+    "region": "Lima",
+    "place": "Supe Valley",
+    "nearbyCity": "lima",
+    "area": "Lima & the coast",
+    "order": 2,
+    "unesco": {
+      "name": "Sacred City of Caral-Supe",
+      "year": 2009,
+      "type": "Cultural",
+      "ref": 1269,
+      "why": "Listed as one of the oldest centres of civilisation in the Americas: a planned city of monumental stone architecture, built some 5,000 years ago, whose ideas shaped the Andean world that followed."
+    },
+    "body": "Where the Supe River runs green through the coastal desert, about 186 km (115 miles) north of Lima, people raised a city of stone platforms, plazas and sunken circular courts around 2600 BC, in the age of Egypt’s first pyramids. Caral is the best-studied city of the Norte Chico civilisation, among the oldest in the Americas, and it was lived in until about 1600 BC.\n\nThe Peruvian archaeologist Ruth Shady began working here in 1994. She noticed that there was no pottery anywhere, a sign that the city was older than ceramics in the region. Her team then dated the reed bags, called shicras, that had been filled with stones and packed into the largest pyramid, and the dates confirmed it.\n\nThat pyramid, the Pirámide Mayor, stands about 18 metres (60 feet) high on a base nearly the size of four football fields. Beside it is a sunken amphitheatre that could have held many hundreds of people. Inside it, the excavators found 32 flutes made from the bones of pelicans and condors.\n\nCaral grew rich on exchange. Cotton grown in the valley was traded for fish from the coast, and achiote and coca came from far inland, linking the sea, the highlands and the edge of the Amazon. Excavators found no weapons and no defensive walls: as far as anyone can tell, this was a city built for ceremony and trade.",
+    "pull": "No weapons, no defensive walls: as far as anyone can tell, a city built for ceremony and trade.",
+    "fact": "In 2025 Peru unveiled Peñico, a city about 3,500 years old in the same region, which sheds new light on what became of the Caral culture after its great centre declined.",
+    "glance": {
+      "bestTime": "The coast is dry all year; December to April are the sunniest months.",
+      "time": "A long day trip from Lima.",
+      "gettingThere": "About 3½ hours by road north of Lima, best with a private driver.",
+      "base": "Lima, or a night in Barranca on the coast below the valley."
+    },
+    "savour": [
+      "Hire a driver for the day and leave Lima early. The road follows the coast north before turning inland, up the green Supe Valley.",
+      "Walk the site with a guide. The plazas and pyramids only make sense with someone to read them for you.",
+      "Few travellers come, so you may have the place almost to yourself. Bring a hat and water: there is little shade."
+    ],
+    "sources": [
+      "https://www.history.com/articles/caral-peru-norte-chico-oldest-civilization-western-hemisphere",
+      "https://www.smithsonianmag.com/history/first-city-in-the-new-world-66643778/",
+      "https://www.smithsonianmag.com/smart-news/archaeologists-unveil-a-3500-year-old-city-in-peru-that-sheds-light-on-the-caral-culture-180986944/",
+      "https://www.lonelyplanet.com/peru/barranca/attractions/caral/a/poi-sig/1347461/1317710",
+      "https://whc.unesco.org/en/list/1269/"
+    ],
+    "history": [
+      "caral"
+    ],
+    "places": [],
+    "image": "/images/destinations/caral.webp",
+    "imagePosition": "center 55%",
+    "imageCleared": true,
+    "imageAlt": "The stepped stone platforms of Caral in a wide, dry valley, with a path leading across the desert towards a pyramid and brown mountains behind",
+    "imageCredit": {
+      "author": "Johnattan Rupire",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pir%C3%A1mide_en_Caral_01.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/caral-2.webp",
+      "alt": "A restored stone pyramid at Caral with two stepped levels and a central stair",
+      "caption": "One of Caral’s stepped pyramids.",
+      "credit": {
+        "author": "Juanmeneses7",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pir%C3%A1mide_Caral_2_pisos.jpg"
+      }
+    },
+    "styles": [
+      "history"
+    ],
+    "highAltitude": false,
+    "effort": "moderate",
+    "lat": -10.8933,
+    "lng": -77.5203
+  },
+  {
+    "id": "chankillo",
+    "curated": true,
+    "title": "Chankillo",
+    "summary": "Thirteen stone towers on a desert ridge, built some 2,300 years ago to follow the sun across the year: the oldest solar observatory in the Americas.",
+    "region": "Áncash",
+    "place": "Casma Valley",
+    "area": "The north",
+    "order": 1,
+    "unesco": {
+      "name": "Chankillo Archaeoastronomical Complex",
+      "year": 2021,
+      "type": "Cultural",
+      "ref": 1624,
+      "why": "Listed as a solar calendar without parallel: towers, observation points and a fortified temple set into the desert landscape, still able to mark the days of the year."
+    },
+    "body": "In the desert of the Casma Valley, on Peru’s north coast, a line of thirteen stone towers runs north to south along a low ridge. For a long time nobody knew what they were for. In 2007 the archaeologist Iván Ghezzi and the astronomer Clive Ruggles showed that they form an artificial horizon, like a row of teeth, and that it spans almost exactly the sun’s yearly path. Seen from two observation points, one to the west and one to the east, the sun rises and sets over a different gap as the seasons turn, reaching the ends of the line at the solstices.\n\nTheir study, published in Science, dated the complex to the fourth century BC, some 2,300 years ago, almost two thousand years before the sun pillars of Inca Cusco. It is evidence, they argued, of a sophisticated cult of the sun long before the Incas.\n\nOn a hilltop nearby stands the Fortified Temple: three central buildings ringed by concentric walls, with barricades and false entrances to confuse anyone who came uninvited. Whether it was a fortress, a temple or both is still argued over.\n\nUNESCO listed Chankillo in 2021. Conservation goes on: the World Monuments Fund has helped to stabilise the towers and one of the temple’s gates, and visitor facilities are still being developed.",
+    "pull": "A calendar made of stone and horizon, still keeping time after 2,300 years.",
+    "fact": "The towers frame the sun’s whole year. Watched from the western point, the midsummer sun rises behind one end of the line and the midwinter sun behind the other, and through the months between, its rising point moves along the line from gap to gap.",
+    "glance": {
+      "bestTime": "The coast is dry all year. The June and December solstices show the towers at work.",
+      "time": "Half a day, with a guide.",
+      "gettingThere": "By road north from Lima to Casma, then a short drive into the valley.",
+      "base": "Casma, or a stop on the way north to Trujillo."
+    },
+    "savour": [
+      "Go with a local guide. The meaning of the towers is invisible until someone shows you where to stand.",
+      "Come early or late in the day, when the low sun throws the towers into relief along the ridge.",
+      "Facilities are basic and access arrangements can change, so confirm before you travel, and bring water and something for shade."
+    ],
+    "sources": [
+      "https://www.science.org/doi/10.1126/science.1136415",
+      "https://www.smithsonianmag.com/science-nature/return-of-the-sun-cult-152321532/",
+      "https://www.britannica.com/place/Chankillo",
+      "https://wmf.org/project/chankillo-archaeoastronomical-complex",
+      "https://whc.unesco.org/en/list/1624/"
+    ],
+    "history": [],
+    "places": [],
+    "image": "/images/destinations/chankillo.webp",
+    "imagePosition": "center 55%",
+    "imageCleared": true,
+    "imageAlt": "A dry-stone wall and doorway of Chankillo’s Fortified Temple glowing gold under a low sun and dramatic clouds",
+    "imageCredit": {
+      "author": "Corrispo",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Templo_Fortificado_-_Chankillo_3.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/chankillo-2.webp",
+      "alt": "Black and white photograph of the sun rising behind the row of stone towers along Chankillo’s ridge",
+      "caption": "Sunrise over the line of thirteen towers.",
+      "credit": {
+        "author": "Corrispo",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Observatorio_Solar_Chankillo_Amanecer.jpg"
+      }
+    },
+    "styles": [
+      "history"
+    ],
+    "highAltitude": false,
+    "effort": "moderate",
+    "lat": -9.56,
+    "lng": -78.2289
+  },
+  {
+    "id": "nazca-lines",
+    "curated": true,
+    "title": "The Nazca Lines",
+    "summary": "Giant figures and arrow-straight lines drawn across the desert some 2,000 years ago: best seen from the air, and still being found.",
+    "region": "Ica",
+    "place": "Nazca and Palpa",
+    "area": "The south coast: Paracas, Ica & Nazca",
+    "order": 3,
+    "unesco": {
+      "name": "Lines and Geoglyphs of Nasca and Palpa",
+      "year": 1994,
+      "type": "Cultural",
+      "ref": 700,
+      "why": "Listed as one of archaeology’s great enigmas: hundreds of figures and thousands of lines scratched into the desert over many centuries, and preserved by its stillness and dryness."
+    },
+    "body": "On the plains between the towns of Nazca and Palpa, the desert has been drawn on. Straight lines run for kilometres; there are trapezoids, spirals, and animals as large as a city block: a hummingbird 93 metres (305 feet) long, a monkey with a spiralling tail, a spider. They were made by clearing away the dark, reddish surface stones to reveal the paler ground beneath, and most are about 2,000 years old.\n\nThey were made over many centuries by the Paracas and then the Nazca peoples. The makers probably began with small drawings and scaled them up with care, which is why the figures keep their proportions across hundreds of metres of open ground.\n\nThey became famous only in the twentieth century, when aircraft began crossing the desert, and archaeologists started studying them from the air in the 1940s. The German mathematician Maria Reiche spent most of her life mapping and protecting them. Her idea that they formed an astronomical calendar has not convinced most scholars, and what the lines were for is still debated.\n\nThey are still being found. In 2024 a team from Yamagata University in Japan, working with artificial intelligence, identified 303 new figures in just six months. They are older, smaller and fainter than the famous ones, and a complete map of the Nazca geoglyphs still does not exist.",
+    "pull": "Figures so large they are best understood from the air, drawn by people who never flew.",
+    "fact": "Some of the birds drawn in the desert are not desert birds at all. Scientists who studied them found that one figure long called a hummingbird appears to be a hermit, a hummingbird of the forests of northern and eastern Peru.",
+    "glance": {
+      "bestTime": "Dry all year. Flights are usually smoothest in the morning.",
+      "time": "Half a day for a flight and the viewing tower; a night in Nazca is kinder.",
+      "gettingThere": "South from Lima by road on the Pan-American Highway, often with stops at Paracas and Ica. Flights over the lines leave from Nazca.",
+      "base": "Nazca, or Ica and Paracas for a gentler pace."
+    },
+    "savour": [
+      "Fly in the morning, in a small plane with a reputable operator. The pilots bank steeply over each figure so both sides can see, so keep breakfast light.",
+      "If you would rather not fly, the viewing tower beside the Pan-American Highway shows a few of the figures from above.",
+      "Visit the Maria Reiche museum in her former house near the lines, to see how one woman’s lifetime saved them."
+    ],
+    "sources": [
+      "https://www.history.com/articles/nazca-lines",
+      "https://www.history.com/articles/nazca-lines-peru-ai",
+      "https://www.nationalgeographic.com/history/article/nasca-glyphs",
+      "https://www.smithsonianmag.com/smart-news/scientists-identify-exotic-birds-depicted-perus-mysterious-nazca-lines-180972469/",
+      "https://www.lonelyplanet.com/points-of-interest/nazca-lines/465868",
+      "https://whc.unesco.org/en/list/700/"
+    ],
+    "history": [
+      "nazca-moche"
+    ],
+    "places": [],
+    "image": "/images/destinations/nazca-lines.webp",
+    "imagePosition": "center 50%",
+    "imageCleared": true,
+    "imageAlt": "Aerial view of the Nazca hummingbird geoglyph, its long beak and spread wings traced in pale lines across the brown desert",
+    "imageCredit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_52.JPG"
+    },
+    "photo2": {
+      "src": "/images/destinations/nazca-lines-2.webp",
+      "alt": "Aerial view of long straight Nazca lines and trapezoids crossing the desert towards green irrigated fields",
+      "caption": "Lines and trapezoids running towards the valley.",
+      "credit": {
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_41.JPG"
+      }
+    },
+    "styles": [
+      "history",
+      "adventure"
+    ],
+    "highAltitude": false,
+    "effort": "moderate",
+    "lat": -14.739,
+    "lng": -75.13
+  },
+  {
+    "id": "chan-chan",
+    "curated": true,
+    "title": "Chan Chan",
+    "summary": "The adobe capital of the Chimú kingdom, often called the largest city of the ancient Americas: mud walls carved with seabirds and fish, still fighting the rain.",
+    "region": "La Libertad",
+    "place": "Trujillo",
+    "area": "The north",
+    "order": 2,
+    "unesco": {
+      "name": "Chan Chan Archaeological Zone",
+      "year": 1986,
+      "type": "Cultural",
+      "ref": 366,
+      "inDanger": true,
+      "why": "Listed as the greatest earthen city of the pre-Columbian Americas and the capital of the Chimú, planned on a vast scale in mud brick. It went onto the List of World Heritage in Danger in the same year, because its walls erode so easily."
+    },
+    "body": "Just outside Trujillo, on Peru’s north coast, lie the ruins of Chan Chan, capital of the Chimú kingdom, which ruled this coast from about 1100 until the Incas conquered it around 1470. The ruins cover nearly 36 square kilometres (14 square miles), and Chan Chan is often called the largest city of the pre-Columbian Americas.\n\nIt was built of adobe, sun-dried mud brick, and laid out as ten great walled citadels, each a world of its own: courtyards, corridors, storerooms and audience halls. The walls were finished in smooth mud and carved in relief with patterns, animals and the creatures of the sea the Chimú lived from.\n\nOn a coast where it almost never rains, the greatest danger to a city of mud is water. Even in Chimú times most of the damage came from El Niño storms, which struck every 25 to 50 years, and they still do. Parts of the site now shelter beneath tent-like roofs.\n\nOnly one complex, the Palacio Nik An, also called the Tschudi complex, has been partly restored, and visitors see just a small part of the city. Nearby, the Huacas del Sol y de la Luna of the Moche, more than 700 years older than Chan Chan, still keep their painted friezes.",
+    "pull": "On a coast where it almost never rains, the greatest danger to a city of mud is water.",
+    "fact": "North of the city the Chimú built an earthen wall more than 11 km (seven miles) long. Archaeologists think it may have been meant to hold back the floods of mud that El Niño rains send down from the hills.",
+    "glance": {
+      "bestTime": "Dry and mild for most of the year.",
+      "time": "A morning with a guide; a full day with the Moche temples.",
+      "gettingThere": "A short drive from Trujillo, which has flights from Lima.",
+      "base": "Trujillo, or the seaside town of Huanchaco nearby."
+    },
+    "savour": [
+      "Take a guide. Signs are few and the site is vast, and it is wise to stay within the visitor areas.",
+      "Pair it with the Huaca de la Luna, whose painted Moche friezes are among the finest on the coast.",
+      "End the day by the sea at Huanchaco, a few minutes from the ruins."
+    ],
+    "sources": [
+      "https://www.britannica.com/place/Chan-Chan",
+      "https://www.smithsonianmag.com/travel/endangered-site-chan-chan-peru-51748031/",
+      "https://www.nationalgeographic.com/magazine/article/chimu-people-sacrificed-children-llamas-peru-mystery",
+      "https://lonelyplanet.com/peru/around-trujillo/attractions/chan-chan/a/poi-sig/1165434/1327130",
+      "https://lonelyplanet.com/peru/around-trujillo/attractions/huacas-del-sol-y-de-la-luna/a/poi-sig/1408413/1327130",
+      "https://whc.unesco.org/en/list/366/"
+    ],
+    "history": [],
+    "places": [],
+    "image": "/images/destinations/chan-chan.webp",
+    "imagePosition": "center 50%",
+    "imageCleared": true,
+    "imageAlt": "The adobe walls of Chan Chan, with rows of diamond-shaped lattice openings, stretching across a pale desert courtyard",
+    "imageCredit": {
+      "author": "Martin St-Amant",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Chan_Chan_Ao%C3%BBt_2007_-_Secteur_Administratif.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/chan-chan-2.webp",
+      "alt": "A frieze of stylised seabirds carved in relief on an adobe wall at Chan Chan",
+      "caption": "Seabirds carved in the mud walls.",
+      "credit": {
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Chan_Chan_-_reliefs.jpg"
+      }
+    },
+    "styles": [
+      "history"
+    ],
+    "highAltitude": false,
+    "effort": "gentle",
+    "lat": -8.106,
+    "lng": -79.0747
+  },
+  {
+    "id": "chavin",
+    "curated": true,
+    "title": "Chavín de Huántar",
+    "summary": "A stone temple in the high Andes, threaded with dark galleries, that drew pilgrims from across ancient Peru nearly three thousand years ago.",
+    "region": "Áncash",
+    "place": "Chavín de Huántar",
+    "altitude": "About 3,150 m",
+    "area": "The Cordillera Blanca",
+    "order": 2,
+    "unesco": {
+      "name": "Chavín (Archaeological Site)",
+      "year": 1985,
+      "type": "Cultural",
+      "ref": 330,
+      "why": "Listed as one of the earliest and best-known ceremonial centres of the ancient Andes: its temples, galleries and carved stone carried a shared religious art across much of Peru."
+    },
+    "body": "High in the Andes of Áncash, on the eastern side of the Cordillera Blanca, the people of Chavín built a temple of stone that became one of the great pilgrim centres of ancient Peru. Their culture flourished from about 900 to 200 BC, and its art of fanged faces, serpents, jaguars and birds of prey spread along the coast and through the highlands.\n\nThe temple is honeycombed with galleries: narrow stone passages that run at different levels inside its walls, kept breathable by ventilation shafts. The oldest part is a U-shaped building that opens to the east. Deep inside it, where two galleries cross, stands the Lanzón, a carved granite shaft taller than a man, thought to have been the temple’s chief object of worship.\n\nOn the outer walls hung tenoned heads: stone heads set into the masonry by a long peg at the back, with faces that range from human to fanged and animal. One is still in its original place on the wall; most of the others are now in the Museo Nacional de Chavín, in the town below the ruins.",
+    "pull": "Pilgrims walked into the dark of the galleries to meet a god carved in stone.",
+    "fact": "Chavín gave its name to an age. Archaeologists call the centuries when its art and ideas spread across the Andes the Early Horizon, a period defined largely by Chavín’s influence.",
+    "glance": {
+      "bestTime": "May to September, the dry season in the Andes.",
+      "time": "A full day from Huaraz.",
+      "gettingThere": "About four hours by road from Huaraz, across the Cordillera Blanca.",
+      "base": "Huaraz, the gateway to the Cordillera Blanca."
+    },
+    "savour": [
+      "Take a guide into the galleries. They are narrow, low and dim in places, and the carvings are easy to miss.",
+      "Leave time for the Museo Nacional de Chavín, where most of the carved heads now live.",
+      "The road climbs high across the mountains, so travel slowly, stop for the views, and only make the trip once you have acclimatised in Huaraz."
+    ],
+    "sources": [
+      "https://www.britannica.com/place/Chavin-de-Huantar",
+      "https://www.britannica.com/topic/El-Lanzon",
+      "https://www.britannica.com/topic/Chavin",
+      "https://www.britannica.com/topic/Early-Horizon",
+      "https://www.lonelyplanet.com/points-of-interest/chavin-de-huantar/1276494",
+      "https://www.lonelyplanet.com/peru/chavin-de-huantar/attractions/museo-nacional-de-chavin/a/poi-sig/1166895/1317738",
+      "https://whc.unesco.org/en/list/330/"
+    ],
+    "history": [
+      "chavin"
+    ],
+    "places": [],
+    "image": "/images/destinations/chavin.webp",
+    "imagePosition": "center 45%",
+    "imageCleared": true,
+    "imageAlt": "A carved stone head with bulging eyes and a wide mouth, set by its tenon into the fitted stone wall of the temple at Chavín de Huántar",
+    "imageCredit": {
+      "author": "Dtarazona",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cabeza_clava_en_su_ubicacion_original_13122009.JPG"
+    },
+    "photo2": {
+      "src": "/images/destinations/chavin-2.webp",
+      "alt": "The Lanzón, a tall carved granite shaft, lit in the dark of a narrow stone gallery",
+      "caption": "The Lanzón, in its gallery at the heart of the temple.",
+      "credit": {
+        "author": "Frenchguy",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:El_Lanz%C3%B3n.jpg"
+      }
+    },
+    "styles": [
+      "history"
+    ],
+    "highAltitude": true,
+    "effort": "moderate",
+    "lat": -9.5928,
+    "lng": -77.1772
+  },
+  {
+    "id": "huascaran",
+    "curated": true,
+    "title": "Huascarán National Park",
+    "summary": "The Cordillera Blanca: the highest mountain range in the tropics, with Peru’s tallest peak, hundreds of glaciers and lakes the colour of turquoise.",
+    "region": "Áncash",
+    "place": "Cordillera Blanca",
+    "altitude": "Huascarán, 6,768 m",
+    "area": "The Cordillera Blanca",
+    "order": 1,
+    "unesco": {
+      "name": "Huascarán National Park",
+      "year": 1985,
+      "type": "Natural",
+      "ref": 333,
+      "why": "Listed for the beauty of the highest tropical mountain range on Earth, its glaciers, gorges and lakes, and for rare life such as the spectacled bear and the giant Puya raimondii."
+    },
+    "body": "The Cordillera Blanca is the highest mountain range in the tropics. Huascarán National Park covers nearly all of it above about 4,000 metres: more than 600 glaciers and nearly 300 lakes, beneath a crest of snow peaks. The highest is Huascarán itself, 6,768 metres, the tallest mountain in Peru.\n\nIts valleys shelter the spectacled bear and the Andean condor, and one of the strangest plants of the Andes, the Puya raimondii, a giant relative of the pineapple whose flower spike rises far above a person’s head. The naturalist Antonio Raimondi described it from these mountains in 1867; today it is endangered.\n\nThe mountain is beautiful and dangerous. In 1962 an avalanche from Huascarán killed about 3,500 people. On 31 May 1970 an earthquake shook loose a vast mass of ice, snow and rock from its slopes, which buried most of the town of Yungay; across the region, the earthquake killed about 70,000 people. Old Yungay is now a memorial garden, the Campo Santo.",
+    "pull": "The highest mountains in the tropics, and the lakes they feed, the colour of turquoise.",
+    "fact": "The giant Puya raimondii was first described by the Italian-born Peruvian naturalist Antonio Raimondi, who found it in the Cordillera Blanca in 1867. Genetic studies now show its populations are small, scattered and fragile.",
+    "glance": {
+      "bestTime": "May to September, the dry season, when the peaks are clearest.",
+      "time": "Three or four days, with gentle day trips from Huaraz.",
+      "gettingThere": "Huaraz, the gateway, is a long day’s drive north of Lima.",
+      "base": "Huaraz, a good place to acclimatise before going higher."
+    },
+    "savour": [
+      "Acclimatise in Huaraz for two or three days before going higher. The famous Laguna 69 lies above 4,600 metres.",
+      "For a gentle day, drive up to the Llanganuco lakes, two turquoise lakes in a granite gorge beneath Huascarán, reached by road.",
+      "Visit the Campo Santo at Yungay quietly. It is a garden, and also a grave."
+    ],
+    "sources": [
+      "https://www.lonelyplanet.com/articles/best-national-parks-peru",
+      "https://www.lonelyplanet.com/articles/best-hikes-in-peru",
+      "https://www.britannica.com/place/Mount-Huascaran",
+      "https://www.britannica.com/event/Ancash-earthquake-of-1970",
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11820234/",
+      "https://whc.unesco.org/en/list/333/"
+    ],
+    "history": [],
+    "places": [],
+    "image": "/images/destinations/huascaran.webp",
+    "imagePosition": "center 40%",
+    "imageCleared": true,
+    "imageAlt": "The snow-covered south summit of Huascarán rising into a deep blue sky above glaciers and dark rock",
+    "imageCredit": {
+      "author": "Carlo Brescia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Huascar%C3%A1n_Sur,_desde_el_Km_42,_ruta_a_Portachuelo.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/huascaran-2.webp",
+      "alt": "A turquoise lake in the Llanganuco gorge between steep granite walls, with snow peaks and clouds beyond",
+      "caption": "Chinancocha, one of the two Llanganuco lakes.",
+      "credit": {
+        "author": "PsamatheM",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Lagunas_Llanganuco-nX-4.jpg"
+      }
+    },
+    "styles": [
+      "adventure",
+      "solo"
+    ],
+    "highAltitude": true,
+    "effort": "demanding",
+    "lat": -9.122,
+    "lng": -77.604
+  },
+  {
+    "id": "manu",
+    "curated": true,
+    "title": "Manú National Park",
+    "summary": "From Andean grassland down through cloud forest to the lowland Amazon: one of the richest places for life on Earth, where macaws gather by the hundred at the clay banks.",
+    "region": "Madre de Dios and Cusco",
+    "place": "Manú",
+    "area": "The Amazon",
+    "order": 1,
+    "unesco": {
+      "name": "Manú National Park",
+      "year": 1987,
+      "type": "Natural",
+      "ref": 402,
+      "why": "Listed for its extraordinary range of life, protected across a whole watershed from the high Andes down to the Amazon lowlands."
+    },
+    "wonder": {
+      "list": "New7Wonders of Nature",
+      "year": 2011,
+      "note": "Manú protects part of the Amazon rainforest, which was voted one of the New Seven Wonders of Nature in November 2011, in a worldwide public vote run by the Swiss-based New7Wonders Foundation. The honour belongs to the whole Amazon and is shared by the nine countries it spans, Peru among them.",
+      "others": [
+        "Ha Long Bay, Vietnam",
+        "Iguazú Falls, Argentina and Brazil",
+        "Jeju Island, South Korea",
+        "Komodo, Indonesia",
+        "Puerto Princesa Underground River, Philippines",
+        "Table Mountain, South Africa"
+      ],
+      "title": "Part of the Amazon, a wonder of nature",
+      "partOf": true
+    },
+    "body": "Manú protects an entire watershed, from high Andean grassland down through cloud forest to the lowland rainforest of the Amazon basin. National Geographic counts more than a thousand species of birds living in and around the park, about a tenth of all the bird species on Earth.\n\nOn a tiny fraction of the world’s land it holds 2.2 per cent of all known amphibians and 1.5 per cent of all reptiles, along with more than 1,200 species of butterflies, 14 of primates and about a thousand kinds of trees.\n\nAlong the rivers, macaws gather by the hundred at clay banks to eat the mineral-rich clay, which may help them cope with toxins in their diet and make up for the salt the rainforest lacks. In the park’s quiet oxbow lakes live giant otters, endangered across most of their range; in Manú their numbers have grown since commercial hunting was banned in 1973.\n\nMost of the park is closed to all but researchers and the Indigenous peoples who live there. Visitors enter only with a licensed guide and a permit, overland from Cusco across the Andes and then by boat, and only a few lodges stand inside its reserved zone.",
+    "pull": "One of the richest places for life on Earth, protected from the mountain grassland to the river.",
+    "fact": "Manú is one of the two great strongholds of the giant otter, the other being the Pantanal wetlands of Brazil.",
+    "glance": {
+      "bestTime": "June to November, the drier months.",
+      "time": "Five or six days at least; the journey is part of it.",
+      "gettingThere": "Overland from Cusco across the Andes, then by boat, only with a licensed operator.",
+      "base": "Lodges along the rivers, arranged with your operator in Cusco."
+    },
+    "savour": [
+      "Book with a licensed operator in Cusco. Entry is only with a guide and a permit, and a good guide is the difference between seeing the forest and only walking through it.",
+      "Treat the descent from the Andes as part of the trip: the road drops from grassland into cloud forest, and the birds change as you go.",
+      "Rise before dawn for the clay licks. The macaws come early, and the noise is unforgettable."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/magazine/article/manu-peru-biodiversity-national-parks",
+      "https://www.nationalgeographic.com/science/article/140124-manu-national-park-peru-amphibians-reptiles-pictures",
+      "https://www.smithsonianmag.com/travel/why-do-hundreds-macaws-gather-these-peruvian-clay-banks-180955719/",
+      "https://www.smithsonianmag.com/science-nature/otterly-fascinating-71211966/",
+      "https://www.britannica.com/place/Manu-National-Park",
+      "https://www.lonelyplanet.com/peru/attractions/parque-nacional-manu/a/poi-sig/1050116/1329558",
+      "https://news.mongabay.com/2011/11/amazon-rainforest-named-as-one-of-seven-nature-wonders/",
+      "https://whc.unesco.org/en/list/402/"
+    ],
+    "history": [],
+    "places": [],
+    "image": "/images/destinations/manu.webp",
+    "imagePosition": "center 50%",
+    "imageCleared": true,
+    "imageAlt": "A still oxbow lake in Manú mirroring the rainforest and a sky of white clouds, with fallen logs in the foreground",
+    "imageCredit": {
+      "author": "Henry Vagrant",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Manu_National_Park_Peru_(109758147).jpeg"
+    },
+    "photo2": {
+      "src": "/images/destinations/manu-2.webp",
+      "alt": "Red-and-green macaws flying from a pale clay bank in the rainforest",
+      "caption": "Red-and-green macaws leaving a clay lick.",
+      "credit": {
+        "author": "Cesarcarcamoc",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Red-and-green_macaw_(Ara_chloropterus)_flying_from_clay_lick_at_Manu_National_Park.jpg"
+      }
+    },
+    "styles": [
+      "adventure"
+    ],
+    "highAltitude": false,
+    "effort": "demanding",
+    "lat": -11.8566,
+    "lng": -71.7211
+  },
+  {
+    "id": "rio-abiseo",
+    "curated": true,
+    "title": "Río Abiseo National Park",
+    "summary": "Cloud forest and the stone settlements of the Chachapoya, closed to visitors to keep them safe: the one World Heritage Site in Peru you cannot visit.",
+    "region": "San Martín",
+    "place": "Río Abiseo",
+    "area": "The north",
+    "order": 3,
+    "unesco": {
+      "name": "Río Abiseo National Park",
+      "year": 1990,
+      "extended": 1992,
+      "type": "Mixed",
+      "ref": 548,
+      "why": "Listed in 1990 for its forests and wildlife, and in 1992 for its archaeology as well: a cloud forest that shelters both rare animals and the ruins of the Chachapoya."
+    },
+    "body": "On the eastern slopes of the Andes, in the region of San Martín, Río Abiseo National Park protects a wild sweep of cloud forest and high grassland. It was created in 1983, above all to protect its wildlife, including the rare yellow-tailed woolly monkey, and the ruins hidden in its forest.\n\nThose ruins were left by the Chachapoya, the people of the cloud forests of the northern Andes. The best known is Gran Pajatén, found in 1963 by villagers from the town of Pataz: round stone buildings on terraces and stairways, their walls decorated with slate mosaics of birds, human figures and geometric designs.\n\nYou cannot go. The park is closed to tourism to protect its fragile forest and ruins, and entry permits are given mostly to researchers. Trips advertised online should be treated with caution.\n\nThat is part of its value. Río Abiseo is a reminder that some places are protected not so that we can see them, but so that they last. A University of Colorado team began research at Gran Pajatén in 1985, and the World Monuments Fund has supported its conservation.",
+    "pull": "Some places are protected not so that we can see them, but so that they last.",
+    "fact": "Gran Pajatén was not found by explorers but by local people: villagers from Pataz came upon it in 1963, and archaeologists followed.",
+    "glance": {
+      "bestTime": "Closed to visitors; permits are given mainly to researchers.",
+      "gettingThere": "To see Chachapoya stonework, travel to Chachapoyas and Kuélap instead."
+    },
+    "savour": [
+      "See the Chachapoya world where you can: Kuélap, their great walled citadel near Chachapoyas. Check current access first, as part of its wall collapsed in 2022.",
+      "Be wary of tours that promise to take you inside the park. Access is legally restricted, for good reason."
+    ],
+    "sources": [
+      "https://andina.pe/ingles/noticia-gran-pajaten-key-facts-about-perus-almost-hidden-archaeological-gem-in-the-jungle-1093940.aspx",
+      "https://peru.info/en-us/tourism/news/3/17/rio-abiseo--natural-and-cultural-landscapes",
+      "https://whc.unesco.org/en/list/548/"
+    ],
+    "history": [],
+    "places": [],
+    "image": "/images/destinations/rio-abiseo.webp",
+    "imagePosition": "center 45%",
+    "imageCleared": true,
+    "imageAlt": "The Breo waterfall in Río Abiseo National Park, white water falling through mossy boulders in dense green cloud forest",
+    "imageCredit": {
+      "author": "Martín Chumbe",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Catarata_el_breo,MARTIN_CHUMBE.jpg"
+    },
+    "notice": "Closed to visitors",
+    "styles": [],
+    "highAltitude": false,
+    "lat": -7.75,
+    "lng": -77.25
+  },
+  {
+    "id": "qhapaq-nan",
+    "curated": true,
+    "title": "Qhapaq Ñan, the Inca road",
+    "summary": "Some 40,000 km of road that held an empire together across desert, high passes and cloud forest: still walked today, and in one place still rebuilt by hand every year.",
+    "region": "Across the Andes",
+    "place": "Six countries, from Colombia to Chile and Argentina",
+    "area": "Across the Andes",
+    "order": 1,
+    "unesco": {
+      "name": "Qhapaq Ñan, Andean Road System",
+      "year": 2014,
+      "type": "Cultural",
+      "ref": 1459,
+      "shared": "Shared by Argentina, Bolivia, Chile, Colombia, Ecuador and Peru",
+      "why": "Listed as one of the great engineering achievements of the pre-industrial world: a road network across some of the harshest terrain on Earth that bound the Inca empire together."
+    },
+    "body": "The Incas held their empire together with a road. The Qhapaq Ñan, the royal road, ran for some 40,000 km (25,000 miles) through what are now six countries, from Colombia to Chile and Argentina, across coastal desert, high Andean passes and cloud forest.\n\nIt was built for the state: for armies and officials, for runners carrying messages from post to post, and for llama caravans carrying goods. Way stations and storehouses stood along it, and bridges of woven grass crossed the gorges. All of it was built without the wheel.\n\nOne of those bridges survives, renewed every year. Over the Apurímac River, four Quechua communities, Huinchiri, Chaupibanda, Choccayhua and Ccollana Quehue, rebuild the Q’eswachaka by hand: they twist grass into cords, cords into cables, and stretch a new bridge across the gorge. The Smithsonian calls it the last surviving Inca suspension bridge of its kind, and the tradition is some 500 years old.\n\nThe most famous stretch is the Inca Trail to Machu Picchu, where permits are limited to 500 people a day, guides and porters included, and the trail closes every February. But the road is everywhere around Cusco. You will cross it more often than you know.",
+    "pull": "An empire held together by a road, built without the wheel.",
+    "fact": "The Inca Trail to Machu Picchu is only a tiny fraction of the network. The whole Qhapaq Ñan, laid end to end, would very nearly circle the Earth at the equator.",
+    "glance": {
+      "bestTime": "May to September, the dry season. The Inca Trail closes every February.",
+      "time": "From an afternoon on a stretch near Cusco to four days on the Inca Trail.",
+      "gettingThere": "Cusco is the place to begin.",
+      "base": "Cusco and the Sacred Valley."
+    },
+    "savour": [
+      "You need not walk for four days. The one-day Inca Trail ends at Machu Picchu after passing the terraces of Wiñay Wayna.",
+      "Book Inca Trail permits months ahead: there are only 500 a day, and most go to guides and porters.",
+      "If you are in Cusco in June, ask about the renewal of the Q’eswachaka bridge, when the communities gather to rebuild it."
+    ],
+    "sources": [
+      "https://www.si.edu/stories/five-inka-road-achievements-engineering",
+      "https://www.smithsonianmag.com/smithsonian-institution/how-inca-empire-engineered-road-would-endure-centuries-180955709/",
+      "https://americanindian.si.edu/nk360/inka/pdf/Inka-poster.pdf",
+      "https://www.nationalgeographic.com/travel/article/explore-inca-life-beyond-machu-picchu-on-this-trail",
+      "https://whc.unesco.org/en/list/1459/"
+    ],
+    "history": [
+      "royal-road"
+    ],
+    "places": [],
+    "image": "/images/destinations/qhapaq-nan.webp",
+    "imagePosition": "center 50%",
+    "imageCleared": true,
+    "imageAlt": "The Inca terraces and ruins of Wiñay Wayna on a steep green mountainside above a deep valley, with blue peaks beyond",
+    "imageCredit": {
+      "author": "Steve Fung",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Wi%C3%B1ay_Wayna,_Overlook_2.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/qhapaq-nan-2.webp",
+      "alt": "Men in traditional dress working on the woven grass Q’eswachaka bridge suspended over a rocky gorge",
+      "caption": "Rebuilding the Q’eswachaka bridge over the Apurímac.",
+      "credit": {
+        "author": "MI PERÚ",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Puente_Q%27eswachaka,_Quehue,_Cusco,_Per%C3%BA.jpg"
+      }
+    },
+    "styles": [
+      "history",
+      "adventure"
+    ],
+    "highAltitude": true,
+    "effort": "moderate",
+    "lat": -9.889,
+    "lng": -76.8
+  },
+  {
+    "id": "sacred-valley",
+    "curated": true,
+    "title": "The Sacred Valley",
+    "summary": "The green valley of the Urubamba below Cusco: Inca terraces at Pisac, a living Inca town at Ollantaytambo, the round terraces of Moray and thousands of salt pans at Maras.",
+    "region": "Cusco",
+    "place": "Urubamba Valley",
+    "nearbyCity": "cusco",
+    "altitude": "About 2,800 m",
+    "area": "Cusco & the Sacred Valley",
+    "order": 3,
+    "body": "Below Cusco, the Urubamba River runs through a broad green valley that was one of the breadbaskets of the Inca empire. The Incas terraced its slopes, farmed its floor, and built palaces and sacred complexes along its length. It lies only about 15 km north of Cusco as the condor flies, down a road of hairpin bends, and it is lower and gentler than the city above it.\n\nAt Pisac, the ruins sit high above the town: a ceremonial centre and farming terraces that are still worked today, and in the cliffs around them, hundreds of Inca tombs.\n\nDownriver, Ollantaytambo is both a fortress and a town. Its temple hill rises above stepped terraces, and the town below still lives in the lanes and walls the Incas laid out. After the Spanish took Cusco, the emperor Manco Inca withdrew here.\n\nOn the high plateau above the valley, Moray’s circular terraces sink into deep natural hollows; many believe the Incas used them to test crops under different conditions. Nearby, at Maras, nearly 3,000 salt pans step down a hillside, filled by a salty spring and still worked by hand.",
+    "pull": "Lower and gentler than Cusco, and the Inca world all around you.",
+    "fact": "Ollantaytambo’s temple was never finished. The Spanish conquest stopped the work, and the half-shaped stones left on the hill show, step by step, how the Incas built.",
+    "glance": {
+      "bestTime": "May to September, the dry season. The valley is green after the rains, from April.",
+      "time": "Three or four nights; it is the gentlest base in the region.",
+      "gettingThere": "About an hour by road from Cusco; the trains to Machu Picchu leave from Ollantaytambo.",
+      "base": "Urubamba or Ollantaytambo, in a garden hotel by the river."
+    },
+    "savour": [
+      "Stay in the valley first and go up to Cusco later. It is lower, and an easier place to arrive in the Andes.",
+      "See Pisac early in the morning, before the tour buses, and leave the market for later.",
+      "Pair Moray and Maras in one unhurried afternoon, when the low sun turns the salt pans gold."
+    ],
+    "sources": [
+      "https://www.nationalgeographic.com/history/article/inca-sacred-valley",
+      "https://www.lonelyplanet.com/destinations/peru/the-sacred-valley",
+      "https://lonelyplanet.com/peru/pisac-to-urubamba",
+      "https://www.nationalgeographic.com/travel/article/places-visit-peru-trip"
+    ],
+    "history": [
+      "moray",
+      "inca-stone"
+    ],
+    "places": [],
+    "image": "/images/destinations/sacred-valley.webp",
+    "imagePosition": "center 55%",
+    "imageCleared": true,
+    "imageAlt": "The salt pans of Maras: hundreds of white and ochre pools stepping down a hillside, with a worker walking along their edges",
+    "imageCredit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Salineras_de_Maras,_Maras,_Per%C3%BA,_2015-07-30,_DD_17.JPG"
+    },
+    "photo2": {
+      "src": "/images/destinations/sacred-valley-2.webp",
+      "alt": "A stone lane in Ollantaytambo lined with Inca walls, woven textiles and pottery for sale, with mountains beyond",
+      "caption": "An Inca lane in Ollantaytambo, on the way up to the temple hill.",
+      "credit": {
+        "author": "Qoqawa",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Acceso_a_la_Fortaleza.jpg"
+      }
+    },
+    "styles": [
+      "history",
+      "romantic",
+      "solo"
+    ],
+    "highAltitude": false,
+    "effort": "gentle",
+    "lat": -13.3047,
+    "lng": -72.1158
+  },
+  {
+    "id": "lake-titicaca",
+    "curated": true,
+    "title": "Lake Titicaca",
+    "summary": "The highest lake in the world navigable by large boats, shared with Bolivia: islands woven from reeds, islands where the men knit, and a sky that feels close enough to touch.",
+    "region": "Puno",
+    "place": "Lake Titicaca",
+    "altitude": "About 3,810 m",
+    "area": "The south: Arequipa & Lake Titicaca",
+    "order": 2,
+    "body": "At about 3,810 metres above the sea, Lake Titicaca is the highest lake in the world navigable by large vessels. It lies across the border between Peru and Bolivia, and the Incas held it sacred.\n\nNear Puno, the Uros people live on more than 130 floating islands built entirely from layers of totora reeds. The same reeds make their houses and their boats, and the islands have to be renewed with fresh reeds again and again as the lower layers rot away.\n\nFarther out, the island of Taquile has terraced hillsides, stone arches and a village square, and a way of life built around textiles. Its weaving and knitting traditions are recognised by UNESCO as part of the Intangible Cultural Heritage of Humanity.\n\nOn the shore, Puno is a working town, and in February it is transformed: the Fiesta de la Candelaria fills its streets with tens of thousands of dancers and musicians.",
+    "pull": "On the highest navigable lake on earth, whole islands are woven from reeds.",
+    "fact": "On Taquile, knitting is traditionally men’s work. Boys learn young, and the men knit the fine woollen caps they wear.",
+    "glance": {
+      "bestTime": "May to October: dry, sunny days and very cold nights. Candelaria is in February.",
+      "time": "Two or three nights.",
+      "gettingThere": "Fly to Juliaca, about an hour from Puno, or come by road or train from Cusco.",
+      "base": "Puno, or a quieter hotel on the lakeshore."
+    },
+    "savour": [
+      "Arrive gently. Puno is higher than Cusco, so keep the first day quiet.",
+      "Take a private boat early to the Uros, before the groups, then go on to Taquile for lunch.",
+      "Stay a night on the lake if you can. Sunset and the stars over the water are the reason to come."
+    ],
+    "sources": [
+      "https://www.britannica.com/summary/Lake-Titicaca",
+      "https://www.nationalgeographic.com/travel/article/see-island-weavers-at-work-in-perus-lake-titicaca",
+      "https://www.nationalgeographic.com/travel/article/best-small-towns-natural-wonders-peru",
+      "https://lonelyplanet.com/peru/lake-titicaca/activities"
+    ],
+    "history": [
+      "inca-rise"
+    ],
+    "places": [],
+    "image": "/images/destinations/lake-titicaca.webp",
+    "imagePosition": "center 55%",
+    "imageCleared": true,
+    "imageAlt": "A reed boat with curved prows moored at a floating reed island on Lake Titicaca, a girl in a bright skirt standing beside it under a deep blue sky",
+    "imageCredit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Islas_flotantes_de_los_Uros,_Lago_Titicaca,_Per%C3%BA,_2015-08-01,_DD_36.JPG"
+    },
+    "photo2": {
+      "src": "/images/destinations/lake-titicaca-2.webp",
+      "alt": "Men of Taquile Island in dark clothes, bright sashes and knitted caps, talking in front of a whitewashed doorway",
+      "caption": "Islanders on Taquile.",
+      "credit": {
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Isla_Taquile,_2023_(035).jpg"
+      }
+    },
+    "styles": [
+      "romantic",
+      "history"
+    ],
+    "highAltitude": true,
+    "effort": "moderate",
+    "lat": -15.84,
+    "lng": -69.85
+  },
+  {
+    "id": "colca-canyon",
+    "curated": true,
+    "title": "Colca Canyon",
+    "summary": "One of the deepest canyons on earth, its walls stepped with ancient terraces, where Andean condors ride the morning air at the Cruz del Cóndor.",
+    "region": "Arequipa",
+    "place": "Colca Valley",
+    "nearbyCity": "arequipa",
+    "area": "The south: Arequipa & Lake Titicaca",
+    "order": 3,
+    "body": "North of Arequipa, the Colca River has cut one of the deepest canyons on earth, about 3,400 metres at its deepest, roughly twice the depth of the Grand Canyon. Exactly how deep is still argued over; the scale of it is not.\n\nIts walls are stepped with ancient farming terraces, many of them still in use, and small villages with colonial churches sit along the valley rim.\n\nAt the Cruz del Cóndor viewpoint, above a drop of about 1,200 metres, a family of Andean condors nests in the cliffs. In the morning, as the air warms, they rise on the currents: birds whose wings can span about 3.2 metres (10½ feet), among the largest of any flying bird.\n\nCondors are harder to see than they once were, and rain makes sightings less likely, so the best chance is a clear morning in the dry season. In Chivay, at the head of the canyon, hot springs wait at the end of the day.",
+    "pull": "Condors rising on the morning air, out of a canyon twice as deep as the Grand Canyon.",
+    "fact": "Nobody is quite sure how deep the Colca Canyon is. Published figures run from about 3,400 metres to about 4,000, depending on where you measure.",
+    "glance": {
+      "bestTime": "May to November, the dry season. Mornings are best for condors.",
+      "time": "Two days and a night; the drive is long.",
+      "gettingThere": "By road from Arequipa, over a very high pass of the Andes.",
+      "base": "Chivay, or one of the lodges in the valley."
+    },
+    "savour": [
+      "Do not make Colca a day trip. Stay a night in the valley and you have both the hot springs and the morning condors.",
+      "Be at the Cruz del Cóndor early on a clear morning, with a warm layer and patience.",
+      "The road climbs far higher than Arequipa, so spend a few days in the city first and travel slowly."
+    ],
+    "sources": [
+      "https://www.lonelyplanet.com/peru/attractions/cruz-del-condor/a/poi-sig/1168381/363383",
+      "https://www.nationalgeographic.com/travel/article/best-small-towns-natural-wonders-peru",
+      "https://www.smithsonianmag.com/travel/hang-around-side-mountain-perus-skylodge-180956132/",
+      "https://www.nationalgeographic.com/travel/article/camping-in-puqio-peru"
+    ],
+    "history": [],
+    "places": [],
+    "image": "/images/destinations/colca-canyon.webp",
+    "imagePosition": "center 50%",
+    "imageCleared": true,
+    "imageAlt": "Morning mist in the Colca Canyon, with terraced slopes and a river winding far below between blue mountain ridges",
+    "imageCredit": {
+      "author": "Tydence Davis",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Colca_Canyon,_Peru.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/colca-canyon-2.webp",
+      "alt": "An Andean condor soaring with outstretched wings against a clear blue sky",
+      "caption": "An Andean condor over the canyon.",
+      "credit": {
+        "author": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:C%C3%B3ndor_andino_(Vultur_gryphus),_ca%C3%B1%C3%B3n_del_Colca,_Per%C3%BA,_2015-08-02,_DD_11.JPG"
+      }
+    },
+    "styles": [
+      "adventure",
+      "romantic"
+    ],
+    "highAltitude": true,
+    "effort": "moderate",
+    "lat": -15.62,
+    "lng": -71.85
+  },
+  {
+    "id": "rainbow-mountain",
+    "curated": true,
+    "title": "Rainbow Mountain",
+    "summary": "A ridge striped red, gold and turquoise at about 5,200 metres: spectacular, crowded and hard work, and only for travellers ready for real altitude.",
+    "region": "Cusco",
+    "place": "Vinicunca",
+    "nearbyCity": "cusco",
+    "altitude": "About 5,200 m",
+    "area": "Cusco & the Sacred Valley",
+    "order": 4,
+    "notice": "Very high altitude",
+    "body": "South-east of Cusco, at about 5,200 metres, a ridge of the Andes is striped in reddish-brown, gold, turquoise and lavender. The colours come from mineral sediments, among them iron, copper and sulphur. Its Quechua name is Vinicunca.\n\nFor a long time it was hidden. Local elders say the mountain lay under snow and ice, and as the ice melted the colours appeared. Photographs spread quickly, and by 2018 around a thousand people a day were making the climb.\n\nTourism has brought work: the local community charges an entry fee, and hundreds of people from the area earn a living as guides and muleteers. It has also brought erosion and a car park built over a nearby wetland, and mining companies have sought permission to work the area.\n\nIn honesty, this is the hardest outing on our list. The trail climbs almost as high as Everest Base Camp, the air is thin, and the day starts before dawn in Cusco. It is not for everyone, and there is no shame in choosing a gentler mountain.",
+    "pull": "Spectacular, crowded and very high: worth it only if you are truly ready for the altitude.",
+    "fact": "The trail tops out almost as high as Everest Base Camp. At that height there is only about half the oxygen in every breath that there is at sea level.",
+    "glance": {
+      "bestTime": "May to September. Snow can hide the colours at other times of year.",
+      "time": "A very long day from Cusco, starting before dawn.",
+      "gettingThere": "A long drive from Cusco, then a steep climb on foot; horses can be hired for much of the way.",
+      "base": "Cusco, after several days of acclimatisation."
+    },
+    "savour": [
+      "Only go after several days at altitude, and ask your doctor first if you have a heart or breathing condition.",
+      "Hire a horse from the local muleteers for the climb. It is no admission of defeat, and it supports the community.",
+      "If you want the colours without the strain, ask about Palcoyo, another striped range nearby that sees fewer visitors."
+    ],
+    "sources": [
+      "https://www.smithsonianmag.com/smart-news/perus-rainbow-mountain-could-be-danger-thanks-recent-popularity-180968962/",
+      "https://www.lonelyplanet.com/points-of-interest/rainbow-mountain/1606554",
+      "https://www.lonelyplanet.com/news/2018/05/24/perus-rainbow-mountain-environmental-concerns/",
+      "https://www.lonelyplanet.com/articles/rainbow-mountain-hiking-trail-alternative"
+    ],
+    "history": [],
+    "places": [],
+    "image": "/images/destinations/rainbow-mountain.webp",
+    "imagePosition": "center 55%",
+    "imageCleared": true,
+    "imageAlt": "The striped slopes of Vinicunca, bands of red, ochre, green and lavender running down a ridge under white clouds",
+    "imageCredit": {
+      "author": "Jhonatan David Reategui Sifuentes",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Monta%C3%B1a_Arco%C3%ADris.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/rainbow-mountain-2.webp",
+      "alt": "Walkers on the rocky summit path of Rainbow Mountain, with the striped ridge and red hills beyond",
+      "caption": "Walkers on the final stretch to the top.",
+      "credit": {
+        "author": "Steve Fung",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Vinicunca_(Rainbow_Mountain).jpg"
+      }
+    },
+    "styles": [
+      "adventure"
+    ],
+    "highAltitude": true,
+    "effort": "demanding",
+    "lat": -13.8695,
+    "lng": -71.3027
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "imageCleared": true,
+    "id": "paracas-ica",
+    "title": "Paracas & Ica",
+    "summary": "The desert coast south of Lima: sea lions and Humboldt penguins on the Ballestas Islands, an oasis ringed by dunes at Huacachina, and the vineyards where Peru makes its pisco.",
+    "region": "Ica",
+    "place": "Paracas, Huacachina and Ica",
+    "area": "The south coast: Paracas, Ica & Nazca",
+    "order": 1,
+    "styles": [
+      "adventure",
+      "romantic",
+      "solo"
+    ],
+    "effort": "gentle",
+    "highAltitude": false,
+    "body": "A few hours south of Lima, the Pan-American Highway runs through some of the driest country on earth. The Paracas National Reserve protects one of the planet’s rarest ecosystems, subtropical coastal desert, where red cliffs and empty beaches meet a cold and teeming sea.\n\nBoats leave Paracas each morning for the Ballestas Islands, sometimes called the poor man’s Galápagos: rocky islands crowded with sea lions, Peruvian boobies and Humboldt penguins, an endangered species found this far north. On the way you pass the Candelabra, a figure more than 150 metres tall cut into a hillside above the bay. Its age and purpose are unknown.\n\nInland, outside the town of Ica, the oasis of Huacachina sits in a hollow of enormous dunes: a small lagoon ringed by palms, where visitors come to sandboard and to ride dune buggies over the sand.\n\nIca is also Peru’s main wine region and the home of pisco, the grape brandy at the heart of the pisco sour. Its bodegas range from family stills to large estates, and many offer tastings among the vines.",
+    "pull": "Sea lions in the morning, dunes in the afternoon, pisco by evening.",
+    "fact": "The Candelabra can be seen from far out at sea, which has led some to suggest it guided sailors. Nobody knows who made it, or when.",
+    "glance": {
+      "bestTime": "All year. December to March is hottest and busiest, and the sea lions breed then.",
+      "time": "Two or three nights.",
+      "gettingThere": "About four to five hours by road south of Lima.",
+      "base": "Paracas by the sea, then a night in Ica or Huacachina."
+    },
+    "savour": [
+      "Take an early boat to the Ballestas, before the wind gets up, and bring a hat: the islands are white with birds.",
+      "If you like speed, take a dune buggy and try sandboarding. If not, walk up a dune for the sunset over the oasis.",
+      "Visit a traditional bodega for a tasting, and try pisco neat before you try it in a sour."
+    ],
+    "sources": [
+      "https://www.lonelyplanet.com/points-of-interest/islas-ballestas/1513120",
+      "https://www.lonelyplanet.com/points-of-interest/reserva-nacional-de-paracas/1414401",
+      "https://www.britannica.com/place/Peru/Plant-and-animal-life",
+      "https://www.smithsonianmag.com/travel/five-planets-most-mysterious-geoglyphs-180962917/",
+      "https://www.lonelyplanet.com/articles/top-things-to-do-peru",
+      "https://www.lonelyplanet.com/articles/best-day-trips-from-lima"
+    ],
+    "image": "/images/destinations/paracas-ica.webp",
+    "imagePosition": "center 60%",
+    "imageAlt": "The Huacachina oasis: a green lagoon ringed by palm trees and low buildings in a hollow of huge pale sand dunes",
+    "imageCredit": {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Oasis_de_Huacachina,_Ica,_Per%C3%BA,_2015-07-29,_DD_18.JPG"
+    },
+    "photo2": {
+      "src": "/images/destinations/paracas-ica-2.webp",
+      "alt": "A South American sea lion stretching its head up on red rocks of the Ballestas Islands",
+      "caption": "A sea lion on the Ballestas Islands.",
+      "credit": {
+        "author": "Wer-Al Zwowe",
+        "license": "CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:South_American_sea_lion_at_the_Ballestas_Islands.JPG"
+      }
+    },
+    "lat": -13.83,
+    "lng": -76.25
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "imageCleared": true,
+    "id": "kuelap-gocta",
+    "title": "Kuélap & Gocta",
+    "summary": "The cloud-forest citadel of the Chachapoya, ringed by massive stone walls, and nearby one of the tallest waterfalls on earth, unknown to the wider world until 2006.",
+    "region": "Amazonas",
+    "place": "Chachapoyas",
+    "area": "The north",
+    "order": 4,
+    "styles": [
+      "history",
+      "adventure"
+    ],
+    "effort": "moderate",
+    "highAltitude": false,
+    "body": "High in the northern Andes, above the Utcubamba valley, the Chachapoya built Kuélap: a citadel on a mountain ridge, its massive stone walls enclosing the remains of many round stone houses. It is the greatest monument of the people of the cloud forests, whose world also includes Río Abiseo, farther south.\n\nIn April 2022, after heavy rains, part of its perimeter wall collapsed and the site was closed. It reopened in August 2023 with a daily limit on visitors, and the collapsed section of the southern wall has since been restored.\n\nAcross the valley, near the village of Cocachimba, the Gocta waterfall drops about 771 metres in two great tiers. Local people had always known it. The wider world heard of it only in 2006, when an expedition led by Stefan Ziemendorff measured it and announced it as one of the tallest waterfalls on earth.\n\nThe town of Chachapoyas, with its white walls and wooden balconies, is the natural base for both. The distances here are long and the roads slow, and the reward is having the cloud forest almost to yourself.",
+    "pull": "A fortress in the clouds, and a waterfall the world only learned of in 2006.",
+    "fact": "Gocta’s name is said to come from the call of a local monkey. Depending on how waterfalls are measured, it ranks anywhere from the third to the sixteenth tallest on earth.",
+    "glance": {
+      "bestTime": "May to September, the drier months. Gocta runs fullest after the rains.",
+      "time": "Three or four days, with a day for each.",
+      "gettingThere": "A long journey: fly to Jaén or Tarapoto, then several hours by road to Chachapoyas.",
+      "base": "Chachapoyas, or a lodge in the valley facing Gocta."
+    },
+    "savour": [
+      "Check Kuélap’s current access and daily limit before you travel; it reopened in 2023 with a cap on visitors.",
+      "The walk to the foot of Gocta takes several hours there and back. Horses can be hired for part of the way.",
+      "Stay in a lodge with a view of the falls, and watch them from your terrace in the late afternoon light."
+    ],
+    "sources": [
+      "https://perureports.com/?p=10213",
+      "https://andina.pe/agencia/noticia-peru-kuelap-recovers-southern-wall-expects-to-welcome-80000-tourists-this-year-1074786.aspx",
+      "https://www.slate.com/articles/life/world_of_wonders/2011/02/a_secret_waterfall.html",
+      "https://www.traveller.com.au/gocta-waterfall-peru-trek-through-a-cloud-forest-to-a-legendary-waterfall-h1lx2a"
+    ],
+    "image": "/images/destinations/kuelap-gocta.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "The fitted stone walls of Kuélap on a green mountain ridge, with a path running along the crest and cloud over the peaks",
+    "imageCredit": {
+      "author": "BrunoLocatelli",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kuelap,_Peru.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/kuelap-gocta-2.webp",
+      "alt": "The Gocta waterfall falling in two long white tiers down a sheer cliff above cloud forest",
+      "caption": "Gocta, falling in two tiers.",
+      "credit": {
+        "author": "Draceane",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Catarata_de_Gocta,_2023_(06).jpg"
+      }
+    },
+    "lat": -6.4183,
+    "lng": -77.9235
+  },
+  {
+    "curated": true,
+    "history": [
+      "nazca-moche"
+    ],
+    "places": [],
+    "imageCleared": true,
+    "id": "chiclayo-sipan",
+    "title": "Chiclayo & the Lord of Sipán",
+    "summary": "The north coast where, in 1987, archaeologists found the untouched tomb of a Moche lord, buried with his gold and his household: now the heart of one of the finest museums in the Americas.",
+    "region": "Lambayeque",
+    "place": "Chiclayo",
+    "area": "The north",
+    "order": 5,
+    "styles": [
+      "history"
+    ],
+    "effort": "gentle",
+    "highAltitude": false,
+    "body": "In February 1987, police near Chiclayo seized gold objects that looters had taken from a mud-brick mound at Huaca Rajada, near the village of Sipán, and called in the archaeologist Walter Alva. What his team found there is one of the most important archaeological discoveries in the Americas: the untouched tomb of a ruler of the Moche, now known as the Lord of Sipán.\n\nHe was buried in a wooden coffin, surrounded by hundreds of objects of gold, ceramics and precious stones, with an entourage that included a woman, attendants and animals.\n\nHis treasures are now in the Museo Tumbas Reales de Sipán in Lambayeque, opened in 2002, whose red, pyramid-like building recalls the great mounds of the Moche. Inside, the tombs are recreated exactly as they were found. A site museum opened at Huaca Rajada itself in 2009.\n\nAround Chiclayo lie more wonders: the Brüning Museum in Lambayeque, the Sicán National Museum, and Túcume, a vast complex of 26 large adobe structures built by the Lambayeque people.",
+    "pull": "A royal tomb, found intact in 1987, with its gold still in place.",
+    "fact": "The Lord of Sipán was found because of looters. When their gold began to appear on the black market, the police raid that followed brought Walter Alva to Sipán.",
+    "glance": {
+      "bestTime": "All year; the coast is warm and dry, hottest from December to March.",
+      "time": "Two or three days.",
+      "gettingThere": "A short flight from Lima.",
+      "base": "Chiclayo."
+    },
+    "savour": [
+      "Give the Royal Tombs museum a whole morning, and arrive when it opens.",
+      "See Túcume with a guide and climb to the viewpoint for the sweep of pyramids across the dry forest.",
+      "Stay for lunch: the cooking of Lambayeque is among the best in Peru, and arroz con pato is the dish to order."
+    ],
+    "sources": [
+      "https://www.britannica.com/place/Chiclayo",
+      "https://www.lonelyplanet.com/peru/lambayeque/attractions/museo-tumbas-reales-de-sipan/a/poi-sig/1275529/1317717",
+      "https://www.lonelyplanet.com/points-of-interest/sipan/1275533",
+      "https://www.nationalgeographic.com/adventure/article/150820-syria-archaeologist-isis-protecting-artifacts",
+      "https://www.lonelyplanet.com/peru/around-chiclayo/attractions/museo-nacional-sican/a/poi-sig/1165743/1327131",
+      "https://www.britannica.com/topic/Bruning-Museum"
+    ],
+    "image": "/images/destinations/chiclayo-sipan.webp",
+    "imagePosition": "center 55%",
+    "imageAlt": "The Museo Tumbas Reales de Sipán: a striking red building shaped like a truncated pyramid, with a glass entrance, under a pale sky",
+    "imageCredit": {
+      "author": "Heiner Amado Cadillo",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tumbas_Reales_Se%C3%B1or_de_Sipan_-_panoramio.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/chiclayo-sipan-2.webp",
+      "alt": "A recreation of the Lord of Sipán in his coffin, covered with gold ornaments, a gold headdress and turquoise-coloured beads",
+      "caption": "The Lord of Sipán, as he was found, recreated.",
+      "credit": {
+        "author": "Adrian Hernandez",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Se%C3%B1or_de_Sipan_(Detalle).jpg"
+      }
+    },
+    "lat": -6.7714,
+    "lng": -79.8409
+  },
+  {
+    "curated": true,
+    "history": [
+      "nazca-moche"
+    ],
+    "places": [],
+    "imageCleared": true,
+    "id": "trujillo-huanchaco",
+    "title": "Trujillo & Huanchaco",
+    "summary": "A colonial city near Chan Chan, the vivid murals of the Moche, and a beach town where fishermen still ride the surf on boats of reeds.",
+    "region": "La Libertad",
+    "place": "Trujillo",
+    "area": "The north",
+    "order": 3,
+    "styles": [
+      "history",
+      "adventure",
+      "solo"
+    ],
+    "effort": "gentle",
+    "highAltitude": false,
+    "body": "Trujillo, on the north coast, was founded by the Spanish in the 16th century, and its centre keeps the colour of that age: a broad Plaza de Armas, a cathedral, and colonial mansions such as the Casa Urquiaga. The ruins of Chan Chan lie just outside the city.\n\nSouth of Trujillo stand the Huacas del Sol y de la Luna, built by the Moche centuries before Chan Chan. The Huaca de la Luna grew over six centuries, each generation building a new temple over the last, and its walls keep painted murals made between about AD 100 and 800. The larger Huaca del Sol is closed to visitors.\n\nA few minutes north of the city, Huanchaco is a fishing town on a long beach. Its fishermen still use caballitos de totora, small boats of bundled reeds of a kind shown on pottery made on this coast long before the Incas. When the catch is in, they ride the waves home on them.\n\nSome say this is where surfing began. Whatever the truth, surfers today paddle out beside the reed boats.",
+    "pull": "Fishermen still ride the waves home on boats of reeds, as their ancestors did.",
+    "fact": "The murals of the Huaca de la Luna survived because each new temple was built over the old one, sealing the painted walls inside.",
+    "glance": {
+      "bestTime": "Warm and dry most of the year; December to April is hottest, and best for the beach.",
+      "time": "Two or three days, with Chan Chan.",
+      "gettingThere": "A short flight from Lima, or a long day by road.",
+      "base": "Trujillo for the city, or Huanchaco for the sea."
+    },
+    "savour": [
+      "Stay in Huanchaco and go into Trujillo by day: the sea air and the sunsets are worth it.",
+      "See the Huaca de la Luna with a guide in the morning and Chan Chan after lunch, in one unhurried day.",
+      "Walk the beach early to see the reed boats go out, and take a surf lesson if the mood takes you."
+    ],
+    "sources": [
+      "https://www.lonelyplanet.com/articles/peru-e2-80-99s-northern-beaches",
+      "https://www.lonelyplanet.com/peru/around-trujillo/attractions/huacas-del-sol-y-de-la-luna/a/poi-sig/1408413/1327130",
+      "https://www.nationalgeographic.com/history/article/130731-moche-mural-huaca-de-la-luna-interactive-photo-gigapixel",
+      "https://www.nationalgeographic.com/travel/article/peru-travel-guide",
+      "https://www.lonelyplanet.com/peru/trujillo/activities/a/pa-act/363418"
+    ],
+    "image": "/images/destinations/trujillo-huanchaco.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "A fisherman in a blue shirt paddling a pointed reed boat through white surf at Huanchaco, with a passenger seated behind him",
+    "imageCredit": {
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Reed_boat_in_Huanchaco.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/trujillo-huanchaco-2.webp",
+      "alt": "A Moche mural at the Huaca de la Luna: red and white diamond patterns framing carved faces on an adobe wall under a protective roof",
+      "caption": "Painted reliefs inside the Huaca de la Luna.",
+      "credit": {
+        "author": "Pitxiquin",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Murals_dels_patis_superposats_de_la_Huaca_de_la_Luna.jpg"
+      }
+    },
+    "lat": -8.078,
+    "lng": -79.121
+  },
+  {
+    "curated": true,
+    "history": [
+      "cajamarca",
+      "civil-war"
+    ],
+    "places": [],
+    "imageCleared": true,
+    "id": "cajamarca",
+    "title": "Cajamarca",
+    "summary": "The highland town where the Inca empire fell in 1532: Atahualpa’s Ransom Room, the hot springs he favoured, and water channels carved in stone two thousand years ago.",
+    "region": "Cajamarca",
+    "place": "Cajamarca",
+    "area": "The north",
+    "order": 6,
+    "styles": [
+      "history",
+      "romantic"
+    ],
+    "effort": "gentle",
+    "highAltitude": false,
+    "body": "In November 1532 the Inca emperor Atahualpa was at Cajamarca, in the northern highlands, when Francisco Pizarro and his men arrived and seized him in the town’s square. To win his freedom he offered to fill a room with gold and silver. The ransom was gathered, and the Spanish killed him anyway.\n\nThe Cuarto del Rescate, the Ransom Room, is the only Inca building still standing in Cajamarca: a small stone room with trapezoid doorways and niches. A red line on the wall marks, by tradition, the height the treasure was to reach.\n\nOutside the town are the Baños del Inca, hot springs that Atahualpa is said to have favoured. Farther out, at Cumbemayo, a people long before the Incas cut smooth channels for water into the rock some 2,000 years ago, zigzagging at right angles for about 9 km. At the Ventanillas de Otuzco, scores of burial niches are carved into a hillside.\n\nToday Cajamarca is a quiet, gracious town of colonial churches set among green dairy country, and in February or March it throws one of the liveliest carnivals in Peru.",
+    "pull": "The room where an empire’s ransom was gathered, and the square where it ended.",
+    "fact": "Cumbemayo takes its name from the Quechua for a well-made water channel. Its canals are more than a thousand years older than the Incas, and nobody is certain what they were for.",
+    "glance": {
+      "bestTime": "May to September, the dry season. Carnival falls in February or March.",
+      "time": "Two or three days.",
+      "gettingThere": "A short flight from Lima.",
+      "base": "The historic centre, or a country hotel near the Baños del Inca."
+    },
+    "savour": [
+      "See the Ransom Room early, then walk the plaza where the empire changed hands.",
+      "Spend an afternoon at the Baños del Inca, as Atahualpa is said to have done.",
+      "Go out to Cumbemayo with a guide: the canals, and the strange stone forest around them, are worth the drive."
+    ],
+    "sources": [
+      "https://www.britannica.com/biography/Atahuallpa",
+      "https://lonelyplanet.com/peru/northern-highlands/cajamarca/attractions/el-cuarto-del-rescate/a/poi-sig/466812/363421",
+      "https://www.lonelyplanet.com/peru/northern-highlands/attractions/cumbemayo/a/poi-sig/1601443/363420",
+      "https://www.lonelyplanet.com/peru/northern-highlands/attractions/ventanillas-de-otuzco/a/poi-sig/1514325/363420",
+      "https://www.lonelyplanet.com/peru/cajamarca/activities/a/pa-act/363421"
+    ],
+    "image": "/images/destinations/cajamarca.webp",
+    "imagePosition": "center 55%",
+    "imageAlt": "A narrow channel carved into the rock at Cumbemayo, running between grassy banks and stone outcrops",
+    "imageCredit": {
+      "author": "AgainErick",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cumbe_Mayo_Archaeological_site_-_aqueduct.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/cajamarca-2.webp",
+      "alt": "Cajamarca's Plaza de Armas with a lawn, a large tree and the carved stone façade of the cathedral, two local men in hats and ponchos in the foreground",
+      "caption": "The Plaza de Armas, on the site of the square where Atahualpa was seized.",
+      "credit": {
+        "author": "Pitxiquin",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_Armas_de_Cajamarca_amb_la_catedral_al_fons.jpg"
+      }
+    },
+    "lat": -7.1638,
+    "lng": -78.5003
+  },
+  {
+    "curated": true,
+    "history": [
+      "wari",
+      "independence"
+    ],
+    "places": [],
+    "imageCleared": true,
+    "highAltitude": false,
+    "id": "ayacucho",
+    "title": "Ayacucho",
+    "summary": "A highland city of more than thirty colonial churches and Peru’s most celebrated Holy Week, near the capital of the Wari, who ruled before the Incas, and the field where South America’s independence was won.",
+    "region": "Ayacucho",
+    "place": "Ayacucho (Huamanga)",
+    "area": "The central Andes",
+    "order": 1,
+    "styles": [
+      "history",
+      "solo"
+    ],
+    "effort": "gentle",
+    "body": "Ayacucho, still often called by its old name, Huamanga, lies in a valley of the central Andes and is known as the City of Churches: it has more than thirty, the oldest of them, San Cristóbal, dating to 1540. Its cathedral was built in the 17th century.\n\nIts Semana Santa, the Holy Week before Easter, is the most celebrated in Peru: nine days in which Andean customs and Catholic ritual come together, with great processions through the old streets.\n\nAyacucho is also a city of makers. Its retablos, small painted boxes filled with scenes of saints and village life, are famous across Peru, and its craftsmen carve a soft white stone known as Huamanga stone. The nearby village of Quinua is known for its pottery.\n\nOutside the city lie the ruins of Wari, capital of an empire that rose some five centuries before the Incas. Above Quinua is the field of the Battle of Ayacucho, fought in December 1824: the victory that sealed the independence of Peru and of Spanish South America.",
+    "pull": "More than thirty churches, and the most celebrated Holy Week in Peru.",
+    "fact": "The Battle of Ayacucho, fought on 9 December 1824 on the plain above Quinua, ended Spain’s rule in South America. A great white obelisk marks the field today.",
+    "glance": {
+      "bestTime": "Holy Week, in March or April, if you book well ahead; otherwise May to September, the dry season.",
+      "time": "Two or three days; longer at Holy Week.",
+      "gettingThere": "A short flight from Lima.",
+      "base": "The historic centre."
+    },
+    "savour": [
+      "For Holy Week, book months ahead: rooms fill early.",
+      "Walk the centre slowly from church to church, and visit the craft workshops and the Museo de Arte Popular.",
+      "Combine Wari and Quinua in one morning: the ruins first, then the battlefield and the potters of Quinua."
+    ],
+    "sources": [
+      "https://www.britannica.com/place/Ayacucho-Peru",
+      "https://lonelyplanet.com/destinations/peru/central-highlands/ayacucho",
+      "https://www.lonelyplanet.com/peru/central-highlands/ayacucho/attractions/wari-ruins/a/poi-sig/1345949/363393",
+      "https://www.lonelyplanet.com/peru/central-highlands/ayacucho/attractions/centro-turistico-cultural-san-cristobal/a/poi-sig/1408387/363393",
+      "https://www.lonelyplanet.com/points-of-interest/obelisk/1520580",
+      "https://www.lonelyplanet.com/points-of-interest/museo-de-arte-popular/470380"
+    ],
+    "image": "/images/destinations/ayacucho.webp",
+    "imagePosition": "center 40%",
+    "imageAlt": "The rose-coloured stone façade and twin bell towers of Ayacucho cathedral behind a fountain on the Plaza de Armas",
+    "imageCredit": {
+      "author": "Ricardo Elías",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Catedral_(15577662775).jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/ayacucho-2.webp",
+      "alt": "Ayacucho's Plaza de Armas at night, lit by street lamps and crowded with people, with the lights of the city on the hills beyond",
+      "caption": "The Plaza de Armas on a festival night.",
+      "credit": {
+        "author": "Abendezuch",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Plaza_de_Armas_de_Huamanga.jpg"
+      }
+    },
+    "lat": -13.1588,
+    "lng": -74.2239
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "imageCleared": true,
+    "highAltitude": false,
+    "id": "tambopata",
+    "title": "Tambopata",
+    "summary": "The easiest way into the Peruvian Amazon: a short flight to Puerto Maldonado, then by boat to a rainforest lodge near the greatest concentration of macaw clay licks on earth.",
+    "region": "Madre de Dios",
+    "place": "Puerto Maldonado and the Tambopata National Reserve",
+    "area": "The Amazon",
+    "order": 2,
+    "styles": [
+      "adventure",
+      "romantic"
+    ],
+    "effort": "moderate",
+    "wonder": {
+      "list": "New7Wonders of Nature",
+      "year": 2011,
+      "title": "Part of the Amazon, a wonder of nature",
+      "partOf": true,
+      "note": "Tambopata lies in the Amazon rainforest, which was voted one of the New Seven Wonders of Nature in November 2011, in a worldwide public vote run by the Swiss-based New7Wonders Foundation. The honour belongs to the whole Amazon and is shared by the nine countries it spans, Peru among them.",
+      "others": [
+        "Ha Long Bay, Vietnam",
+        "Iguazú Falls, Argentina and Brazil",
+        "Jeju Island, South Korea",
+        "Komodo, Indonesia",
+        "Puerto Princesa Underground River, Philippines",
+        "Table Mountain, South Africa"
+      ]
+    },
+    "body": "From Cusco, a short flight carries you down out of the Andes to Puerto Maldonado, on the Madre de Dios River. From there, boats take visitors up the rivers to lodges in and around the Tambopata National Reserve.\n\nTambopata has what researchers call the highest concentration of avian clay licks in the world: riverbanks where parrots and macaws gather to eat the clay. One of the most famous lies a few hundred metres from the Tambopata Research Center, some seven hours by river from Puerto Maldonado. Activity at the licks varies from year to year.\n\nCloser to town, Lake Sandoval, reached by the Madre de Dios River, is an oxbow lake where a quiet paddle may bring a sighting of the rare giant river otter.\n\nThe lodges range from simple to very comfortable, and the best are deep in the forest, close to the wildlife. You fall asleep to the sounds of the rainforest and wake to them.",
+    "pull": "A short flight from Cusco, and you wake to the sound of the rainforest.",
+    "fact": "In 2009 the large macaws sharply reduced their use of Tambopata’s clay licks, probably because of changes in vegetation and soil. Even here, nature does not keep to a timetable.",
+    "glance": {
+      "bestTime": "June to November, the drier months.",
+      "time": "Three or four nights.",
+      "gettingThere": "A short flight from Lima or Cusco to Puerto Maldonado, then by boat.",
+      "base": "A lodge on the river."
+    },
+    "savour": [
+      "Choose your lodge for its distance from town: the farther up the river, the richer the wildlife, and the longer the boat ride.",
+      "Be at the clay lick at first light, with binoculars and patience.",
+      "Bring light long sleeves and trust your guide. The forest is gentler than you fear, and the guides know every sound in it."
+    ],
+    "sources": [
+      "https://www.smithsonianmag.com/travel/why-do-hundreds-macaws-gather-these-peruvian-clay-banks-180955719/",
+      "https://www.lonelyplanet.com/peru/rio-tambopata/attractions/collpa-chuncho/a/poi-sig/1520422/1337277",
+      "https://www.lonelyplanet.com/peru/rio-tambopata/hotels/tambopata-research-center/a/poi-sle/1347497/1337277",
+      "https://www.nationalgeographic.com/travel/article/peru-lodges-traveler",
+      "https://www.lonelyplanet.com/articles/best-national-parks-peru",
+      "https://news.mongabay.com/2011/11/amazon-rainforest-named-as-one-of-seven-nature-wonders/"
+    ],
+    "image": "/images/destinations/tambopata.webp",
+    "imagePosition": "center 45%",
+    "imageAlt": "Scarlet and blue-and-yellow macaws in flight and clinging to a clay riverbank in the rainforest",
+    "imageCredit": {
+      "author": "The Next Gen Scientist",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Macaws_Clay_Lick_(22305407513).jpg"
+    },
+    "lat": -12.5933,
+    "lng": -69.1891
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "imageCleared": true,
+    "highAltitude": false,
+    "id": "iquitos-pacaya-samiria",
+    "title": "Iquitos & Pacaya-Samiria",
+    "summary": "The largest city on earth that no road reaches, and from it, by river cruise, a vast flooded forest of pink dolphins, manatees and black-water lakes that mirror the sky.",
+    "region": "Loreto",
+    "place": "Iquitos and the Pacaya-Samiria National Reserve",
+    "area": "The Amazon",
+    "order": 3,
+    "styles": [
+      "romantic",
+      "adventure"
+    ],
+    "effort": "gentle",
+    "wonder": {
+      "list": "New7Wonders of Nature",
+      "year": 2011,
+      "title": "Part of the Amazon, a wonder of nature",
+      "partOf": true,
+      "note": "Pacaya-Samiria lies in the Amazon rainforest, which was voted one of the New Seven Wonders of Nature in November 2011, in a worldwide public vote run by the Swiss-based New7Wonders Foundation. The honour belongs to the whole Amazon and is shared by the nine countries it spans, Peru among them.",
+      "others": [
+        "Ha Long Bay, Vietnam",
+        "Iguazú Falls, Argentina and Brazil",
+        "Jeju Island, South Korea",
+        "Komodo, Indonesia",
+        "Puerto Princesa Underground River, Philippines",
+        "Table Mountain, South Africa"
+      ]
+    },
+    "body": "Iquitos, on the Amazon in Peru’s far north-east, is often called the largest city in the world that cannot be reached by road: it is linked to the outside world only by air and by river. Its streets mix simple homes with grand tiled mansions from the days of the rubber boom.\n\nUpstream, boats sail into the Pacaya-Samiria National Reserve, one of the largest protected areas in Peru: a world of rivers, flooded forest and black-water lakes so still that it is known as the Jungle of Mirrors.\n\nIts wildlife is extraordinary: pink river dolphins, manatees, giant otters, anacondas, jaguars and more than 500 species of birds.\n\nA river cruise is the gentlest way to see the Amazon. You sleep aboard, eat well, and set out in small boats at dawn and dusk, when the forest is most alive.",
+    "pull": "Black-water lakes so still that the forest grows twice: once upward, and once down.",
+    "fact": "The Casa de Fierro in Iquitos, a house made of iron in Paris in 1860, was shipped to the Amazon piece by piece around 1890, in the days of the rubber boom. It is the only survivor of three such houses brought to the city.",
+    "glance": {
+      "bestTime": "All year: high water from about December to May lets boats go deeper into the forest; lower water brings beaches and easier walks.",
+      "time": "Four to seven days, most of them on the river.",
+      "gettingThere": "Fly from Lima to Iquitos; there is no road.",
+      "base": "A river cruise ship, or a lodge outside Iquitos."
+    },
+    "savour": [
+      "Choose a small expedition ship: fewer guests, better guides, and quiet boats that can slip into narrow channels.",
+      "Go out at dawn and dusk; the middle of the day is for rest, as it is for the forest.",
+      "Spend a morning in Iquitos itself, among the tiled mansions and the floating houses of Belén."
+    ],
+    "sources": [
+      "https://www.lonelyplanet.com/destinations/peru/iquitos",
+      "https://www.lonelyplanet.com/points-of-interest/reserva-nacional-pacaya-samiria/1168872",
+      "https://www.nationalgeographic.com/travel/article/peru-amazon-cruise-traveler",
+      "https://lonelyplanet.com/peru/iquitos/attractions/casa-de-fierro/a/poi-sig/437152/363385",
+      "https://www.smithsonianmag.com/innovation/the-lost-tribes-of-the-amazon-22871033/",
+      "https://news.mongabay.com/2011/11/amazon-rainforest-named-as-one-of-seven-nature-wonders/"
+    ],
+    "image": "/images/destinations/iquitos-pacaya-samiria.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "Rainforest trees reflected perfectly in the still black water of a lake in Pacaya-Samiria under a blue sky",
+    "imageCredit": {
+      "author": "Yndira Hildaura Tornero Cruzatt",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Reserva_Pacaya_Samiria-%22La_Selva_de_los_Espejos%22.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/iquitos-pacaya-samiria-2.webp",
+      "alt": "A wide, calm river in Pacaya-Samiria between low walls of forest under a sky of scattered cloud",
+      "caption": "A river in the reserve.",
+      "credit": {
+        "author": "Techylm",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Paisaje_en_Pacaya_Samiria.jpg"
+      }
+    },
+    "lat": -3.7491,
+    "lng": -73.2538
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "imageCleared": true,
+    "highAltitude": false,
+    "id": "northern-beaches",
+    "title": "The northern beaches",
+    "summary": "Peru’s warm-water coast near the border with Ecuador: surf at Máncora, whales off Los Órganos, calm family beaches at Punta Sal, and sunshine when Lima is grey.",
+    "region": "Piura and Tumbes",
+    "place": "Máncora, Los Órganos and Punta Sal",
+    "area": "The north",
+    "order": 7,
+    "styles": [
+      "romantic",
+      "adventure",
+      "solo"
+    ],
+    "effort": "gentle",
+    "body": "In the far north, near the border with Ecuador, Peru’s coast changes character. The sea is warm, the sun is reliable, and the beaches are made for doing very little. From December to February, temperatures here routinely reach 30 to 40 °C.\n\nMáncora is the best known: a surf town with a lively, sometimes rowdy, social life. Fifteen minutes away, Los Órganos is a much quieter fishing village, with surfing lessons, snorkelling and, from July to October, whale watching.\n\nFarther north, in the region of Tumbes, Punta Sal has an often calm sea and a long beach favoured by families, and is known for game fishing.\n\nThis is the place to end a journey through the Andes: fresh ceviche, a hammock in the shade, and the sun going down over the Pacific.",
+    "pull": "Warm sea, reliable sun, and nothing you have to do.",
+    "fact": "Humpback whales come to these warm waters to breed; from July to October they can be watched from boats off Los Órganos.",
+    "glance": {
+      "bestTime": "December to April for the strongest sun; July to October for whales.",
+      "time": "Four or five days, to rest at the end of a trip.",
+      "gettingThere": "Fly from Lima to Talara or Tumbes, then continue by road.",
+      "base": "A quiet hotel at Los Órganos or Punta Sal; Máncora for livelier nights."
+    },
+    "savour": [
+      "End your trip here rather than start it. After the altitude and the early mornings, the beach feels earned.",
+      "Stay outside Máncora for calm, and go in for an evening of seafood and music.",
+      "Book a whale-watching boat from Los Órganos between July and October."
+    ],
+    "sources": [
+      "https://www.lonelyplanet.com/articles/peru-e2-80-99s-northern-beaches",
+      "https://www.lonelyplanet.com/articles/best-beaches-in-peru",
+      "https://www.lonelyplanet.com/articles/best-road-trips-in-peru",
+      "https://www.lonelyplanet.com/articles/peru-best-time-to-visit"
+    ],
+    "image": "/images/destinations/northern-beaches.webp",
+    "imagePosition": "center 55%",
+    "imageAlt": "The beach at Máncora: waves rolling onto golden sand under a clear blue sky, with surfers, umbrellas and beach bars along the shore",
+    "imageCredit": {
+      "author": "Melissamarzo",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:M%C3%A1ncora_Beach.jpg"
+    },
+    "lat": -4.1069,
+    "lng": -81.0475
+  },
+  {
+    "curated": true,
+    "history": [],
+    "places": [],
+    "imageCleared": true,
+    "highAltitude": false,
+    "id": "oxapampa-pozuzo",
+    "title": "Oxapampa & Pozuzo",
+    "summary": "In the cloud forest east of Lima, a colony founded by Austrian and German settlers in 1859: Tyrolean houses, Alpine dances and strudel at the edge of the Amazon.",
+    "region": "Pasco",
+    "place": "Oxapampa and Pozuzo",
+    "area": "The central Andes",
+    "order": 2,
+    "styles": [
+      "romantic",
+      "solo"
+    ],
+    "effort": "moderate",
+    "body": "Over the Andes from Lima, where the mountains fall towards the Amazon, lies one of the most surprising places in Peru. In 1859, after a long and hard journey from Europe, about 170 settlers from the Tyrol and Prussia founded the colony of Pozuzo. It was one of the few such colonies in the Peruvian Amazon to survive.\n\nTheir descendants keep its traditions: wooden houses with steep roofs, a church in the Tyrolean style, Alpine dances, and sausages, cheeses and strudel made to old family recipes.\n\nSettlers from Pozuzo went on to found Oxapampa in 1891. It is now the larger and livelier town, set among farms and coffee in a mild climate.\n\nAround both lies the Yanachaga-Chemillén National Park, the core of the Oxapampa-Asháninka-Yánesha Biosphere Reserve recognised by UNESCO: cloud forest, rivers and mist.",
+    "pull": "Tyrolean roofs and strudel, at the edge of the Amazon.",
+    "fact": "Many of the first settlers were poor families, and couples who had been forbidden to marry in their home countries. Pozuzo offered them land, and a life together.",
+    "glance": {
+      "bestTime": "May to October, the drier months.",
+      "time": "Three or four days.",
+      "gettingThere": "A long drive east from Lima over the Andes to Oxapampa, then on by road to Pozuzo.",
+      "base": "Oxapampa, in a country lodge."
+    },
+    "savour": [
+      "Break the long drive from Lima and arrive in daylight: the road down through the mountains is part of the journey.",
+      "Taste the local cheese, honey and coffee, and have strudel in Pozuzo.",
+      "Walk a trail in Yanachaga-Chemillén with a local guide, early, as the mist lifts."
+    ],
+    "sources": [
+      "https://peru.info/en-us/tourism/blogperu/3/17/discover-the-5-top-tourist-attractions-in-pozuzo--the-only-austro-german-colony-in-the-world",
+      "https://tourism-villages.unwto.org/en/villages/pozuzo/",
+      "https://theculturetrip.com/south-america/peru/articles/the-untold-story-of-the-german-austrian-settlement-in-peru"
+    ],
+    "image": "/images/destinations/oxapampa-pozuzo.webp",
+    "imagePosition": "center 50%",
+    "imageAlt": "The red-and-white twin-towered church of Pozuzo with steep grey roofs, under a blue sky among green forested hills",
+    "imageCredit": {
+      "author": "Ivan Brehaut",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pozuzo_08.jpg"
+    },
+    "photo2": {
+      "src": "/images/destinations/oxapampa-pozuzo-2.webp",
+      "alt": "A wooden Tyrolean-style gateway over a country road, welcoming visitors to Pozuzo in German and Spanish, hung with flags",
+      "caption": "The welcome arch at the road into Pozuzo.",
+      "credit": {
+        "author": "Ivan Brehaut",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Pozuzo_12.jpg"
+      }
+    },
+    "lat": -10.577,
+    "lng": -75.4
+  }
+]

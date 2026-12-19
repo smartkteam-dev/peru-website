@@ -1,0 +1,52 @@
+/* ═══ Cinematic scroll layer ═══════════════════════════════════════════════
+   Distinct from the Historia Milenaria timeline (curtain, parallax, dimming):
+   1. Focal: the landing title dissolves as you scroll off the hero, like a film title
+      giving way to the first scene. City heroes do a quieter version.
+   2. Titles rise from behind a hidden baseline (a title-card mask).
+   3. Photos open through a horizontal aperture from the centre, then settle.
+   4. Card grids arrive as a short, capped stagger.
+   Everything is visible by default: these states only apply once the script adds
+   html.cine, and never under prefers-reduced-motion. Reveals reverse when an element
+   leaves through the bottom of the screen (scrolling back up). */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ── 1. Hero exits (scroll-linked; the script sets --hx from 0 to 1) ── */
+  html.cine #hero { --hx: 0; }
+  html.cine #hero .hero-body { transform: translate3d(0, calc(var(--hx) * -90px), 0); opacity: calc(1 - var(--hx) * 1.35); will-change: transform, opacity; }
+  html.cine #hero .hero-title { transform: scale(calc(1 + var(--hx) * .1)); filter: blur(calc(var(--hx) * 7px)); transform-origin: 50% 60%; }
+  html.cine #hero .hero-kicker, html.cine #hero .hero-sub { transform: translate3d(0, calc(var(--hx) * -18px), 0); }
+  html.cine #hero .hero-foot, html.cine #hero .hero-down { opacity: calc(1 - var(--hx) * 2.4); }
+  html.cine #hero .hero-photo { scale: calc(1 + var(--hx) * .07); filter: brightness(calc(1 - var(--hx) * .45)); }
+
+  html.cine .city-hero { --hx: 0; }
+  html.cine .city-hero-body { transform: translate3d(0, calc(var(--hx) * -60px), 0); opacity: calc(1 - var(--hx) * 1.25); }
+  html.cine .city-facts { opacity: calc(1 - var(--hx) * 1.8); }
+  html.cine .city-hero-img { translate: 0 calc(var(--hx) * 110px); filter: brightness(calc(1 - var(--hx) * .4)); }
+
+  /* ── 2. Title card: the heading rises from behind its own baseline ── */
+  html.cine .cine-mask { display: block; overflow: hidden; padding: .08em 0 .14em; margin: -.08em 0 -.14em; }
+  html.cine .cine-rise { display: block; transform: translate3d(0, 108%, 0); transition: transform 1.05s cubic-bezier(.16, 1, .3, 1); }
+  html.cine .cine-title.cine-in .cine-rise { transform: none; }
+
+  /* ── 3. Aperture: photos open from a vertical slit at the centre ── */
+  html.cine .cine-frame { clip-path: inset(0 50% 0 50%); transition: clip-path 1.25s cubic-bezier(.65, 0, .2, 1); transition-delay: calc(var(--i, 0) * 110ms); }
+  html.cine .cine-frame img { scale: 1.14; transition: scale 1.9s cubic-bezier(.16, 1, .3, 1), transform .6s ease, filter .4s ease; }
+  html.cine .cine-frame.cine-in { clip-path: inset(0 0 0 0); }
+  html.cine .cine-frame.cine-in img { scale: 1; }
+
+  /* City cards on the home page: the first content after the hero, so a slow, soft unveil
+     instead of the aperture. The card fades up as one piece, its photo settles from a gentle
+     push-in, and the three arrive one after another. */
+  html.cine .cine-frame.cine-soft { clip-path: none; opacity: 0; transform: translate3d(0, 46px, 0); transition: opacity 1.4s cubic-bezier(.22, .61, .36, 1), transform 1.6s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 180ms); }
+  html.cine .cine-frame.cine-soft img { scale: 1.12; transition: scale 2.6s cubic-bezier(.16, 1, .3, 1) calc(var(--i, 0) * 180ms), transform .7s ease, filter .4s ease; }
+  html.cine .cine-frame.cine-soft .d-body { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity 1s ease, transform 1.2s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 180ms + .55s); }
+  html.cine .cine-frame.cine-soft.cine-in { opacity: 1; transform: none; }
+  html.cine .cine-frame.cine-soft.cine-in img { scale: 1; }
+  html.cine .cine-frame.cine-soft.cine-in .d-body { opacity: 1; transform: none; }
+
+  /* ── 4. Lists: a short stagger, capped so long lists never make you wait ── */
+  html.cine .cine-item { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity .8s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 75ms); }
+  html.cine .cine-item.cine-in { opacity: 1; transform: none; }
+  /* Filtering in the listing browser must feel instant, not staggered. */
+  html.cine .cine-item.cine-done { transition-delay: 0s; }
+}

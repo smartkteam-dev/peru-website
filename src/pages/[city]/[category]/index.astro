@@ -1,0 +1,34 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ListingBrowser from '../../../components/ListingBrowser.astro';
+import { CITY_META, CATEGORY_META, CHAPTERS, getListings, type City, type Category } from '../../../lib/site';
+
+export function getStaticPaths() {
+  const out = [];
+  for (const city of Object.keys(CITY_META)) for (const category of Object.keys(CATEGORY_META)) out.push({ params: { city, category } });
+  return out;
+}
+const { city, category } = Astro.params as { city: City; category: Category };
+const cm = CITY_META[city];
+const cat = CATEGORY_META[category];
+const listings = (await getListings()).filter((l) => l.data.city === city && l.data.category === category);
+const chapter = CHAPTERS[cat.chapter];
+const title = `${cat.name} in ${cm.name}`;
+const desc = `${cat.name} in ${cm.name}, chosen by hand: fewer places, each worth your time, with how much English to expect.`;
+---
+<Base title={title} description={desc}
+  jsonLd={{ '@context': 'https://schema.org', '@type': 'ItemList', name: title, itemListElement: listings.map((l, i) => ({ '@type': 'ListItem', position: i + 1, name: l.data.name, url: new URL(`/listing/${l.id}/`, Astro.site).href })) }}>
+  <header class="page-head">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/">Home</a> / <a href={`/${city}/`}>{cm.name}</a> / {cat.name}</p>
+      <span class="label"><span class="chapter-num">{chapter.numeral}</span>{chapter.name}</span>
+      <h1 class="h2">{cat.name} in <em>{cm.name}</em></h1>
+      <p class="lede">{desc}</p>
+      <p class="group-label">More in {chapter.name}</p>
+      <div class="pills">
+        {(Object.keys(CATEGORY_META) as Category[]).filter((c) => CATEGORY_META[c].chapter === cat.chapter).map((c) => <a class={`pill ${c === category ? 'active' : ''}`} href={`/${city}/${c}/`} aria-current={c === category ? 'page' : undefined}>{CATEGORY_META[c].name}</a>)}
+      </div>
+    </div>
+  </header>
+  <div class="wrap"><ListingBrowser listings={listings} /></div>
+</Base>

@@ -1,0 +1,47 @@
+# One line per file: original photographer / pin or post URL / licence. Fill in before PHOTOS_CLEARED = true in src/lib/site.ts.
+Lima/Lima_01.jpg  -> public/images/lima/miraflores-cliffs-parks.jpg        | source: ?  | licence: ?
+Lima/Lima_02.jpg  -> public/images/lima/miraflores-sunset-aerial.jpg       | source: ?  | licence: ?
+Lima/Lima_03.jpg  -> public/images/lima/archbishops-palace-cathedral.jpg   | source: ?  | licence: ?
+Lima/Lima_04.jpg  -> public/images/lima/plaza-mayor-fountain-sunset.jpg    | source: ?  | licence: ?
+Lima/Lima_05.jpg  -> public/images/lima/costa-verde-dusk.jpg               | source: ?  | licence: ?
+Lima/Lima_06.jpg  -> public/images/lima/cathedral-dusk-wide.jpg            | source: ?  | licence: ?
+Cusco/Cusco_01.jpg -> public/images/cusco/stone-lane-stepped.jpg           | source: ?  | licence: ? | also confirm WHERE it was taken and whether it is a real photo (may be Ollantaytambo or a stylised/AI image)
+Cusco/Cusco_02.jpg -> public/images/cusco/cathedral-rain-reflection.jpg    | source: ?  | licence: ? | (looks like an Instagram post; find the photographer)
+
+# Restaurant photos (Lima/Restaurants). Source = the page or account it came from; permission = who agreed, and when.
+# Restaurant photos can come from the restaurant's own website or press kit. Set imageCleared: true in the listing once confirmed.
+Lima/Restaurants/Astrid y gaston_01.jpg -> public/images/restaurants/astrid-y-gaston.webp   | source: ? | permission: ?
+Lima/Restaurants/Central_01.jpg         -> public/images/restaurants/central-lima.webp      | source: ? | permission: ?
+Lima/Restaurants/Cosme_01.jpg           -> public/images/restaurants/cosme.webp             | source: ? | permission: ?
+Lima/Restaurants/Kjolle_01.jpg          -> public/images/restaurants/kjolle.webp            | source: ? | permission: ?  (file is really AVIF)
+Lima/Restaurants/La mar_01.jpg          -> public/images/restaurants/la-mar-cebicheria.webp | source: ? | permission: ?  (file is really WebP)
+Lima/Restaurants/Maido_01.jpg           -> public/images/restaurants/maido.webp             | source: ? | permission: ?
+Lima/Restaurants/Mayta_01.jpg           -> public/images/restaurants/mayta.webp             | source: ? | permission: ?
+Lima/Restaurants/Merito_01.jpg          -> public/images/restaurants/merito.webp            | source: ? | permission: ?  (low resolution)
+Lima/Restaurants/Rafael_01.jpg          -> public/images/restaurants/rafael.webp            | source: ? | permission: ?
+# Cosme_01.jpg was replaced on 2026-11-14 with a new photo (file is really WebP): record the source of the NEW one.
+Lima/Restaurants/Cala_01.jpg            -> public/images/restaurants/cala-barranco.webp     | source: ? | permission: ?
+Lima/Restaurants/Canta Rana_01.jpg      -> public/images/restaurants/canta-rana.webp        | source: ? | permission: ?
+Lima/Restaurants/Huaca Pucllana_01.jpg  -> public/images/restaurants/huaca-pucllana-restaurante.webp | source: ? | permission: ?  (file is really AVIF)
+Lima/Restaurants/La Rosa Nautica_01.jpg -> public/images/restaurants/la-rosa-nautica.webp   | source: ? | permission: ?  (file is really WebP)
+Lima/Restaurants/Barra maretazo_01.jpg  -> public/images/restaurants/barra-maretazo.webp    | source: ? | permission: ?  (low resolution, about 800 px)
+Lima/Restaurants/Fernandini_01.jpg      -> public/images/restaurants/fernandini.webp        | source: ? | permission: ?
+
+# Café photos (Lima/Cafes). Same format: source = the page or account it came from; permission = who agreed, and when.
+# No café photos received yet (2026-11-14). Add one line per file as they arrive, e.g.
+# Lima/Cafes/Monotono_01.jpg -> public/images/cafes/monotono.webp | source: ? | permission: ?
+
+# History timeline photos (History/). Graded by: python3 scripts/grade-restaurant-photos.py --history (16:9, public/images/history/).
+# Shown only in drafts mode until "imageCleared": true is set on the entry in src/data/history.json.
+History/caral_01.jpg                     -> public/images/history/caral.webp       | source: ? | licence: ?
+History/Tawantinsuyu_01.jpg              -> public/images/history/inca-rise.webp   | source: ? | licence: ?  (modern Inti Raymi re-enactment; captioned as such)
+History/The Last Inca Kingdom_01.jpeg    -> public/images/history/cajamarca.webp   | source: ? | licence: ?  (collage: 19th-c. painting of Atahualpa's capture + modern illustration; used on Cajamarca 1532, not Vilcabamba)
+History/naza lines_01.jpeg               -> public/images/history/nazca-moche.webp | source: ? | licence: ?  (replaced 2026-11-14 with the Spider geoglyph; the original has a small plane that looks composited, cropped out of the portrait frame)
+History/wikimedia/Nazca_Hummingbird_DiegoDelso_CC-BY-SA-4.0.jpg -> NOT USED NOW (was nazca-moche until 2026-11-14; kept as a cleared fallback) | source: https://commons.wikimedia.org/wiki/File:L%C3%ADneas_de_Nazca,_Nazca,_Per%C3%BA,_2015-07-29,_DD_52.JPG | licence: CC BY-SA 4.0, Diego Delso (credited on page; cleared)
+
+# City cards and heroes (2026-11-14). Shown only while PHOTOS_VISIBLE (drafts mode or PHOTOS_CLEARED = true in src/lib/site.ts).
+Cusco/Cusco_02.jpg       -> public/images/cusco/cathedral-rain-reflection.jpg (now also the Cusco card on the home page) | source: ? | licence: ?
+Cusco/Cusco_05.jpg       -> NOT USED (was the Cusco hero; replaced by Cusco_07 on 2026-11-14)
+Cusco/Cusco_07.jpg       -> public/images/cusco/plaza-aerial-golden.jpg    (Cusco page hero)    | source: ? | licence: ?
+Arequipa/arequipa_01.jpg -> public/images/arequipa/cathedral-misti-tall.jpg (Arequipa card)     | source: ? | licence: ?  (file was really WebP)
+Arequipa/arequipa_02.jpg -> public/images/arequipa/plaza-dusk-wide.jpg     (Arequipa page hero) | source: ? | licence: ?

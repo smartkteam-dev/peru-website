@@ -1,0 +1,74 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ListingCard from '../../../components/ListingCard.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import { render } from 'astro:content';
+import { CITY_META, STYLES, getPlans, getListings, type City, type Style } from '../../../lib/site';
+
+export function getStaticPaths() {
+  const out = [];
+  for (const city of Object.keys(CITY_META)) for (const style of Object.keys(STYLES)) out.push({ params: { city, style } });
+  return out;
+}
+const { city, style } = Astro.params as { city: City; style: Style };
+const cm = CITY_META[city];
+const s = STYLES[style];
+const plan = (await getPlans()).find((p) => p.data.city === city && p.data.style === style);
+const Content = plan ? (await render(plan)).Content : null;
+const listings = (await getListings()).filter((l) => l.data.city === city && l.data.styles.includes(style));
+const empty = !plan && listings.length === 0;
+const pageUrl = new URL(`/${city}/for/${style}/`, Astro.site).href;
+const ld = plan
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'TouristTrip',
+      name: plan.data.title,
+      description: plan.data.summary,
+      url: pageUrl,
+      touristType: s.name,
+      itinerary: {
+        '@type': 'ItemList',
+        itemListElement: plan.data.options.map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: `${o.title} (${o.time})`, url: `${pageUrl}#${o.id}` })),
+      },
+      ...(listings.length ? { subjectOf: listings.map((l) => ({ '@type': 'Place', name: l.data.name, url: new URL(`/listing/${l.id}/`, Astro.site).href })) } : {}),
+    }
+  : undefined;
+---
+<Base title={`${s.name} in ${cm.name}`} description={plan?.data.summary ?? `${s.name} in ${cm.name}: ${s.tagline}`} noindex={empty} jsonLd={ld}>
+  <header class="page-head dark">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/" style="color:rgba(255,255,255,.85)">Home</a> / <a href={`/${city}/`} style="color:rgba(255,255,255,.85)">{cm.name}</a> / {s.short}</p>
+      <span class="label">{cm.name} · {s.name}</span>
+      <h1 class="h2">{plan?.data.title ?? `${s.name} in ${cm.name}`}</h1>
+      <p class="lede">{plan?.data.summary ?? s.tagline}</p>
+      <div class="pills">
+        {(Object.keys(STYLES) as Style[]).map((k) => <a class={`pill ${k === style ? 'active' : ''}`} href={`/${city}/for/${k}/`} style="color:#fff;border-color:rgba(255,255,255,.4)">{STYLES[k].short}</a>)}
+      </div>
+    </div>
+  </header>
+  <div class={Content ? 'wrap plan' : 'wrap narrow'}>
+    {Content && <p class="running-head"><span>Discover Peru · {cm.name}</span><span>{s.name}</span></p>}
+    {plan && plan.data.options.length > 0 && (
+      <div class="plan-overview" role="navigation" aria-label="Options at a glance">
+        <ol>
+          {plan.data.options.map((o, i) => (
+            <li><a href={`#${o.id}`}>
+              <span class="po-num" aria-hidden="true">{i + 1}</span>
+              <span class="po-title">{o.title}</span>
+              <span class="po-time">{o.time}</span>
+            </a></li>
+          ))}
+        </ol>
+      </div>
+    )}
+    {Content && <div class="prose prose-book plan-prose"><Content /></div>}
+    {empty && <p class="empty">We are still preparing {cm.name} for this traveller type. <a href="/submit/">Suggest a place</a>.</p>}
+  </div>
+  {listings.length > 0 && (
+    <div class="wrap" style="padding-top:0">
+      <h2 class="h2" style="font-size:2rem;margin-bottom:1.5rem">Places for you in {cm.name}</h2>
+      <div class="l-grid">{listings.map((l) => <ListingCard listing={l} />)}</div>
+      <AdSlot />
+    </div>
+  )}
+</Base>

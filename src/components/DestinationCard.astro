@@ -1,0 +1,62 @@
+---
+// A destination card: photo, UNESCO year, honours and notices, title and summary.
+// Carries data-* attributes for the filters on the Destinations page.
+import type { Destination } from '../lib/site';
+
+interface Props {
+  entry: Destination | any;
+  summary?: boolean;
+  /** Section path, e.g. /discover/festivals/ (defaults to destinations) */
+  base?: string;
+  /** A small line above the title, e.g. a festival's month */
+  eyebrow?: string;
+}
+const { entry, summary = true, base = '/discover/destinations/', eyebrow } = Astro.props;
+const d = entry.data;
+const arrow = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+const EFFORT = { gentle: 'Gentle', moderate: 'Moderate', demanding: 'Demanding' } as const;
+const ribbon = d.wonder
+  ? { cls: 'dx-wonder', text: `★ ${d.wonder.partOf ? 'Part of a Wonder of Nature' : d.wonder.list === 'New7Wonders of the World' ? 'A New Wonder of the World' : 'A New Wonder of Nature'}` }
+  : d.unesco?.inDanger
+    ? { cls: 'dx-danger', text: 'World Heritage in Danger' }
+    : d.notice
+      ? { cls: 'dx-danger', text: d.notice }
+      : undefined;
+---
+<a
+  class="d-card dx-card"
+  href={`${base}${entry.id}/`}
+  data-styles={(d.styles ?? []).join(' ')}
+  data-effort={d.effort ?? ''}
+  data-high={d.highAltitude ? '1' : '0'}
+>
+  {d.image && <img src={d.image} alt="" loading="lazy" style={d.imagePosition ? `object-position:${d.imagePosition}` : undefined} />}
+  <div class="d-mask"></div>
+  {d.unesco && <span class="dx-seal" aria-hidden="true">{d.unesco.year}</span>}
+  {!d.unesco && d.heritage && <span class="dx-seal" aria-hidden="true">{d.heritage.year}</span>}
+  {ribbon && <span class={ribbon.cls}>{ribbon.text}</span>}
+  <div class="d-body">
+    <p class="d-region">{eyebrow ?? `${d.region}${d.altitude ? ` · ${d.altitude}` : ''}`}</p>
+    <h3 class="d-name">{d.title}</h3>
+    {summary && <p class="dx-sum">{d.summary}</p>}
+    {d.effort && <p class="dx-effort">{EFFORT[d.effort]}{d.highAltitude ? ' · High altitude' : ''}</p>}
+    <div class="d-arrow">Discover <Fragment set:html={arrow} /></div>
+  </div>
+</a>
+
+<style>
+  .dx-card { display: block; aspect-ratio: 4 / 5; border-radius: 18px; }
+  .dx-card[hidden] { display: none; }
+  .dx-card .d-body { padding: 1.6rem 1.5rem 1.7rem; }
+  .dx-card .d-name { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+  .dx-card .d-region { font-size: .72rem; }
+  .dx-card .d-arrow { font-size: .72rem; }
+  .dx-sum { font-size: .95rem; line-height: 1.5; color: rgba(255,255,255,.9); margin-bottom: .55rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .dx-effort { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: #e7d6ae; margin-bottom: .5rem; }
+  .dx-card .d-mask { background: linear-gradient(to top, rgba(20,20,16,.88) 0%, rgba(20,20,16,.3) 55%, transparent 75%); }
+  .dx-seal { position: absolute; top: 1rem; right: 1rem; z-index: 1; width: 64px; height: 64px; padding-top: 10px; border-radius: 50%; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: #fff; background: rgba(22,22,18,.45); border: 1px solid #d9c08a; backdrop-filter: blur(4px); box-shadow: 0 0 0 4px rgba(22,22,18,.2); }
+  .dx-seal::before { content: 'UNESCO'; position: absolute; top: 12px; font-family: 'Jost', sans-serif; font-size: .5rem; letter-spacing: .2em; color: #d9c08a; }
+  .dx-wonder, .dx-danger { position: absolute; top: 1.4rem; left: 1rem; max-width: calc(100% - 100px); z-index: 1; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; padding: .38rem .72rem; border-radius: 999px; }
+  .dx-wonder { color: #2a2412; background: linear-gradient(135deg, #f6e3a9, #cfa94f); box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); }
+  .dx-danger { color: #fbe3d0; background: rgba(120,48,24,.72); border: 1px solid rgba(243,201,168,.5); backdrop-filter: blur(4px); }
+</style>

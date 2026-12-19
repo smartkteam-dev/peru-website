@@ -1,0 +1,272 @@
+---
+import '../styles/global.css';
+import '../styles/directory.css';
+import '../styles/motion.css';
+import { CHAPTERS, CITY_META, STYLES, type City, type Style } from '../lib/site';
+import { t } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Transparent-over-hero nav (home only). Everything else starts solid. */
+  heroNav?: boolean;
+  image?: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+const {
+  title,
+  description = 'Discover Peru: a hand-curated English-language companion to Lima, Cusco and Arequipa, for travellers who would rather savour Peru than rush it. The finest tables, the right hour, and the time to enjoy them.',
+  heroNav = false,
+  image,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === 'Discover Peru' ? 'Discover Peru: your English-language companion to Peru' : `${title} · Discover Peru`;
+const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+// Current chapter, for aria-current and the active underline.
+const path = Astro.url.pathname;
+const inEat = /^\/eat-drink\//.test(path) || /^\/(lima|cusco|arequipa)\/(restaurants|cafes|bars)\//.test(path);
+const inLife = /^\/daily-life\//.test(path) || /^\/(lima|cusco|arequipa)\/(dry-cleaners|pharmacies|coworking)\//.test(path);
+const current = {
+  discover: path.startsWith('/discover') && !path.startsWith('/discover/history'),
+  history: path.startsWith('/discover/history'),
+  eat: inEat,
+  life: inLife,
+  guides: path.startsWith('/guides'),
+};
+const cur = (k: keyof typeof current) => (current[k] ? 'page' : undefined);
+const cities = Object.keys(CITY_META) as City[];
+const styles = Object.keys(STYLES) as Style[];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  {noindex && <meta name="robots" content="noindex,nofollow">}
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  {image && <meta property="og:image" content={image}>}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <noscript><style>.up { opacity: 1 !important; transform: none !important; }</style></noscript>
+  {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  {adClient && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous"></script>}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<nav id="nav" class={heroNav ? '' : 'solid'} data-hero={heroNav ? '1' : '0'} aria-label="Main">
+  <div class="nav-side">
+    <a href="/" class="nav-link" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
+    <details class="nav-menu">
+      <summary class="nav-link">Plan your trip <span aria-hidden="true" class="nav-caret">▾</span></summary>
+      <div class="nav-panel">
+        <div>
+          <p class="nav-panel-h">Cities</p>
+          {cities.map((c) => <a href={`/${c}/`}>{CITY_META[c].name}</a>)}
+        </div>
+        <div>
+          <p class="nav-panel-h">How you travel</p>
+          {styles.map((s) => <a href={`/for/${s}/`}>{STYLES[s].name}</a>)}
+        </div>
+      </div>
+    </details>
+    <a href={CHAPTERS.discover.href} class="nav-link" aria-current={cur('discover')}><span class="nav-num">I</span>{CHAPTERS.discover.name}</a>
+    <a href={CHAPTERS.eat.href} class="nav-link" aria-current={cur('eat')}><span class="nav-num">II</span>{CHAPTERS.eat.name}</a>
+  </div>
+  <div class="nav-center">
+    <a href="/" class="logo-ring" title="Discover Peru" aria-label="Discover Peru, home"><span>P</span></a>
+  </div>
+  <div class="nav-side">
+    <a href={CHAPTERS.history.href} class="nav-link" aria-current={cur('history')}><span class="nav-num">III</span>{CHAPTERS.history.name}</a>
+    <a href={CHAPTERS.guides.href} class="nav-link" aria-current={cur('guides')}><span class="nav-num">IV</span>{CHAPTERS.guides.name}</a>
+    <a href="/about/" class="nav-link nav-ad" aria-current={Astro.url.pathname.startsWith('/about') ? 'page' : undefined}>About</a>
+    <a href="/advertise/" class="nav-link nav-ad">{t('nav.advertise')}</a>
+  </div>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+</nav>
+<div id="mobile-menu" class="mobile-menu" hidden>
+  <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
+  <p class="mm-h">Cities</p>
+  {cities.map((c) => <a href={`/${c}/`}>{CITY_META[c].name}</a>)}
+  <p class="mm-h">Chapters</p>
+  <a href={CHAPTERS.discover.href} aria-current={cur('discover')}><span class="nav-num">I</span> {CHAPTERS.discover.name}</a>
+  <a href={CHAPTERS.eat.href} aria-current={cur('eat')}><span class="nav-num">II</span> {CHAPTERS.eat.name}</a>
+  <a href={CHAPTERS.history.href} aria-current={cur('history')}><span class="nav-num">III</span> {CHAPTERS.history.name}</a>
+  <a href={CHAPTERS.guides.href} aria-current={cur('guides')}><span class="nav-num">IV</span> {CHAPTERS.guides.name}</a>
+  <p class="mm-h">How you travel</p>
+  {styles.map((s) => <a href={`/for/${s}/`}>{STYLES[s].name}</a>)}
+  <a href="/about/" class="mm-quiet">About</a>
+  <a href="/advertise/" class="mm-quiet">{t('nav.advertise')}</a>
+</div>
+
+<main id="main">
+  <slot />
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <a href="/" class="foot-brand">Discover <span>Peru</span></a>
+      <p class="foot-brand-p">{t('footer.tagline')}</p>
+    </div>
+    <div class="foot-col">
+      <h2 class="foot-h">Cities</h2>
+      <ul>{cities.map((c) => <li><a href={`/${c}/`}>{CITY_META[c].name}</a></li>)}</ul>
+    </div>
+    <div class="foot-col">
+      <h2 class="foot-h">Chapters</h2>
+      <ul>
+        <li><a href={CHAPTERS.discover.href}>Discover</a></li>
+        <li><a href={CHAPTERS.eat.href}>Eat &amp; Drink</a></li>
+        <li><a href={CHAPTERS.history.href}>History</a></li>
+        <li><a href={CHAPTERS.guides.href}>Guides</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2 class="foot-h">Company</h2>
+      <ul>
+        <li><a href="/advertise/">Advertise</a></li>
+        <li><a href="/submit/">Suggest a place</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/disclosure/">Advertising disclosure</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p>&copy; {new Date().getFullYear()} Discover Peru. All rights reserved.</p>
+    <p>Listings are independently selected; featured and sponsored content is always labelled.</p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav')!;
+  const isHero = nav.dataset.hero === '1';
+  const heroBg = document.getElementById('heroBg');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (isHero) {
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('solid', window.scrollY > 60);
+      if (heroBg && !reduced) heroBg.style.transform = `translateY(${window.scrollY * 0.32}px)`;
+    }, { passive: true });
+  }
+
+  // Mobile menu: toggle, close on Esc and on link tap.
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const menu = document.getElementById('mobile-menu')!;
+  const setMenu = (open: boolean) => {
+    menu.toggleAttribute('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  btn.addEventListener('click', () => setMenu(menu.hasAttribute('hidden')));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+
+  // "Plan your trip" dropdown: close on Esc and on outside click.
+  const dd = document.querySelector<HTMLDetailsElement>('.nav-menu');
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (dd?.open) { dd.open = false; dd.querySelector('summary')?.focus(); }
+    if (!menu.hasAttribute('hidden')) { setMenu(false); btn.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (dd?.open && !dd.contains(e.target as Node)) dd.open = false; });
+
+  // Reveals: in when entering, out again only when leaving through the bottom (scrolling back up),
+  // so the page re-plays as you return to it but never flickers above the reader.
+  const reveal = (cls: string) => new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) e.target.classList.add(cls);
+      else if (e.boundingClientRect.top > 0) e.target.classList.remove(cls);
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  const upObs = reveal('in');
+  document.querySelectorAll('.up').forEach((el) => upObs.observe(el));
+
+  // ── Cinematic layer (styles in motion.css). Skipped for reduced motion; the history timeline has its own.
+  if (!reduced) {
+    document.documentElement.classList.add('cine');
+    const outside = (el: Element) => !!el.closest('.tl, nav, footer, .l-card, #hero, .city-hero');
+    const cineObs = reveal('cine-in');
+
+    // Title cards: wrap each heading's content in a mask so it can rise from its baseline.
+    document.querySelectorAll<HTMLElement>('main h1.h2, main h2.h2, .l-group-head h2').forEach((h) => {
+      if (h.closest('.tl, nav, footer, #hero, .city-hero') || h.querySelector('.cine-mask')) return;
+      h.innerHTML = `<span class="cine-mask"><span class="cine-rise">${h.innerHTML}</span></span>`;
+      h.classList.add('cine-title');
+      cineObs.observe(h);
+    });
+
+    // Apertures: photo frames open from the centre. A frame clipped to zero width counts as
+    // off-screen to IntersectionObserver, so we watch its (unclipped) parent and open its frames.
+    const frameObs = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const frames = (e.target as HTMLElement & { _frames?: HTMLElement[] })._frames || [];
+        // Open only once the photo is decoded, so a frame never opens onto an empty box
+        // and the image never pops in afterwards.
+        if (e.isIntersecting) frames.forEach((f) => {
+          const img = f.querySelector('img');
+          const ready = img && !img.complete ? img.decode().catch(() => {}) : Promise.resolve();
+          ready.then(() => requestAnimationFrame(() => f.classList.add('cine-in')));
+        });
+        else if (e.boundingClientRect.top > 0) frames.forEach((f) => f.classList.remove('cine-in'));
+      }
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll<HTMLElement>('.city-card, .d-card, .f-img, .food-img, .l-img, .detail-hero, .opt-photo, .city-gallery figure, .city-gallery a').forEach((f) => {
+      if (f.closest('.tl') || !f.querySelector('img')) return;
+      const host = f.parentElement as HTMLElement & { _frames?: HTMLElement[] };
+      if (!host) return;
+      f.classList.add('cine-frame');
+      if (f.classList.contains('city-card')) f.classList.add('cine-soft');
+      const sibs = host._frames || (host._frames = []);
+      f.style.setProperty('--i', String(Math.min(sibs.length, 4)));
+      sibs.push(f);
+      if (sibs.length === 1) frameObs.observe(host);
+    });
+
+    // Lists: siblings in a grid arrive in a short stagger (capped at six steps).
+    document.querySelectorAll<HTMLElement>('.l-grid, .d-grid, .t-grid, .trad-grid, .food-grid, .fest-grid, .post-grid, .style-grid').forEach((g) => {
+      [...g.children].forEach((c, i) => {
+        const el = c as HTMLElement;
+        if (outside(g) && !g.closest('.l-group')) return;
+        if (el.classList.contains('up')) return;
+        el.classList.add('cine-item');
+        el.style.setProperty('--i', String(Math.min(i % 3 + Math.floor(i / 3), 6)));
+        el.addEventListener('transitionend', () => el.classList.add('cine-done'), { once: true });
+        cineObs.observe(el);
+      });
+    });
+
+    // Hero exits: --hx runs 0 → 1 while the hero scrolls away.
+    const heroes = [...document.querySelectorAll<HTMLElement>('#hero, .city-hero')];
+    if (heroes.length) {
+      let raf = 0;
+      const exit = () => {
+        raf = 0;
+        for (const h of heroes) {
+          const r = h.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, -r.top / (r.height * 0.85)));
+          h.style.setProperty('--hx', p.toFixed(3));
+        }
+      };
+      window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(exit); }, { passive: true });
+      exit();
+    }
+  }
+</script>
+</body>
+</html>

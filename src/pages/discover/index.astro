@@ -1,0 +1,127 @@
+---
+// Chapter I · Discover: the doorway to destinations, festivals, gastronomy and traditions.
+import Base from '../../layouts/Base.astro';
+import ChapterHero from '../../components/ChapterHero.astro';
+import { CHAPTERS, UNESCO_SITES, getDestinations, getRich } from '../../lib/site';
+
+const [dest, fest, food, trad] = await Promise.all([getDestinations(), getRich('festivals'), getRich('food'), getRich('traditions')]);
+const by = (list: any[], ids: string[]) => ids.map((id) => list.find((e) => e.id === id)).filter(Boolean);
+const shots = [
+  ...by(dest, ['machu-picchu']), ...by(fest, ['virgen-de-la-candelaria']), ...by(food, ['ceviche']),
+  ...by(trad, ['scissors-dance']), ...by(dest, ['lake-titicaca']),
+].map((e: any) => e.data);
+const heritageCount = [...fest, ...food, ...trad].filter((e) => e.data.heritage).length;
+
+const doors = [
+  { key: 'destinations', numeral: 'i', title: 'Destinations', em: 'Where to go', count: dest.length, unit: 'places',
+    intro: `All ${UNESCO_SITES.length} World Heritage Sites and the places we would send a friend, from the desert coast to the Amazon, each with its story, its season and the way to enjoy it slowly. With a map, and a first trip that climbs gently.`,
+    picks: by(dest, ['machu-picchu', 'lake-titicaca', 'colca-canyon']) },
+  { key: 'festivals', numeral: 'ii', title: 'Festivals', em: 'A year of celebration', count: fest.length, unit: 'festivals',
+    intro: 'Devils dancing in Puno, fifteen saints carried through Cusco, Lima dressed in purple: a calendar of the festivals that show Peru most fully, and how to share them as a welcome guest.',
+    picks: by(fest, ['virgen-de-la-candelaria', 'inti-raymi', 'senor-de-los-milagros']) },
+  { key: 'food', numeral: 'iii', title: 'Gastronomy', em: 'A country at the table', count: food.length, unit: 'dishes and drinks',
+    intro: 'Ceviche, now on UNESCO’s list, causa, anticuchos, rocoto relleno and the pisco sour: the dishes that explain why Peru eats so well, and where they come from.',
+    picks: by(food, ['ceviche', 'rocoto-relleno', 'pisco-sour']) },
+  { key: 'traditions', numeral: 'iv', title: 'Traditions', em: 'Living culture', count: trad.length, unit: 'traditions',
+    intro: 'Weaving on the backstrap loom, the scissors dance, the marinera and the cajón, offerings to Pachamama: the craft, music and belief still alive in Peru today.',
+    picks: by(trad, ['andean-weaving', 'scissors-dance', 'marinera']) },
+];
+const festData = fest.map((e) => ({ id: e.id, title: e.data.title, when: e.data.when, month: e.data.month, monthTo: e.data.monthTo ?? e.data.month }));
+---
+<Base title="Discover Peru" description="Destinations, festivals, gastronomy and living traditions from every region of Peru, researched and chosen by hand." heroNav>
+  <ChapterHero
+    shots={shots}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Discover' }]}
+    kicker="Chapter I"
+    title="All of Peru"
+    tag="Not just three cities: the places, the festivals, the food and the living traditions of the whole country, each researched, each with its story, and the way to enjoy it slowly."
+    facts={[
+      { dt: 'Destinations', dd: String(dest.length) },
+      { dt: 'Festivals', dd: String(fest.length) },
+      { dt: 'Dishes and drinks', dd: String(food.length) },
+      { dt: 'Living heritage on UNESCO’s list', dd: String(heritageCount) },
+    ]}
+    jumps={doors.map((d) => ({ label: d.title, href: `#door-${d.key}` }))}
+  />
+
+  <p class="dc-next" id="dc-next" hidden></p>
+
+  <div class="dc-doors">
+    {doors.map((d, i) => (
+      <section class={`dc-door${i % 2 ? ' is-flip' : ''}`} id={`door-${d.key}`} aria-labelledby={`dc-${d.key}`}>
+        <div class="dc-imgs" aria-hidden="true">
+          {d.picks.map((p: any, k: number) => p.data.image && <a href={`/discover/${d.key}/${p.id}/`} tabindex="-1" class={`dc-img dc-img-${k}`}><img src={p.data.image} alt="" loading="lazy" decoding="async" style={p.data.imagePosition ? `object-position:${p.data.imagePosition}` : undefined} /></a>)}
+        </div>
+        <div class="dc-text up">
+          <p class="dc-num"><span>{d.numeral}</span> {d.count} {d.unit}</p>
+          <h2 id={`dc-${d.key}`} class="h2">{d.title}<br /><em>{d.em}</em></h2>
+          <p class="dc-intro">{d.intro}</p>
+          <ul class="dc-picks">
+            {d.picks.map((p: any) => <li><a href={`/discover/${d.key}/${p.id}/`}>{p.data.title}</a></li>)}
+          </ul>
+          <a class="dc-cta" href={`/discover/${d.key}/`}>Open {d.title.toLowerCase()} <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="dc-history">
+    <div class="dc-history-inner">
+      <p class="label">Chapter III</p>
+      <h2 class="h2">Five thousand years, <em>in its own chapter</em></h2>
+      <p>From Caral, raised in the age of Egypt’s pyramids, through the Incas and the conquest, to the Peru you will travel through today.</p>
+      <a class="dc-cta is-light" href={CHAPTERS.history.href}>Read the history of Peru <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ festData }}>
+  const m = new Date().getMonth() + 1;
+  const span = (f) => { const out = []; let k = f.month; for (let i = 0; i < 12; i++) { out.push(k); if (k === f.monthTo) break; k = k % 12 + 1; } return out; };
+  const dist = (f) => Math.min(...span(f).map((k) => (k - m + 12) % 12));
+  const next = [...festData].sort((a, b) => dist(a) - dist(b))[0];
+  const el = document.getElementById('dc-next');
+  if (next && el) {
+    el.innerHTML = `<span>${dist(next) === 0 ? 'This month in Peru' : 'Coming up in Peru'}</span> <a href="/discover/festivals/${next.id}/">${next.title}</a> <em>${next.when}</em> <a class="dc-next-all" href="/discover/festivals/#calendar">The festival calendar →</a>`;
+    el.hidden = false;
+  }
+</script>
+
+<style>
+  .dc-next { max-width: calc(1160px + 6rem); margin: 0 auto; padding: 1.4rem 3rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; border-bottom: 1px solid rgba(163,74,39,.15); }
+  .dc-next :global(span) { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--sage-dark); }
+  .dc-next :global(a) { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; color: var(--dark); text-decoration: none; border-bottom: 1px solid rgba(176,141,60,.5); }
+  .dc-next :global(em) { font-style: normal; color: #4a463e; }
+  .dc-next :global(.dc-next-all) { margin-left: auto; font-family: 'Jost', sans-serif; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-dark); border-color: rgba(31,42,68,.35); }
+  .dc-doors { max-width: calc(1160px + 6rem); margin: 0 auto; padding: 4.5rem 3rem 2rem; display: grid; gap: 6rem; }
+  .dc-door { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; scroll-margin-top: 5rem; }
+  .dc-door.is-flip .dc-imgs { order: 2; }
+  .dc-imgs { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: .8rem; aspect-ratio: 5 / 4; }
+  .dc-img { position: relative; display: block; border-radius: 18px; overflow: hidden; background: var(--sage-pale); box-shadow: 0 20px 44px -30px rgba(31,42,68,.55); }
+  .dc-img-0 { grid-row: span 2; }
+  .dc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+  .dc-img:hover img { transform: scale(1.05); }
+  .dc-num { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: .6rem; }
+  .dc-num span { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; letter-spacing: 0; color: #b08d3c; margin-right: .3rem; text-transform: none; }
+  .dc-intro { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.7; color: #3d3a33; margin: 1rem 0 1.2rem; }
+  .dc-picks { list-style: none; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .dc-picks a { display: inline-block; font-size: .92rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid rgba(163,74,39,.3); color: var(--dark); text-decoration: none; }
+  .dc-picks a:hover { border-color: #b08d3c; color: var(--sage-dark); }
+  .dc-cta { display: inline-block; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--sage-dark); padding: .85rem 1.5rem; border-radius: 999px; text-decoration: none; transition: background .3s ease; }
+  .dc-cta:hover { background: #1F2A44; }
+  .dc-cta.is-light { background: #e7cf8f; color: #161E33; }
+  .dc-history { background: #1F2A44; color: #efe9dc; padding: 5rem 3rem; margin-top: 4rem; }
+  .dc-history-inner { max-width: 1160px; margin: 0 auto; }
+  .dc-history .label { color: #d9c08a; }
+  .dc-history .h2 { color: #fff; }
+  .dc-history .h2 em { color: var(--sand); }
+  .dc-history p:not(.label) { font-family: 'Newsreader', serif; font-size: 1.15rem; line-height: 1.7; max-width: 620px; margin: 1rem 0 1.6rem; }
+  @media (max-width: 900px) {
+    .dc-next { padding: 1.2rem 1.5rem; }
+    .dc-next :global(.dc-next-all) { margin-left: 0; }
+    .dc-doors { padding: 3rem 1.5rem 1rem; gap: 4rem; }
+    .dc-door, .dc-door.is-flip { grid-template-columns: 1fr; gap: 1.6rem; }
+    .dc-door.is-flip .dc-imgs { order: 0; }
+    .dc-history { padding: 4rem 1.5rem; }
+  }
+</style>

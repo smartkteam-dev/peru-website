@@ -1,0 +1,21 @@
+---
+// Tasteful, framed, clearly labelled. One or two per page, never in the nav/hero.
+// Renders only when PUBLIC_ADSENSE_CLIENT is set (and shows a dashed placeholder in dev
+// so the layout can be reviewed). Fixed min-height prevents layout shift.
+import { t } from '../i18n/ui';
+interface Props { slot?: string; format?: 'banner' | 'rect' }
+const { slot = '', format = 'banner' } = Astro.props;
+const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const show = Boolean(client) || import.meta.env.DEV;
+---
+{show && (
+  <aside class={`ad-frame ad-${format}`} aria-label={t('ad.label')}>
+    <small>{t('ad.label')}</small>
+    <div class="ad-box">
+      {client
+        ? <ins class="adsbygoogle" style="display:block" data-ad-client={client} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+        : <span>Ad slot (dev preview)</span>}
+    </div>
+    {client && <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>}
+  </aside>
+)}

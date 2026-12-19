@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+// Fill these in once Stripe Payment Links exist. Empty => button falls back to /submit/.
+const FEATURED_LINK = import.meta.env.PUBLIC_STRIPE_FEATURED_LINK || '';
+const SPONSORED_LINK = import.meta.env.PUBLIC_STRIPE_SPONSORED_LINK || '';
+const contact = '/submit/?topic=advertise';
+---
+<Base title="Advertise" description="Reach English-speaking visitors and expats in Lima, Cusco and Arequipa with featured listings and sponsored guides.">
+  <header class="page-head dark">
+    <div class="page-head-inner">
+      <p class="crumbs"><a href="/" style="color:rgba(255,255,255,.5)">Home</a> / Advertise</p>
+      <span class="label">For businesses</span>
+      <h1 class="h2">Be found by travellers <em>already in Peru</em></h1>
+      <p class="lede">Our readers are deciding where to eat tonight and who to trust with their laundry. Every paid placement is clearly labelled, which is why readers trust it.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="tiers">
+      <div class="tier">
+        <h2>Listed</h2><div class="price">Free</div>
+        <ul><li>A full listing page, if it meets our standards</li><li>English-friendliness, hours and contact</li><li>Editorial selection, never pay-to-enter</li></ul>
+        <a class="pill" href="/submit/">Suggest your place</a>
+      </div>
+      <div class="tier">
+        <h2>Featured listing</h2><div class="price">On request</div>
+        <ul><li>Top placement in your city and category</li><li>“Featured” badge and home-page rotation</li><li>Photo gallery and WhatsApp button</li><li>Cancel any time</li></ul>
+        <a class="pill active" href={FEATURED_LINK || contact}>Get featured</a>
+      </div>
+      <div class="tier">
+        <h2>Sponsored guide</h2><div class="price">On request</div>
+        <ul><li>A long-form guide featuring your business</li><li>Clearly marked “Sponsored”, with links tagged accordingly</li><li>Evergreen, search-optimised and shared on our channels</li></ul>
+        <a class="pill active" href={SPONSORED_LINK || contact}>Commission a guide</a>
+      </div>
+    </div>
+    <p class="body-text tier-note" style="margin-top:2.5rem">Pricing is confirmed on enquiry while we launch. See our <a href="/disclosure/">advertising disclosure</a> for how paid and editorial content are kept separate.</p>
+  </div>
+</Base>

@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+import ListingCard from '../components/ListingCard.astro';
+import HistoryTimeline from '../components/HistoryTimeline.astro';
+import { getCollection } from 'astro:content';
+import { CITY_META, CATEGORY_META, cityCardImage, CHAPTERS, DISCOVER_TYPES, DISCOVER_MENU_TYPES, STYLES, getListings, getPosts, getDestinations, isFeatured, type City, type Style, type DiscoverType } from '../lib/site';
+
+const [destinations, festivals, food, history] = await Promise.all([
+  getDestinations(), getCollection('festivals'), getCollection('food'), getCollection('history'),
+]);
+history.sort((a, b) => a.data.order - b.data.order);
+const homeHistory = history.filter((h) => h.data.home);
+const teaser = [
+  { type: 'destinations', entry: destinations[0], badge: `${destinations[0].data.region}${destinations[0].data.altitude ? ` · ${destinations[0].data.altitude}` : ''}` },
+  { type: 'festivals', entry: festivals.find((f) => f.id === 'virgen-de-la-candelaria') ?? festivals[0], badge: '' },
+  { type: 'food', entry: food[0], badge: 'National dish' },
+] as const;
+const listings = await getListings();
+const featured = listings.filter(isFeatured).slice(0, 3);
+// The top three of each Lima top-10 (empty on the live site while those listings are drafts).
+const topOf = (category: 'restaurants' | 'cafes') =>
+  listings.filter((l) => l.data.city === 'lima' && l.data.category === category && l.data.group === 'top10' && (l.data.topPick ?? 99) <= 3)
+    .sort((a, b) => (a.data.topPick ?? 99) - (b.data.topPick ?? 99));
+const topRestaurants = topOf('restaurants');
+const topCafes = topOf('cafes');
+const posts = (await getPosts()).slice(0, 3);
+const cities = Object.keys(CITY_META) as City[];
+const styles = Object.keys(STYLES) as Style[];
+const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+const delays = ['d1', 'd2', 'd3'];
+---
+<Base title="Discover Peru" heroNav jsonLd={{
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Discover Peru',
+  url: new URL('/', Astro.site).href,
+  inLanguage: 'en',
+  description: 'A hand-curated English-language companion to Lima, Cusco and Arequipa, for travellers who would rather savour Peru than rush it.',
+}}>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-photo" id="heroBg"></div>
+    <div class="hero-veil"></div>
+    <div class="hero-body">
+      <p class="hero-kicker">South America &middot; Land of the Incas</p>
+      <h1 class="hero-title">PERU</h1>
+      <p class="hero-sub">Curated by hand, and all of Peru to discover</p>
+      <div class="hero-search">
+        {cities.map((slug) => <a class="pill" href={`/${slug}/`}>{CITY_META[slug].name}</a>)}
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span class="hero-stat"><strong>13</strong> UNESCO Sites &nbsp;·&nbsp; <strong>3,000+</strong> Years of History</span>
+      <a href="#start" class="hero-explore">Open the guide <Fragment set:html={arrow} /></a>
+    </div>
+    <div class="hero-down" aria-hidden="true"><span>Scroll</span><div class="hero-down-line"></div></div>
+  </section>
+
+  <!-- PLAN YOUR VISIT: city first, then how you travel -->
+  <section id="start" class="sec" style="background:var(--cream)">
+    <div class="sec-in">
+      <div class="sec-head up">
+        <span class="label">A companion, not a checklist</span>
+        <h2 class="h2">Where are you <em>headed</em>?</h2>
+        <p class="lede">For travellers who would rather savour Peru than rush it. Fewer places, each chosen with care: three cities in depth, and the rest of the country at your own pace.</p>
+      </div>
+      <div class="city-row">
+        {cities.map((slug, i) => (
+          <a class="city-card" href={`/${slug}/`}>
+            <img src={cityCardImage(slug)} alt="" loading="eager" decoding="async" />
+            <div class="d-mask"></div>
+            <div class="d-body"><p class="d-region">{CITY_META[slug].tagline}</p><h3 class="d-name">{CITY_META[slug].name}</h3></div>
+          </a>
+        ))}
+      </div>
+      <div class="lens up">
+        <h3 class="lens-h">Or start with how you travel</h3>
+        <div class="lens-list">
+          {styles.map((k) => (
+            <a href={`/for/${k}/`}><strong>{STYLES[k].name}</strong><span>{STYLES[k].tagline}</span></a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOVER (chapter I): one teaser band; the full chapter lives at /discover/ -->
+  <section id="festivals">
+    <div class="fest-inner">
+      <div class="fest-header up">
+        <span class="label">Discover</span>
+        <h2 class="h2">Discover <em>all of Peru</em></h2>
+        <p class="body-text" style="color:rgba(255,255,255,.82);max-width:640px;margin-top:1.2rem">Destinations, festivals, food, history and living traditions from every region, not just the three cities.</p>
+      </div>
+      <div class="fest-grid">
+        {teaser.map(({ type, entry, badge }, i) => (
+          <a href={`/discover/${type}/${entry.id}/`} class={`f-card up ${delays[i]}`} style="display:block">
+            <div class="f-img"><img src={(entry.data as any).image} alt="" loading="lazy" /></div>
+            <div class="f-body">
+              <span class="f-badge">{(entry.data as any).when ? `${(entry.data as any).when} · ${entry.data.region}` : badge}</span>
+              <h3 class="f-name">{entry.data.title}</h3>
+              <p class="f-desc">{entry.data.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="pills pills-light" style="margin-top:2.5rem">
+        {DISCOVER_MENU_TYPES.map((t) => <a class="pill" href={`/discover/${t}/`}>{DISCOVER_TYPES[t].name}</a>)}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- EAT & DRINK (chapter II): the top of the Lima lists, or the way in while they are drafts -->
+  <section id="eat" class="sec">
+    <div class="sec-in">
+      <div class="sec-head up">
+        <span class="label">Eat &amp; Drink</span>
+        <h2 class="h2">The right table, <em>the right hour</em></h2>
+        <p class="lede">Restaurants, cafés and bars worth an evening, chosen by hand rather than by algorithm, with how much English to expect.</p>
+      </div>
+      {topRestaurants.length > 0 && (
+        <div class="eat-row">
+          <div class="eat-row-head"><h3 class="lens-h">Lima's finest tables</h3><a class="link-arrow" href="/lima/restaurants/">All restaurants <Fragment set:html={arrow} /></a></div>
+          <div class="l-grid">{topRestaurants.map((l) => <ListingCard listing={l} />)}</div>
+        </div>
+      )}
+      {topCafes.length > 0 && (
+        <div class="eat-row">
+          <div class="eat-row-head"><h3 class="lens-h">Lima's cafés</h3><a class="link-arrow" href="/lima/cafes/">All cafés <Fragment set:html={arrow} /></a></div>
+          <div class="l-grid">{topCafes.map((l) => <ListingCard listing={l} />)}</div>
+        </div>
+      )}
+      <div class="eat-links up">
+        {cities.map((c) => (
+          <p><strong>{CITY_META[c].name}</strong>{(['restaurants', 'cafes', 'bars'] as const).map((k) => <a href={`/${c}/${k}/`}>{CATEGORY_META[k].name}</a>)}</p>
+        ))}
+        <a class="link-arrow" href={CHAPTERS.eat.href}>Open Eat &amp; Drink <Fragment set:html={arrow} /></a>
+      </div>
+      {featured.length > 0 && (
+        <div style="margin-top:3.5rem">
+          <h3 class="lens-h" style="margin-top:0">Featured places</h3>
+          <div class="l-grid" style="margin-top:1.25rem">{featured.map((l) => <ListingCard listing={l} />)}</div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- HISTORY (chapter III): the timeline summary; the full story lives at /discover/history/ -->
+  <section id="history">
+    <div class="hist-inner">
+      <div class="hist-header up">
+        <span class="label">Historia Milenaria</span>
+        <h2 class="h2">A Civilisation <em>Born</em><br>from Mountains</h2>
+      </div>
+      <HistoryTimeline items={homeHistory} variant="summary" />
+      <p class="hist-more up"><a class="link-arrow" href="/discover/history/">Read the full story: {history.length} moments in {new Set(history.map((h) => h.data.era)).size} chapters <Fragment set:html={arrow} /></a></p>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section id="guides" class="sec" style="background:var(--cream)">
+      <div class="sec-in">
+        <div class="sec-head up"><span class="label">Guides</span><h2 class="h2">Latest guides</h2></div>
+        <div class="post-list">
+          {posts.map((p) => (
+            <a class="post-row" href={`/guides/${p.id}/`}>
+              <span class="post-date">{p.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+              <div><h3 class="post-title">{p.data.title}</h3><p class="post-desc">{p.data.description}</p></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="pull">
+    <blockquote>
+      <p>"Peru is not a country you visit. It is a civilisation you experience, an emotion you carry for the rest of your life."</p>
+    </blockquote>
+  </div>
+
+  <!-- END ON THE INVITATION -->
+  <section id="begin">
+    <div class="enq-bg"></div>
+    <div class="enq-body up">
+      <span class="enq-kicker">Your trip</span>
+      <h2 class="enq-title">Where will you<br><em>begin</em>?</h2>
+      <div class="enq-btns">
+        {cities.map((slug, i) => <a href={`/${slug}/`} class={i === 0 ? 'btn-sand' : 'btn-ghost-light'}>{CITY_META[slug].name}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <div class="biz-strip">
+    <p>Run a restaurant, café or service for visitors and expats?</p>
+    <a class="link-arrow" href="/advertise/">Advertise with us <Fragment set:html={arrow} /></a>
+    <a class="link-arrow" href="/submit/">Suggest a place <Fragment set:html={arrow} /></a>
+  </div>
+</Base>
