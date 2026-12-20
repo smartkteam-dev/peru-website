@@ -6,6 +6,7 @@ neighborhood: "Miraflores"
 address: "Espigón 4, Circuito de Playas, Miraflores"
 summary: "A Victorian-style restaurant at the end of a pier over the Pacific, long Lima's most dramatic dining setting, with Pedro Miguel Schiaffino in the kitchen."
 image: "/images/restaurants/la-rosa-nautica.webp"
+imageCleared: true
 imageAlt: "Linguine with mussels and clams beside a glass of white wine, with the Pacific sparkling through the window behind"
 group: icons
 website: "https://www.larosanautica.com/"

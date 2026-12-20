@@ -6,6 +6,7 @@ neighborhood: "Barranco"
 address: "Calle Sánchez Carrión 112, Barranco (Barranco Boulevard)"
 summary: "Rodrigo Fernandini's first Lima restaurant, opened in 2026 with a tasting menu of Andean and Amazonian ingredients."
 image: "/images/restaurants/fernandini.webp"
+imageCleared: true
 imageAlt: "A black iron pan of rice with a fried egg, sliced duck breast, a duck leg and baby vegetables, seen from above"
 group: rookie
 website: "https://www.fernandini.pe/"

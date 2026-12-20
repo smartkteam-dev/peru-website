@@ -9,6 +9,7 @@ group: top10
 website: "https://maido.pe/"
 topPick: 1
 image: "/images/restaurants/maido.webp"
+imageCleared: true
 imageAlt: "Sliced seafood with an orange sauce and pink peppercorns, served on a polished slab of agate"
 chef: "Mitsuharu “Micha” Tsumura"
 cuisine: "Nikkei (Peruvian-Japanese)"

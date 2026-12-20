@@ -9,6 +9,7 @@ group: top10
 website: "https://lamarcebicheria.com/"
 topPick: 8
 image: "/images/restaurants/la-mar-cebicheria.webp"
+imageCleared: true
 imageAlt: "Cebiche in a creamy white marinade in a blue-rimmed bowl, with lettuce, corn kernels, sweet potato and red chilli"
 chef: "Gastón Acurio"
 cuisine: "Cebichería (seafood)"

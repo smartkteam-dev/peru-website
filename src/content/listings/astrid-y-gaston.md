@@ -9,6 +9,7 @@ group: top10
 website: "https://astridygaston.com/"
 topPick: 6
 image: "/images/restaurants/astrid-y-gaston.webp"
+imageCleared: true
 imageAlt: "Two scallops in their shells, topped with herb sprigs and salmon roe, served in a white bowl on a wooden table"
 chef: "Gastón Acurio and Astrid Gutsche (founders)"
 cuisine: "Contemporary Peruvian tasting menu"

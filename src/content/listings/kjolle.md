@@ -9,6 +9,7 @@ group: top10
 website: "https://kjolle.com/"
 topPick: 3
 image: "/images/restaurants/kjolle.webp"
+imageCleared: true
 imageAlt: "Three small dishes on a lilac surface: a ring of garnishes on a blue-grey plate, a dark powdered dish and a small wooden bowl topped with petals"
 chef: "Pía León"
 cuisine: "Contemporary Peruvian tasting menu"
