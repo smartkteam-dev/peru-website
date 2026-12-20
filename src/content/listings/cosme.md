@@ -6,6 +6,7 @@ neighborhood: "San Isidro"
 address: "Tudela y Varela 160-162, San Isidro 15073"
 summary: "James Berckemeyer's relaxed take on Peruvian comfort food, with a casual feel and a name for good value among Lima's top tables."
 image: "/images/restaurants/cosme.webp"
+imageCleared: true
 imageAlt: "Braised meat in a spiced rice with crisp shredded potato and a soft egg, served in a pale green bowl beside two wine glasses"
 group: top10
 website: "https://cosme.com.pe/"

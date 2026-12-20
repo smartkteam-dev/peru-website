@@ -11,6 +11,7 @@ hours: "Sources conflict (about 11:00 to 18:00, 20:00 or 22:00 depending on the 
 tags: [ceviche, lunch, seafood, casual]
 styles: [solo]
 image: "/images/restaurants/canta-rana.webp"
+imageCleared: true
 imageAlt: "Grilled octopus with sliced avocado and tomato on a white platter, with small bowls of white beans, toasted corn and salsa"
 group: icons
 website: "https://cantarana.pe/"

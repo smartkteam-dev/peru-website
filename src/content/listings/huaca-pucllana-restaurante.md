@@ -10,6 +10,7 @@ hours: "Sources conflict (roughly 12:00 to 22:00 or later; possible afternoon cl
 tags: [dinner, pyramid-view, special-occasion]
 styles: [romantic, history]
 image: "/images/restaurants/huaca-pucllana-restaurante.webp"
+imageCleared: true
 imageAlt: "A hand pouring leche de tigre from a small blue jug over cebiche with red onion, sweet potato and a slice of chilli"
 group: dont-miss
 website: "https://www.resthuacapucllana.com/"

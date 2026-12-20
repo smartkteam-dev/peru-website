@@ -9,6 +9,7 @@ group: top10
 website: "https://maytalima.com.pe/"
 topPick: 5
 image: "/images/restaurants/mayta.webp"
+imageCleared: true
 imageAlt: "A bowl of golden shredded garnish with small white flowers, nested in woven fibre and feathers"
 chef: "Jaime Pesaque"
 cuisine: "Contemporary Peruvian"

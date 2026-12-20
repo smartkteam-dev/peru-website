@@ -54,18 +54,14 @@ export const CITY_META = {
 } as const;
 export type City = keyof typeof CITY_META;
 
-// ── Lima photos supplied by the site owner (photos-inbox/Lima) ──
-// The original photographers and licences are NOT yet confirmed (the files came from Pinterest/Instagram).
-// Until that is settled they only show in drafts mode. Set PHOTOS_CLEARED to true once every photo
-// has a confirmed licence or permission, and fill in `credit` below. The photos inside the plan
-// pages live in the plans' markdown, and those plans are drafts anyway.
-export const PHOTOS_CLEARED = false;
+// ── Lima/Cusco/Arequipa photos supplied by the site owner (photos-inbox/<City>) ──
+// Confirmed 2026-12-19: these are the owner's own photos, so no third-party licence is needed.
+export const PHOTOS_CLEARED = true;
 export const PHOTOS_VISIBLE = SHOW_DRAFTS || PHOTOS_CLEARED;
 
 /** The site owner's own photos for each city (photos-inbox/<City>): a hero for the city page and a tall
- *  card photo for the home and traveller-type pages. Like LIMA_PHOTOS they show only while PHOTOS_VISIBLE,
- *  because the photographers and licences are not yet confirmed; otherwise the credited Wikimedia
- *  image in CITY_META is used. */
+ *  card photo for the home and traveller-type pages. Shown whenever PHOTOS_VISIBLE; otherwise the
+ *  credited Wikimedia image in CITY_META is used. */
 type OwnerHero = { image: string; imageAlt: string; imagePosition: string };
 const OWNER_PHOTOS: Record<City, { hero: OwnerHero; card: string }> = {
   lima: {

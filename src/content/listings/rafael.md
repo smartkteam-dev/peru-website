@@ -9,6 +9,7 @@ group: top10
 website: "https://www.rafaelosterling.pe/"
 topPick: 7
 image: "/images/restaurants/rafael.webp"
+imageCleared: true
 imageAlt: "Seared fish with grilled octopus, corn kernels and herbs in an amber broth, in a wide white bowl"
 chef: "Rafael Osterling"
 cuisine: "Peruvian-Mediterranean"

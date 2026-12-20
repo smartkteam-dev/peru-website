@@ -6,6 +6,7 @@ neighborhood: "Miraflores"
 address: "Calle Alcanfores 373, Miraflores (a second branch is at Calle Berlín 340)"
 summary: "A family-run cebichería devoted to the day's catch: an honest, unpretentious lunch the way Limeños eat cebiche."
 image: "/images/restaurants/barra-maretazo.webp"
+imageCleared: true
 imageAlt: "Stir-fried noodles with prawns, squid rings and spring onion in a black bowl"
 group: dont-miss
 website: "https://barramaretazo.com/"

@@ -9,6 +9,7 @@ group: top10
 website: "https://centralrestaurante.com.pe/"
 topPick: 2
 image: "/images/restaurants/central-lima.webp"
+imageCleared: true
 imageAlt: "A pale, black-flecked flower-shaped form with a dark centre, shown against a black background"
 chef: "Virgilio Martínez (founder), with Pía León"
 cuisine: "Contemporary Peruvian tasting menu"

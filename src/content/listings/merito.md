@@ -9,6 +9,7 @@ group: top10
 website: "https://www.merito.com.pe/"
 topPick: 4
 image: "/images/restaurants/merito.webp"
+imageCleared: true
 imageAlt: "An overhead view of small bowls and ingredients laid out on a dark counter"
 chef: "Juan Luis Martínez"
 cuisine: "Venezuelan-Peruvian"

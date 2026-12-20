@@ -10,6 +10,7 @@ hours: "Sources conflict (about 12:00 to 19:00 and 18:00 to 23:30, Sunday evenin
 tags: [sunset, seafood, ocean-view, dinner]
 styles: [romantic]
 image: "/images/restaurants/cala-barranco.webp"
+imageCleared: true
 imageAlt: "Cebiche topped with red onion and a chilli, with fried fish, toasted corn, choclo and sweet potato in a blue bowl"
 group: dont-miss
 website: "https://calarestaurante.com/"
